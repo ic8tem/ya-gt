@@ -298,3 +298,6 @@ Ricontrolla	Νέος έλεγχος
 Log (ADIF, Cabrillo, SQLite, Access)	Ημερολόγιο (ADIF, Cabrillo, SQLite, Access)
 CQRLOG: è aperto, chiudilo e riprova	CQRLOG: είναι ανοιχτό, κλείσ' το και ξαναδοκίμασε
 CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: τώρα ακούει στη {0} (αντίγραφο στο {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	Σε 1 ώρα εδώ δύει ο ήλιος (στις {0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	Εδώ ο ήλιος ανέτειλε πριν από 1 ώρα (στις {0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	Τερματιστής: εδώ ο ήλιος ανατέλλει ή δύει τώρα

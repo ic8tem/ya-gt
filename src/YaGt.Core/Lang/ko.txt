@@ -298,3 +298,6 @@ Ricontrolla	다시 검사
 Log (ADIF, Cabrillo, SQLite, Access)	로그(ADIF, Cabrillo, SQLite, Access)
 CQRLOG: è aperto, chiudilo e riprova	CQRLOG: 열려 있습니다. 닫고 다시 시도하세요
 CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: 이제 {0}에서 수신합니다(사본: {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	1시간 뒤 이곳에서 해가 집니다({0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	이곳에서는 1시간 전에 해가 떴습니다({0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	명암 경계선: 이곳에서 지금 해가 뜨거나 지고 있습니다

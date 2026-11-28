@@ -298,3 +298,6 @@ Ricontrolla	Újraellenőrzés
 Log (ADIF, Cabrillo, SQLite, Access)	Napló (ADIF, Cabrillo, SQLite, Access)
 CQRLOG: è aperto, chiudilo e riprova	CQRLOG: nyitva van, zárd be és próbáld újra
 CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: most a(z) {0} porton figyel (másolat: {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	1 óra múlva itt lenyugszik a nap ({0} UTC-kor)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	Itt 1 órája kelt fel a nap ({0} UTC-kor)
+Terminatore: qui il sole sorge o tramonta adesso	Terminátor: itt most kel vagy nyugszik a nap

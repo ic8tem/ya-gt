@@ -298,3 +298,6 @@ Ricontrolla	Tikrinti dar kartą
 Log (ADIF, Cabrillo, SQLite, Access)	Žurnalas (ADIF, Cabrillo, SQLite, Access)
 CQRLOG: è aperto, chiudilo e riprova	CQRLOG: atidarytas, uždarykite jį ir bandykite dar kartą
 CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: dabar klausosi prievado {0} (kopija: {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	Po 1 valandos čia nusileis saulė ({0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	Čia saulė patekėjo prieš 1 valandą ({0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	Terminatorius: čia saulė dabar teka arba leidžiasi

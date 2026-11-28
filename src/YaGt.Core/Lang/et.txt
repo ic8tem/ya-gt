@@ -298,3 +298,6 @@ Ricontrolla	Kontrolli uuesti
 Log (ADIF, Cabrillo, SQLite, Access)	Logi (ADIF, Cabrillo, SQLite, Access)
 CQRLOG: è aperto, chiudilo e riprova	CQRLOG: on avatud, sulge see ja proovi uuesti
 CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: kuulab nüüd porti {0} (koopia: {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	1 tunni pärast loojub siin päike (kell {0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	Siin tõusis päike 1 tund tagasi (kell {0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	Terminaator: siin tõuseb või loojub päike praegu

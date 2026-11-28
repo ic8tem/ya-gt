@@ -298,3 +298,6 @@ Ricontrolla	重新检查
 Log (ADIF, Cabrillo, SQLite, Access)	日志 (ADIF, Cabrillo, SQLite, Access)
 CQRLOG: è aperto, chiudilo e riprova	CQRLOG：程序已打开，请关闭后重试
 CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG：现在在 {0} 上监听（副本在 {1}）
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	1 小时后这里日落（{0} UTC）
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	这里 1 小时前日出（{0} UTC）
+Terminatore: qui il sole sorge o tramonta adesso	晨昏线：这里现在正日出或日落

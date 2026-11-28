@@ -298,3 +298,6 @@ Ricontrolla	Yeniden kontrol et
 Log (ADIF, Cabrillo, SQLite, Access)	Kayıt defteri (ADIF, Cabrillo, SQLite, Access)
 CQRLOG: è aperto, chiudilo e riprova	CQRLOG: açık, kapatıp yeniden deneyin
 CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: artık {0} portunu dinliyor (kopya: {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	1 saat sonra burada güneş batıyor (saat {0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	Burada güneş 1 saat önce doğdu (saat {0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	Terminatör: burada güneş şu anda doğuyor ya da batıyor

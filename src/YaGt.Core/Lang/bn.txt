@@ -298,3 +298,6 @@ Ricontrolla	আবার যাচাই করুন
 Log (ADIF, Cabrillo, SQLite, Access)	লগ (ADIF, Cabrillo, SQLite, Access)
 CQRLOG: è aperto, chiudilo e riprova	CQRLOG: খোলা আছে, বন্ধ করে আবার চেষ্টা করুন
 CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: এখন {0}-এ শোনে (কপি {1}-এ)
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	1 ঘণ্টা পরে এখানে সূর্য অস্ত যাবে ({0} UTC-তে)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	এখানে সূর্য 1 ঘণ্টা আগে উঠেছে ({0} UTC-তে)
+Terminatore: qui il sole sorge o tramonta adesso	টার্মিনেটর: এখানে সূর্য এখন উঠছে বা অস্ত যাচ্ছে

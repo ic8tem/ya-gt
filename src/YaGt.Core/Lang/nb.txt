@@ -298,3 +298,6 @@ Ricontrolla	Kontroller igjen
 Log (ADIF, Cabrillo, SQLite, Access)	Logg (ADIF, Cabrillo, SQLite, Access)
 CQRLOG: è aperto, chiudilo e riprova	CQRLOG: er åpent, lukk det og prøv igjen
 CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: lytter nå på {0} (kopi i {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	Om 1 time går solen ned her (kl. {0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	Her stod solen opp for 1 time siden (kl. {0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	Terminator: her står solen opp eller går ned nå

@@ -298,3 +298,6 @@ Ricontrolla	בדוק שוב
 Log (ADIF, Cabrillo, SQLite, Access)	יומן (ADIF, Cabrillo, SQLite, Access)
 CQRLOG: è aperto, chiudilo e riprova	CQRLOG: פתוח, סגור אותו ונסה שוב
 CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: מאזין כעת ב-{0} (עותק ב-{1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	בעוד שעה השמש שוקעת כאן (ב-{0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	כאן השמש זרחה לפני שעה (ב-{0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	קו הדמדומים: כאן השמש זורחת או שוקעת עכשיו

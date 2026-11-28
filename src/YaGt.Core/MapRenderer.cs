@@ -267,13 +267,19 @@ public sealed class MapRenderer
         g.DrawImage(_raster, _rw, _rh, 0, 0, _rw * step, _rh * step);
     }
 
+    /// <summary>Verde tratteggiato: le linee a un'ora dal terminatore sul lato del giorno.</summary>
+    public const uint HourLineColor = 0xFF2E9E4F;
+
     void DrawTerminator(ICanvas g, Theme th, DateTime utc, List<double> offs)
     {
         var sub = Sun.Subsolar(utc);
-        var pts = new List<LatLon>();
-        for (int az = 0; az <= 360; az += 2) pts.Add(Geo.Destination(sub, az, Math.PI / 2 * Geo.EarthKm));
-        foreach (var seg in Proj.ProjectLine(pts))
-            foreach (var off in offs) g.DrawPolyline(Proj.ToScreen(seg, off), Theme.WithAlpha(th.Terminator, 200), 1.6, true);
+        // linee verdi: dove il Sole tramonta fra un'ora (terminatore di fra un'ora, lato ancora in luce)
+        // e dove è sorto da un'ora (terminatore di un'ora fa, lato già in luce)
+        var later = utc.AddHours(1); var earlier = utc.AddHours(-1);
+        SunLine(g, Sun.Subsolar(later), sub, HourLineColor, L.F("Fra 1 ora qui tramonta il sole (alle {0} UTC)", later.ToString("HH:mm", CultureInfo.InvariantCulture)), offs, true);
+        SunLine(g, Sun.Subsolar(earlier), sub, HourLineColor, L.F("Qui il sole è sorto 1 ora fa (alle {0} UTC)", earlier.ToString("HH:mm", CultureInfo.InvariantCulture)), offs, true);
+        // terminatore di adesso
+        SunLine(g, sub, null, Theme.WithAlpha(th.Terminator, 200), L.T("Terminatore: qui il sole sorge o tramonta adesso"), offs, false);
         // punto subsolare
         foreach (var off in offs)
         {
@@ -281,6 +287,42 @@ public sealed class MapRenderer
             var p = Proj.ToScreen(x + off, y);
             g.FillEllipse(p.X, p.Y, 6, 6, 0xFFFFC107);
             g.StrokeEllipse(p.X, p.Y, 6, 6, 0xFFB26A00, 1.2);
+        }
+    }
+
+    /// <summary>Il cerchio a 90° dal punto subsolare <paramref name="ring"/>; con <paramref name="dayOnly"/> se ne tiene solo la parte
+    /// dove adesso c'è luce (Sole sopra l'orizzonte rispetto a <paramref name="now"/>). Passando il mouse sulla linea esce il fumetto.</summary>
+    void SunLine(ICanvas g, LatLon ring, LatLon? now, uint color, string tip, List<double> offs, bool dayOnly)
+    {
+        var runs = new List<List<LatLon>>();
+        List<LatLon> cur = null;
+        bool first = false, last = false;
+        for (int az = 0; az <= 360; az++)
+        {
+            var p = Geo.Destination(ring, az, Math.PI / 2 * Geo.EarthKm);
+            bool keep = !dayOnly || now == null || Sun.Elevation(now.Value, p.Lat, p.Lon) > 0;
+            if (az == 0) first = keep;
+            if (az == 360) last = keep;
+            if (keep) { if (cur == null) { cur = new List<LatLon>(); runs.Add(cur); } cur.Add(p); }
+            else cur = null;
+        }
+        // il primo e l'ultimo tratto sono lo stesso pezzo di cerchio (azimut 0 = 360): si uniscono
+        if (runs.Count > 1 && first && last)
+        {
+            runs[runs.Count - 1].AddRange(runs[0].Skip(1));
+            runs.RemoveAt(0);
+        }
+        foreach (var run in runs)
+        {
+            if (run.Count < 2) continue;
+            foreach (var seg in Proj.ProjectLine(run))
+                foreach (var off in offs)
+                {
+                    var pts = Proj.ToScreen(seg, off);
+                    g.DrawPolyline(pts, color, 1.6, true);
+                    for (int i = 0; i < pts.Length; i += 2)
+                        Hits.Add(new HitArea { X = pts[i].X - 5, Y = pts[i].Y - 5, W = 10, H = 10, Text = tip });
+                }
         }
     }
 

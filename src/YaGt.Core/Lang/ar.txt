@@ -298,3 +298,6 @@ Ricontrolla	افحص مجددًا
 Log (ADIF, Cabrillo, SQLite, Access)	سجل (ADIF, Cabrillo, SQLite, Access)
 CQRLOG: è aperto, chiudilo e riprova	CQRLOG: مفتوح، أغلقه وحاول مجددًا
 CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: يستمع الآن على {0} (نسخة في {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	بعد ساعة تغرب الشمس هنا (عند {0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	هنا أشرقت الشمس قبل ساعة (عند {0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	خط الفاصل: هنا تشرق الشمس أو تغرب الآن

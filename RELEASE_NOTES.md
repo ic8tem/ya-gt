@@ -8,6 +8,8 @@
 Tutti i dati restano accanto al programma (`YA-GT.ini`, `CALL3.TXT`, cartella `Dati`): niente in AppData. La password LoTW non viene mai salvata.
 *All data stays next to the program: nothing in AppData. The LoTW password is never stored.*
 
+**1.1.2**: greyline con due linee verdi tratteggiate, dove il sole tramonta fra un'ora e dove è sorto da un'ora; passando il mouse sulle linee (anche sul terminatore) esce il fumetto con l'ora. / *Greyline with two dashed green lines, where the sun sets in one hour and where it rose one hour ago; hovering the lines (and the terminator) shows a tooltip with the time.*
+
 **1.1.1**: verifica UDP anche per CQRLOG; tutte le scritte nuove (verifica UDP, UDP secondaria, altri log di stazione) tradotte nelle 37 lingue. / *UDP check also for CQRLOG; all new texts (UDP check, secondary UDP, other station logs) translated into the 37 languages.*
 
 **1.1.0**: interfaccia in 37 lingue, le stesse di tutti i programmi IC8TEM (YA-NEC, YA-MS, YAEC, E-LAYER ANALYZER, LIVETROPOVHF, IP-DESK-CTRL); al primo avvio la lingua del sistema, poi si sceglie in Impostazioni > Lingua (vale dal riavvio). / *Interface in 37 languages, the same as all IC8TEM programs; on first start the system language, then choose it in Settings > Language (applies after a restart).*
