@@ -32,7 +32,7 @@ Alla prima apertura si inseriscono **nominativo** e **locatore a 6 caratteri** (
 | Le mie decodifiche (UDP) | Decodifiche di WSJT-X, JTDX o MSHV ricevute via UDP: **nuvoletta ovale con le bollicine** (forma diversa) |
 | Percorsi | Cerchio massimo dalla tua stazione a ogni stazione |
 | Griglia Maidenhead | Campi e, ingrandendo, quadrati |
-| Greyline | Notte e crepuscoli, terminatore e punto subsolare (ricalcolati ogni minuto) |
+| Greyline | Notte e crepuscoli, terminatore (arancio) e punto subsolare, più due linee verdi tratteggiate: dove il sole tramonta fra un'ora e dove è sorto da un'ora. Passando il mouse sulle linee esce il fumetto con l'ora (ricalcolato ogni minuto) |
 | Propagazione KC2G | Curve della MUF(3000) o della foF2 di [prop.kc2g.com](https://prop.kc2g.com) e valori delle ionosonde, con opacità regolabile |
 | Aurora NOAA | Probabilità di aurora del modello OVATION del NOAA SWPC, ridisegnata nelle due proiezioni, con opacità regolabile |
 | Quadrati LoTW | Quadrati lavorati e confermati (vedi sotto) |
