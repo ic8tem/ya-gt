@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: kuulab nüüd porti {0} (ko
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	1 tunni pärast loojub siin päike (kell {0} UTC)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	Siin tõusis päike 1 tund tagasi (kell {0} UTC)
 Terminatore: qui il sole sorge o tramonta adesso	Terminaator: siin tõuseb või loojub päike praegu
+quadrato nuovo {0}	uus ruut {0}
+doppio clic: chiama la stazione	topeltklõps: kutsu jaama
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	ühtki digiprogrammi pole UDP kaudu ühendatud (WSJT-X, JTDX või MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: palve kutsuda {1} saadetud
+invio UDP non riuscito	UDP-saatmine ebaõnnestus
+l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP kuulamine on väljas: lülita see Seadetes sisse

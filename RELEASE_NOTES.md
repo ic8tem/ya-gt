@@ -8,6 +8,8 @@
 Tutti i dati restano accanto al programma (`YA-GT.ini`, `CALL3.TXT`, cartella `Dati`): niente in AppData. La password LoTW non viene mai salvata.
 *All data stays next to the program: nothing in AppData. The LoTW password is never stored.*
 
+**1.1.3**: con i quadrati colorati accesi, i fumetti delle stazioni in un quadrato non ancora lavorato lampeggiano (finché restano nuovi, e comunque almeno 2 minuti); doppio clic su un fumetto: YA-GT chiede via UDP a WSJT-X/JTDX/MSHV di chiamare quella stazione. / *With the coloured squares on, bubbles of stations in a not-yet-worked square blink (while still new, at least 2 minutes); double-click a bubble and YA-GT asks WSJT-X/JTDX/MSHV via UDP to call that station.*
+
 **1.1.2**: greyline con due linee verdi tratteggiate, dove il sole tramonta fra un'ora e dove è sorto da un'ora; passando il mouse sulle linee (anche sul terminatore) esce il fumetto con l'ora. / *Greyline with two dashed green lines, where the sun sets in one hour and where it rose one hour ago; hovering the lines (and the terminator) shows a tooltip with the time.*
 
 **1.1.1**: verifica UDP anche per CQRLOG; tutte le scritte nuove (verifica UDP, UDP secondaria, altri log di stazione) tradotte nelle 37 lingue. / *UDP check also for CQRLOG; all new texts (UDP check, secondary UDP, other station logs) translated into the 37 languages.*

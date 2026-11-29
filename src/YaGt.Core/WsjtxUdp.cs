@@ -15,6 +15,10 @@ public sealed class Decode
     public double Dt;
     public uint Df;
     public string Message = "";
+    /// <summary>Campi originali del pacchetto Decode, per rimandare a WSJT-X un "Reply" uguale al doppio clic.</summary>
+    public uint TimeMs;
+    public string ModeSym = "";
+    public bool LowConfidence;
     public string Call = "";
     public string Grid = "";
     public LatLon Pos;
@@ -158,6 +162,61 @@ public sealed class WsjtxUdp
         StateChanged?.Invoke();
     }
 
+    // ---------------- richieste verso il programma digitale ----------------
+
+    static void PutU32(List<byte> b, uint v) { b.Add((byte)(v >> 24)); b.Add((byte)(v >> 16)); b.Add((byte)(v >> 8)); b.Add((byte)v); }
+    static void PutUtf8(List<byte> b, string s)
+    {
+        if (s == null) { PutU32(b, 0xFFFFFFFF); return; }
+        var x = Encoding.UTF8.GetBytes(s);
+        PutU32(b, (uint)x.Length); b.AddRange(x);
+    }
+    static void PutF64(List<byte> b, double v)
+    {
+        var x = BitConverter.GetBytes(v);
+        if (BitConverter.IsLittleEndian) Array.Reverse(x);
+        b.AddRange(x);
+    }
+
+    List<byte> Header(uint type)
+    {
+        var b = new List<byte>();
+        PutU32(b, 0xADBCCBDA); PutU32(b, 2); PutU32(b, type); PutUtf8(b, ProgramId);
+        return b;
+    }
+
+    bool Send(List<byte> b)
+    {
+        var src = _source; var rx = _rx;
+        if (src == null || rx == null) return false;
+        try { var a = b.ToArray(); rx.Send(a, a.Length, src); return true; } catch { return false; }
+    }
+
+    /// <summary>
+    /// Chiede al programma digitale di chiamare una stazione. Se c'è una sua decodifica recente si manda "Reply" (tipo 4):
+    /// per WSJT-X e JTDX è come il doppio clic su quella riga (prepara i messaggi e, se il TX automatico è acceso, trasmette).
+    /// Altrimenti si manda "Configure" (tipo 15) con DX Call, DX Grid e "genera i messaggi".
+    /// Serve "Accetta richieste UDP" acceso nel programma digitale.
+    /// </summary>
+    public string RequestCall(string call, string grid, Decode last)
+    {
+        if (_source == null || ProgramId == "") return L.T("nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)");
+        List<byte> b;
+        if (last != null && last.Message != "")
+        {
+            b = Header(4);
+            PutU32(b, last.TimeMs); PutU32(b, unchecked((uint)last.Snr)); PutF64(b, last.Dt); PutU32(b, last.Df);
+            PutUtf8(b, last.ModeSym); PutUtf8(b, last.Message); b.Add((byte)(last.LowConfidence ? 1 : 0)); b.Add(0);
+        }
+        else
+        {
+            b = Header(15);
+            PutUtf8(b, null); PutU32(b, 0xFFFFFFFF); PutUtf8(b, null); b.Add(0); PutU32(b, 0xFFFFFFFF); PutU32(b, 0xFFFFFFFF);
+            PutUtf8(b, call); PutUtf8(b, grid.Length >= 4 ? grid.Substring(0, 4) : ""); b.Add(1);
+        }
+        return Send(b) ? L.F("{0}: richiesta di chiamare {1} mandata", ProgramId, call) : L.T("invio UDP non riuscito");
+    }
+
     /// <summary>Le risposte di una destinazione (QLog, JTAlert, GridTracker) tornano al programma digitale.</summary>
     async Task ReturnLoop(Relay r, CancellationToken ct)
     {
@@ -228,13 +287,16 @@ public sealed class WsjtxUdp
             case 2: // Decode
             {
                 r.Bool();
-                r.U32();
+                uint tms = r.U32();
                 int snr = r.I32();
                 double dt = r.F64();
                 uint df = r.U32();
-                r.Utf8();
+                string msym = r.Utf8();
                 string msg = r.Utf8();
-                var d = new Decode { Time = DateTime.UtcNow, Band = CurrentBand, Mode = DialMode, Snr = snr, Dt = dt, Df = df, Message = msg };
+                bool low = false;
+                try { if (!r.Eof) low = r.Bool(); } catch { }
+                if (ProgramId == "") ProgramId = id;
+                var d = new Decode { Time = DateTime.UtcNow, Band = CurrentBand, Mode = DialMode, Snr = snr, Dt = dt, Df = df, Message = msg, TimeMs = tms, ModeSym = msym, LowConfidence = low };
                 ExtractStation(msg, d);
                 Interlocked.Increment(ref Decodes);
                 if (d.Call != "") Decoded?.Invoke(d);

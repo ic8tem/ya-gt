@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: अब {0} पर सुन
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	1 घंटे बाद यहाँ सूर्य अस्त होगा ({0} UTC पर)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	यहाँ सूर्य 1 घंटे पहले उगा ({0} UTC पर)
 Terminatore: qui il sole sorge o tramonta adesso	टर्मिनेटर: यहाँ सूर्य अभी उग रहा है या अस्त हो रहा है
+quadrato nuovo {0}	नया वर्ग {0}
+doppio clic: chiama la stazione	डबल क्लिक: स्टेशन को कॉल करें
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	UDP से कोई डिजिटल प्रोग्राम जुड़ा नहीं (WSJT-X, JTDX या MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: {1} को कॉल करने का अनुरोध भेजा गया
+invio UDP non riuscito	UDP भेजना विफल
+l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP सुनना बंद है: इसे सेटिंग्स में चालू करें

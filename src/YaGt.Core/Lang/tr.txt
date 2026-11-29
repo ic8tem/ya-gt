@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: artık {0} portunu dinliyor
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	1 saat sonra burada güneş batıyor (saat {0} UTC)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	Burada güneş 1 saat önce doğdu (saat {0} UTC)
 Terminatore: qui il sole sorge o tramonta adesso	Terminatör: burada güneş şu anda doğuyor ya da batıyor
+quadrato nuovo {0}	yeni kare {0}
+doppio clic: chiama la stazione	çift tıklama: istasyonu çağır
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	UDP ile bağlı dijital program yok (WSJT-X, JTDX veya MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: {1} istasyonunu çağırma isteği gönderildi
+invio UDP non riuscito	UDP gönderimi başarısız
+l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP dinleme kapalı: Ayarlar'da açın

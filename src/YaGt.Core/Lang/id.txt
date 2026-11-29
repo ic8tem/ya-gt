@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: sekarang mendengarkan di {0
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	1 jam lagi matahari terbenam di sini (pukul {0} UTC)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	Di sini matahari terbit 1 jam lalu (pukul {0} UTC)
 Terminatore: qui il sole sorge o tramonta adesso	Terminator: di sini matahari sedang terbit atau terbenam
+quadrato nuovo {0}	kotak baru {0}
+doppio clic: chiama la stazione	klik ganda: panggil stasiun
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	tidak ada program digital yang terhubung lewat UDP (WSJT-X, JTDX, atau MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: permintaan memanggil {1} terkirim
+invio UDP non riuscito	pengiriman UDP gagal
+l'ascolto UDP è spento: accendilo nelle Impostazioni	mendengarkan UDP mati: nyalakan di Pengaturan

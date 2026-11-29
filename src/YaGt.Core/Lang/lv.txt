@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: tagad klausās portā {0} (
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	Pēc 1 stundas šeit noriet saule ({0} UTC)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	Šeit saule uzlēca pirms 1 stundas ({0} UTC)
 Terminatore: qui il sole sorge o tramonta adesso	Terminators: šeit saule tagad lec vai noriet
+quadrato nuovo {0}	jauns lauks {0}
+doppio clic: chiama la stazione	dubultklikšķis: izsaukt staciju
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	nav pievienota neviena digitālā programma caur UDP (WSJT-X, JTDX vai MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: pieprasījums izsaukt {1} nosūtīts
+invio UDP non riuscito	UDP sūtīšana neizdevās
+l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP klausīšanās ir izslēgta: ieslēdz to Iestatījumos

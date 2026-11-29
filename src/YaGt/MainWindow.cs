@@ -33,6 +33,7 @@ public sealed class MainWindow : Window
         _hover = Ui.Label("", 11, false, Ui.Th.Text);
         _clock = Ui.Label("", 11, true, Ui.Th.Text);
         _map.HoverChanged += t => _hover.Text = t;
+        _map.CallRequested += t => { _hover.Text = "▶ " + t; ToolTip.SetTip(_map, t); ToolTip.SetIsOpen(_map, true); };
 
         var root = new DockPanel();
         var top = BuildToolbar();

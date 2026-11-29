@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: teraz słucha na {0} (kopia
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	Za 1 godzinę zachodzi tu słońce (o {0} UTC)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	Tu słońce wzeszło 1 godzinę temu (o {0} UTC)
 Terminatore: qui il sole sorge o tramonta adesso	Terminator: tu słońce teraz wschodzi lub zachodzi
+quadrato nuovo {0}	nowy kwadrat {0}
+doppio clic: chiama la stazione	dwuklik: wywołaj stację
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	brak programu cyfrowego połączonego przez UDP (WSJT-X, JTDX lub MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: wysłano prośbę o wywołanie {1}
+invio UDP non riuscito	wysyłanie UDP nie powiodło się
+l'ascolto UDP è spento: accendilo nelle Impostazioni	nasłuch UDP jest wyłączony: włącz go w Ustawieniach

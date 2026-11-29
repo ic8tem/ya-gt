@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: hlustar nú á {0} (afrit �
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	Eftir 1 klukkustund sest sólin hér (kl. {0} UTC)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	Hér kom sólin upp fyrir 1 klukkustund (kl. {0} UTC)
 Terminatore: qui il sole sorge o tramonta adesso	Skuggaskil: hér kemur sólin upp eða sest núna
+quadrato nuovo {0}	nýr reitur {0}
+doppio clic: chiama la stazione	tvísmelltu: kalla á stöðina
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	ekkert stafrænt forrit tengt með UDP (WSJT-X, JTDX eða MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: beiðni um að kalla á {1} send
+invio UDP non riuscito	UDP-sending mistókst
+l'ascolto UDP è spento: accendilo nelle Impostazioni	slökkt er á UDP-hlustun: kveiktu á henni í Stillingum

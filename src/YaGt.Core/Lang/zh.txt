@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG：现在在 {0} 上监听（
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	1 小时后这里日落（{0} UTC）
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	这里 1 小时前日出（{0} UTC）
 Terminatore: qui il sole sorge o tramonta adesso	晨昏线：这里现在正日出或日落
+quadrato nuovo {0}	新方格 {0}
+doppio clic: chiama la stazione	双击：呼叫该电台
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	没有通过 UDP 连接的数字模式程序（WSJT-X、JTDX 或 MSHV）
+{0}: richiesta di chiamare {1} mandata	{0}：已发送呼叫 {1} 的请求
+invio UDP non riuscito	UDP 发送失败
+l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP 监听已关闭：请在设置中开启

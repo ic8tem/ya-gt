@@ -17,10 +17,24 @@ public sealed class MapPanel : Control
     bool _drag;
     string _hover = "";
 
+    /// <summary>Esito della richiesta di chiamata (doppio clic su un fumetto), da mostrare nella barra in basso.</summary>
+    public event Action<string> CallRequested;
+    readonly Timer _blink = new Timer { Interval = 500 };
+
     public MapPanel()
     {
         SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
         TabStop = true;
+        // i fumetti dei quadrati nuovi lampeggiano: si ridisegna ogni mezzo secondo solo se ce n'è qualcuno
+        _blink.Tick += (_, _) => { if (Renderer.Blinking) Invalidate(); };
+        _blink.Start();
+    }
+
+    HitArea CallHit(double x, double y)
+    {
+        for (int i = Renderer.Hits.Count - 1; i >= 0; i--)
+            if (Renderer.Hits[i].Call != "" && Renderer.Hits[i].Contains(x, y)) return Renderer.Hits[i];
+        return null;
     }
 
     protected override void OnPaint(PaintEventArgs e)
@@ -54,7 +68,12 @@ public sealed class MapPanel : Control
         Invalidate();
     }
 
-    protected override void OnMouseDoubleClick(MouseEventArgs e) { base.OnMouseDoubleClick(e); ResetView(); }
+    protected override void OnMouseDoubleClick(MouseEventArgs e)
+    {
+        base.OnMouseDoubleClick(e);
+        var h = State != null ? CallHit(e.X, e.Y) : null;
+        if (h != null) CallRequested?.Invoke(State.RequestCall(h.Call, h.Grid)); else ResetView();
+    }
 
     protected override void OnMouseDown(MouseEventArgs e)
     {
@@ -183,6 +202,7 @@ public sealed class MainForm : Form
         _clock = new Label { AutoSize = true, Dock = DockStyle.Right, Font = W.UiBold };
         _hover = new Label { AutoSize = false, Dock = DockStyle.Top, Height = 18 };
         _map.HoverChanged += t => _hover.Text = t;
+        _map.CallRequested += t => { _hover.Text = t; try { _tips.Show(t, _map, 20, 20, 4000); } catch { } };
 
         var bottom = new Panel { Dock = DockStyle.Bottom, Height = 60, BackColor = W.C(W.Th.Bar), Padding = new Padding(8, 3, 8, 3) };
         var row1 = new Panel { Dock = DockStyle.Top, Height = 18 };

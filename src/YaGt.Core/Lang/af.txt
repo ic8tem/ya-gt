@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: luister nou op {0} (kopie i
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	Oor 1 uur sak die son hier (om {0} UTC)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	Hier het die son 1 uur gelede opgekom (om {0} UTC)
 Terminatore: qui il sole sorge o tramonta adesso	Terminator: hier kom die son nou op of sak dit
+quadrato nuovo {0}	nuwe blok {0}
+doppio clic: chiama la stazione	dubbelklik: roep die stasie
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	geen digitale program via UDP gekoppel nie (WSJT-X, JTDX of MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: versoek om {1} te roep gestuur
+invio UDP non riuscito	UDP-stuur het misluk
+l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP-luister is af: skakel dit in Instellings aan

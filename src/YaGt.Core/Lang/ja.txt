@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: 現在 {0} で受信して�
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	1 時間後にここで日が沈みます ({0} UTC)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	ここでは 1 時間前に日が昇りました ({0} UTC)
 Terminatore: qui il sole sorge o tramonta adesso	明暗境界線: ここでは今、日が昇るか沈んでいます
+quadrato nuovo {0}	新しいグリッド {0}
+doppio clic: chiama la stazione	ダブルクリック: この局を呼ぶ
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	UDP で接続しているデジタルモードのプログラムがありません (WSJT-X、JTDX、MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: {1} を呼ぶ要求を送りました
+invio UDP non riuscito	UDP 送信に失敗しました
+l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP 受信がオフです: 設定でオンにしてください

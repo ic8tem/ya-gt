@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: тепер слухає {0}
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	За 1 годину тут зайде сонце (о {0} UTC)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	Тут сонце зійшло 1 годину тому (о {0} UTC)
 Terminatore: qui il sole sorge o tramonta adesso	Термінатор: тут сонце зараз сходить або заходить
+quadrato nuovo {0}	новий квадрат {0}
+doppio clic: chiama la stazione	подвійне клацання: викликати станцію
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	немає цифрової програми, під'єднаної через UDP (WSJT-X, JTDX або MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: запит на виклик {1} надіслано
+invio UDP non riuscito	надсилання UDP не вдалося
+l'ascolto UDP è spento: accendilo nelle Impostazioni	приймання UDP вимкнено: увімкніть його в Налаштуваннях

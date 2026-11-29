@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: يستمع الآن على 
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	بعد ساعة تغرب الشمس هنا (عند {0} UTC)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	هنا أشرقت الشمس قبل ساعة (عند {0} UTC)
 Terminatore: qui il sole sorge o tramonta adesso	خط الفاصل: هنا تشرق الشمس أو تغرب الآن
+quadrato nuovo {0}	مربع جديد {0}
+doppio clic: chiama la stazione	نقر مزدوج: استدعِ المحطة
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	لا يوجد برنامج رقمي متصل عبر UDP ‏(WSJT-X أو JTDX أو MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: أُرسل طلب استدعاء {1}
+invio UDP non riuscito	فشل الإرسال عبر UDP
+l'ascolto UDP è spento: accendilo nelle Impostazioni	الاستماع عبر UDP متوقف: فعّله في الإعدادات

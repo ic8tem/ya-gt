@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: acum ascultă pe {0} (copie
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	Peste 1 oră aici apune soarele (la {0} UTC)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	Aici soarele a răsărit acum 1 oră (la {0} UTC)
 Terminatore: qui il sole sorge o tramonta adesso	Terminator: aici soarele răsare sau apune acum
+quadrato nuovo {0}	pătrat nou {0}
+doppio clic: chiama la stazione	dublu clic: cheamă stația
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	niciun program digital conectat prin UDP (WSJT-X, JTDX sau MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: cererea de a chema {1} trimisă
+invio UDP non riuscito	trimiterea UDP a eșuat
+l'ascolto UDP è spento: accendilo nelle Impostazioni	ascultarea UDP e oprită: pornește-o în Setări

@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: lytter nu på {0} (kopi i {
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	Om 1 time går solen ned her (kl. {0} UTC)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	Her stod solen op for 1 time siden (kl. {0} UTC)
 Terminatore: qui il sole sorge o tramonta adesso	Terminator: her står solen op eller går ned nu
+quadrato nuovo {0}	nyt felt {0}
+doppio clic: chiama la stazione	dobbeltklik: kald stationen op
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	intet digitalprogram forbundet via UDP (WSJT-X, JTDX eller MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: anmodning om at kalde {1} sendt
+invio UDP non riuscito	UDP-afsendelse mislykkedes
+l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP-lytning er slået fra: slå den til i Indstillinger

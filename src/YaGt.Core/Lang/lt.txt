@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: dabar klausosi prievado {0}
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	Po 1 valandos čia nusileis saulė ({0} UTC)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	Čia saulė patekėjo prieš 1 valandą ({0} UTC)
 Terminatore: qui il sole sorge o tramonta adesso	Terminatorius: čia saulė dabar teka arba leidžiasi
+quadrato nuovo {0}	naujas kvadratas {0}
+doppio clic: chiama la stazione	dukart spustelėkite: kviesti stotį
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	per UDP neprijungta jokia skaitmeninė programa (WSJT-X, JTDX ar MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: prašymas kviesti {1} išsiųstas
+invio UDP non riuscito	UDP siuntimas nepavyko
+l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP klausymas išjungtas: įjunkite jį Nustatymuose

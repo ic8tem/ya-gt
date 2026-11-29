@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: nakikinig na ngayon sa {0} 
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	Sa loob ng 1 oras lulubog ang araw dito (sa {0} UTC)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	Dito sumikat ang araw 1 oras na ang nakaraan (sa {0} UTC)
 Terminatore: qui il sole sorge o tramonta adesso	Terminator: dito sumisikat o lumulubog ang araw ngayon
+quadrato nuovo {0}	bagong kahon {0}
+doppio clic: chiama la stazione	i-double click: tawagan ang istasyon
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	walang digital na programang nakakonekta sa UDP (WSJT-X, JTDX o MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: naipadala ang hiling na tawagan si {1}
+invio UDP non riuscito	nabigo ang pagpapadala sa UDP
+l'ascolto UDP è spento: accendilo nelle Impostazioni	naka-off ang pakikinig sa UDP: i-on ito sa Mga Setting

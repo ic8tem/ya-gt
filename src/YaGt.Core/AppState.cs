@@ -60,6 +60,16 @@ public sealed class AppState
     public readonly QLogDb QLog = new QLogDb();
     /// <summary>Altri log di stazione (file ADIF/Cabrillo/SQLite/Access, MySQL, Wavelog, QRZ), uno per riga.</summary>
     public readonly StationLogs Logs = new StationLogs();
+    /// <summary>Quando un fumetto è comparso in un quadrato nuovo (nominativo|quadrato): lampeggia almeno 2 minuti.</summary>
+    public readonly Dictionary<string, DateTime> NewSquareSeen = new Dictionary<string, DateTime>();
+
+    /// <summary>Doppio clic su un fumetto: chiede al programma digitale (via UDP) di chiamare quella stazione.</summary>
+    public string RequestCall(string call, string grid)
+    {
+        if (!UdpEnabled) return L.T("l'ascolto UDP è spento: accendilo nelle Impostazioni");
+        var last = Decodes.Snapshot(DateTime.UtcNow, 30).Where(d => d.Call == call).OrderByDescending(d => d.Time).FirstOrDefault();
+        return Udp.RequestCall(call, grid ?? "", last);
+    }
     /// <summary>Controllo delle impostazioni UDP degli altri programmi all'avvio (si avvisa solo se c'è qualcosa da correggere).</summary>
     public bool UdpCheckAtStart = true;
     /// <summary>UDP secondaria (ADIF) degli altri programmi: "warn" solo avvisi (predefinito), "set" verso Udp2Host:Udp2Port, "off" spenta.</summary>

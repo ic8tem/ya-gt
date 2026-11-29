@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: ตอนนี้ฟัง
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	อีก 1 ชั่วโมงที่นี่พระอาทิตย์จะตก (เวลา {0} UTC)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	ที่นี่พระอาทิตย์ขึ้นเมื่อ 1 ชั่วโมงก่อน (เวลา {0} UTC)
 Terminatore: qui il sole sorge o tramonta adesso	เส้นแบ่งกลางวันกลางคืน: ที่นี่พระอาทิตย์กำลังขึ้นหรือตกตอนนี้
+quadrato nuovo {0}	ช่องใหม่ {0}
+doppio clic: chiama la stazione	ดับเบิลคลิก: เรียกสถานีนี้
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	ไม่มีโปรแกรมดิจิทัลเชื่อมต่อทาง UDP (WSJT-X, JTDX หรือ MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: ส่งคำขอให้เรียก {1} แล้ว
+invio UDP non riuscito	ส่ง UDP ไม่สำเร็จ
+l'ascolto UDP è spento: accendilo nelle Impostazioni	การฟัง UDP ปิดอยู่: เปิดในการตั้งค่า

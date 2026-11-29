@@ -32,6 +32,7 @@ Alla prima apertura si inseriscono **nominativo** e **locatore a 6 caratteri** (
 | Le mie decodifiche (UDP) | Decodifiche di WSJT-X, JTDX o MSHV ricevute via UDP: **nuvoletta ovale con le bollicine** (forma diversa) |
 | Percorsi | Cerchio massimo dalla tua stazione a ogni stazione |
 | Griglia Maidenhead | Campi e, ingrandendo, quadrati |
+| Quadrati nuovi | Con i quadrati colorati accesi, i fumetti (chi mi sente, chi sento, le mie decodifiche) di stazioni in un quadrato non ancora lavorato nella banda scelta **lampeggiano**, finché restano nuovi e comunque almeno 2 minuti. **Doppio clic su un fumetto**: YA-GT chiede via UDP al programma digitale di chiamare quella stazione ("Reply" come il doppio clic in WSJT-X se c'è una sua decodifica, altrimenti DX Call e DX Grid con i messaggi pronti). Nel programma digitale va acceso "Accept UDP requests". |
 | Greyline | Notte e crepuscoli, terminatore (arancio) e punto subsolare, più due linee verdi tratteggiate: dove il sole tramonta fra un'ora e dove è sorto da un'ora. Passando il mouse sulle linee esce il fumetto con l'ora (ricalcolato ogni minuto) |
 | Propagazione KC2G | Curve della MUF(3000) o della foF2 di [prop.kc2g.com](https://prop.kc2g.com) e valori delle ionosonde, con opacità regolabile |
 | Aurora NOAA | Probabilità di aurora del modello OVATION del NOAA SWPC, ridisegnata nelle due proiezioni, con opacità regolabile |

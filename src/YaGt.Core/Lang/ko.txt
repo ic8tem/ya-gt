@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: 이제 {0}에서 수신합�
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	1시간 뒤 이곳에서 해가 집니다({0} UTC)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	이곳에서는 1시간 전에 해가 떴습니다({0} UTC)
 Terminatore: qui il sole sorge o tramonta adesso	명암 경계선: 이곳에서 지금 해가 뜨거나 지고 있습니다
+quadrato nuovo {0}	새 그리드 {0}
+doppio clic: chiama la stazione	더블클릭: 이 국을 호출
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	UDP로 연결된 디지털 모드 프로그램이 없습니다(WSJT-X, JTDX, MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: {1} 호출 요청을 보냈습니다
+invio UDP non riuscito	UDP 전송 실패
+l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP 수신이 꺼져 있습니다: 설정에서 켜세요

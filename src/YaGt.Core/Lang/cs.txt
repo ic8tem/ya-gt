@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: nyní naslouchá na {0} (ko
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	Za 1 hodinu tu zapadne slunce (v {0} UTC)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	Tady vyšlo slunce před 1 hodinou (v {0} UTC)
 Terminatore: qui il sole sorge o tramonta adesso	Terminátor: tady slunce právě vychází nebo zapadá
+quadrato nuovo {0}	nový čtverec {0}
+doppio clic: chiama la stazione	dvojklik: zavolat stanici
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	přes UDP není připojen žádný digitální program (WSJT-X, JTDX nebo MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: požadavek zavolat {1} odeslán
+invio UDP non riuscito	odeslání UDP selhalo
+l'ascolto UDP è spento: accendilo nelle Impostazioni	naslouchání UDP je vypnuté: zapněte ho v Nastavení

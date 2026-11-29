@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: most a(z) {0} porton figyel
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	1 óra múlva itt lenyugszik a nap ({0} UTC-kor)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	Itt 1 órája kelt fel a nap ({0} UTC-kor)
 Terminatore: qui il sole sorge o tramonta adesso	Terminátor: itt most kel vagy nyugszik a nap
+quadrato nuovo {0}	új négyzet {0}
+doppio clic: chiama la stazione	dupla kattintás: hívd az állomást
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	nincs UDP-n csatlakoztatott digitális program (WSJT-X, JTDX vagy MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: elküldve a kérés {1} hívására
+invio UDP non riuscito	az UDP-küldés nem sikerült
+l'ascolto UDP è spento: accendilo nelle Impostazioni	az UDP-figyelés ki van kapcsolva: kapcsold be a Beállításokban

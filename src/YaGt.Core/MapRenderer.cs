@@ -7,6 +7,8 @@ public sealed class HitArea
 {
     public double X, Y, W, H;
     public string Text = "";
+    /// <summary>Stazione del fumetto (per il doppio clic che chiede al programma digitale di chiamarla).</summary>
+    public string Call = "", Grid = "";
     public bool Contains(double x, double y) => x >= X && x <= X + W && y >= Y && y <= Y + H;
 }
 
@@ -19,6 +21,36 @@ public sealed class MapRenderer
 {
     public readonly Projection Proj = new Projection();
     public readonly List<HitArea> Hits = new List<HitArea>();
+    /// <summary>Nell'ultimo disegno c'era almeno un fumetto lampeggiante (quadrato nuovo): la finestra ridisegna ogni mezzo secondo.</summary>
+    public bool Blinking;
+    public const uint ColNewSquare = 0xFFFF2D95;
+
+    /// <summary>Quadrato del fumetto: quello dichiarato o, se la posizione non è solo quella del paese, quello della posizione.</summary>
+    static string Grid4(string grid, LatLon pos, bool approx)
+    {
+        if (grid != null && grid.Length >= 4 && Locator.IsValid(grid.Substring(0, 4))) return grid.Substring(0, 4).ToUpperInvariant();
+        return approx ? "" : Locator.FromLatLon(pos.Lat, pos.Lon).Substring(0, 4);
+    }
+
+    /// <summary>La stazione è in un quadrato non ancora lavorato (secondo i quadrati colorati della banda scelta)? Lampeggia
+    /// finché resta nuovo e comunque almeno 2 minuti da quando è comparso.</summary>
+    bool NewSquare(AppState st, Frame f, string call, string g4, out bool blink)
+    {
+        blink = false;
+        if (!st.LayerLotw || f.Squares == null || f.Squares.Count == 0 || g4 == "") return false;
+        bool isNew = !f.Squares.ContainsKey(g4);
+        var key = call + "|" + g4;
+        var now = DateTime.UtcNow;
+        lock (st.NewSquareSeen)
+        {
+            if (isNew && !st.NewSquareSeen.ContainsKey(key)) st.NewSquareSeen[key] = now;
+            blink = isNew || st.NewSquareSeen.TryGetValue(key, out var t0) && now - t0 < TimeSpan.FromMinutes(2);
+        }
+        if (blink) Blinking = true;
+        return isNew;
+    }
+
+    static bool BlinkOn => DateTime.UtcNow.Millisecond < 500;
     public static readonly uint ColHeardMe = 0xFF1F6FD1;   // bordo dei fumetti "mi sentono" (blu YA-NEC)
     public static readonly uint ColIHeard = 0xFF8E24AA;    // bordo dei fumetti "sento io" (viola)
     public static readonly uint ColDecode = 0xFF0F766E;    // bordo delle nuvolette delle mie decodifiche (verde petrolio)
@@ -68,6 +100,7 @@ public sealed class MapRenderer
     public void Render(ICanvas g, AppState st, Theme th, double width, double height)
     {
         Hits.Clear();
+        Blinking = false;
         Proj.Width = width; Proj.Height = height;
         if (Proj.Kind != st.Proj || Proj.Home.Lat != st.Home.Lat || Proj.Home.Lon != st.Home.Lon)
         {
@@ -141,7 +174,7 @@ public sealed class MapRenderer
         var spots = new List<SpotItem>();
         if (st.LayerHeardMe) spots.AddRange(f.HeardMe);
         if (st.LayerIHeard) spots.AddRange(f.IHeard);
-        DrawSpots(g, st, spots.OrderByDescending(s => s.Snr ?? -99).ToList(), offs, placed);
+        DrawSpots(g, st, f, spots.OrderByDescending(s => s.Snr ?? -99).ToList(), offs, placed);
 
         // --- 10. stazione
         foreach (var off in offs)
@@ -532,7 +565,7 @@ public sealed class MapRenderer
         return new P2(cx, cy);
     }
 
-    void DrawSpots(ICanvas g, AppState st, List<SpotItem> spots, List<double> offs, List<(double x, double y, double w, double h)> placed)
+    void DrawSpots(ICanvas g, AppState st, Frame f, List<SpotItem> spots, List<double> offs, List<(double x, double y, double w, double h)> placed)
     {
         // prima tutti i punti, poi i fumetti sopra
         var todo = new List<(SpotItem s, P2 p)>();
@@ -561,12 +594,21 @@ public sealed class MapRenderer
             double w = Math.Max(sz1.X, sz2.X) + 10, h = sz1.Y + (st.BubbleCalls ? sz2.Y : 0) + 5;
             var tip = $"{L.T(s.Dir == SpotDir.HeardMe ? "Mi sente" : "Sento")} {call} — {SnrScale.Text(s.Snr)} dB · {s.Band} {s.Mode} {s.FreqKHz:0.0} kHz · {s.Source} · {s.Time:HH:mm} UTC · {s.Km:N0} km, az {s.Az:0}°" +
                       (s.PosApprox ? " · " + L.T("posizione del paese (cty.dat)") : s.PosSource == "call3" ? " · " + L.T("posizione da CALL3.TXT") : "") + (s.OtherGrid != "" ? " · " + s.OtherGrid : "");
+            var g4 = Grid4(s.OtherGrid, s.Pos, s.PosApprox);
+            bool isNew = NewSquare(st, f, call, g4, out var blink);
+            if (isNew) tip += " · ★ " + L.F("quadrato nuovo {0}", g4);
+            tip += " · " + L.T("doppio clic: chiama la stazione");
             if (!FindSpot(placed, p, w, h, out var bx, out var by))
             {
-                Hits.Add(new HitArea { X = p.X - 5, Y = p.Y - 5, W = 10, H = 10, Text = tip });
+                Hits.Add(new HitArea { X = p.X - 5, Y = p.Y - 5, W = 10, H = 10, Text = tip, Call = call, Grid = g4 });
                 continue;
             }
             placed.Add((bx, by, w, h));
+            if (blink && BlinkOn)
+            {
+                g.FillRoundRect(bx - 4, by - 4, w + 8, h + 8, 7, Theme.WithAlpha(ColNewSquare, 90));
+                g.StrokeRoundRect(bx - 4, by - 4, w + 8, h + 8, 7, ColNewSquare, 3);
+            }
             // coda del fumetto: triangolo dal bordo più vicino al punto
             var n = Nearest(bx, by, w, h, p);
             double dx = p.X - n.X, dy = p.Y - n.Y, len = Math.Sqrt(dx * dx + dy * dy);
@@ -581,8 +623,8 @@ public sealed class MapRenderer
             g.StrokeRoundRect(bx, by, w, h, 4, border, 1.8, s.PosApprox);
             g.DrawText(snr, bx + (w - sz1.X) / 2, by + 2, 12, fg, true);
             if (st.BubbleCalls) g.DrawText(call, bx + (w - sz2.X) / 2, by + 2 + sz1.Y - 1, 9, fg, false);
-            Hits.Add(new HitArea { X = bx, Y = by, W = w, H = h, Text = tip });
-            Hits.Add(new HitArea { X = p.X - 5, Y = p.Y - 5, W = 10, H = 10, Text = tip });
+            Hits.Add(new HitArea { X = bx, Y = by, W = w, H = h, Text = tip, Call = call, Grid = g4 });
+            Hits.Add(new HitArea { X = p.X - 5, Y = p.Y - 5, W = 10, H = 10, Text = tip, Call = call, Grid = g4 });
         }
     }
 
@@ -606,9 +648,13 @@ public sealed class MapRenderer
                 var sz2 = st.BubbleCalls ? g.MeasureText(d.Call, 9, false) : new P2(0, 0);
                 double w = Math.Max(sz1.X, sz2.X) + 22, h = sz1.Y + (st.BubbleCalls ? sz2.Y : 0) + 8;
                 var tip = $"{L.T("Mia decodifica")} {d.Call} — {snr} dB · {d.Band} {d.Mode} · {d.Time:HH:mm} UTC · {d.Km:N0} km, az {d.Az:0}° · \"{d.Message}\"" + (d.PosApprox ? " · " + L.T("posizione del paese (cty.dat)") : "");
+                var g4 = Grid4(d.Grid, d.Pos, d.PosApprox);
+                bool isNew = NewSquare(st, f, d.Call, g4, out var blink);
+                if (isNew) tip += " · ★ " + L.F("quadrato nuovo {0}", g4);
+                tip += " · " + L.T("doppio clic: chiama la stazione");
                 if (!FindSpot(placed, p, w, h + 8, out var bx, out var by))
                 {
-                    Hits.Add(new HitArea { X = p.X - 6, Y = p.Y - 6, W = 12, H = 12, Text = tip });
+                    Hits.Add(new HitArea { X = p.X - 6, Y = p.Y - 6, W = 12, H = 12, Text = tip, Call = d.Call, Grid = g4 });
                     continue;
                 }
                 placed.Add((bx, by, w, h + 8));
@@ -624,12 +670,17 @@ public sealed class MapRenderer
                     g.FillEllipse(cx, cy, r, r, fill);
                     g.StrokeEllipse(cx, cy, r, r, ColDecode, 1.2);
                 }
+                if (blink && BlinkOn)
+                {
+                    g.FillEllipse(bx + w / 2, ey + h / 2, w / 2 + 5, h / 2 + 5, Theme.WithAlpha(ColNewSquare, 90));
+                    g.StrokeEllipse(bx + w / 2, ey + h / 2, w / 2 + 5, h / 2 + 5, ColNewSquare, 3);
+                }
                 g.FillEllipse(bx + w / 2, ey + h / 2, w / 2, h / 2, fill);
                 g.StrokeEllipse(bx + w / 2, ey + h / 2, w / 2, h / 2, ColDecode, 1.8);
                 g.DrawText(snr, bx + (w - sz1.X) / 2, ey + 4, 12, fg, true);
                 if (st.BubbleCalls) g.DrawText(d.Call, bx + (w - sz2.X) / 2, ey + 3 + sz1.Y, 9, fg, false);
-                Hits.Add(new HitArea { X = bx, Y = ey, W = w, H = h, Text = tip });
-                Hits.Add(new HitArea { X = p.X - 6, Y = p.Y - 6, W = 12, H = 12, Text = tip });
+                Hits.Add(new HitArea { X = bx, Y = ey, W = w, H = h, Text = tip, Call = d.Call, Grid = g4 });
+                Hits.Add(new HitArea { X = p.X - 6, Y = p.Y - 6, W = 12, H = 12, Text = tip, Call = d.Call, Grid = g4 });
             }
     }
 

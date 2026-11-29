@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: now listens on {0} (copy in
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	In 1 hour the sun sets here (at {0} UTC)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	Here the sun rose 1 hour ago (at {0} UTC)
 Terminatore: qui il sole sorge o tramonta adesso	Terminator: here the sun is rising or setting now
+quadrato nuovo {0}	new square {0}
+doppio clic: chiama la stazione	double-click: call the station
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	no digital-mode program connected via UDP (WSJT-X, JTDX or MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: request to call {1} sent
+invio UDP non riuscito	UDP sending failed
+l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP listening is off: turn it on in Settings

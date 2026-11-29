@@ -18,10 +18,25 @@ public sealed class MapControl : Control
     bool _drag;
     string _hover = "";
 
+    /// <summary>Esito della richiesta di chiamata (doppio clic su un fumetto), da mostrare nella barra in basso.</summary>
+    public event Action<string> CallRequested;
+    readonly Avalonia.Threading.DispatcherTimer _blink;
+
     public MapControl()
     {
         ClipToBounds = true;
         Focusable = true;
+        // i fumetti dei quadrati nuovi lampeggiano: si ridisegna ogni mezzo secondo solo se ce n'è qualcuno
+        _blink = new Avalonia.Threading.DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+        _blink.Tick += (_, _) => { if (Renderer.Blinking) InvalidateVisual(); };
+        _blink.Start();
+    }
+
+    HitArea CallHit(double x, double y)
+    {
+        for (int i = Renderer.Hits.Count - 1; i >= 0; i--)
+            if (Renderer.Hits[i].Call != "" && Renderer.Hits[i].Contains(x, y)) return Renderer.Hits[i];
+        return null;
     }
 
     public override void Render(DrawingContext context)
@@ -64,7 +79,13 @@ public sealed class MapControl : Control
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
-        if (e.ClickCount == 2) { ResetView(); return; }
+        if (e.ClickCount == 2)
+        {
+            var pt = e.GetPosition(this);
+            var h = State != null ? CallHit(pt.X, pt.Y) : null;
+            if (h != null) CallRequested?.Invoke(State.RequestCall(h.Call, h.Grid)); else ResetView();
+            return;
+        }
         _last = e.GetPosition(this);
         _drag = true;
         e.Pointer.Capture(this);

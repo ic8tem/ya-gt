@@ -301,3 +301,9 @@ CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: τώρα ακούει στ�
 Fra 1 ora qui tramonta il sole (alle {0} UTC)	Σε 1 ώρα εδώ δύει ο ήλιος (στις {0} UTC)
 Qui il sole è sorto 1 ora fa (alle {0} UTC)	Εδώ ο ήλιος ανέτειλε πριν από 1 ώρα (στις {0} UTC)
 Terminatore: qui il sole sorge o tramonta adesso	Τερματιστής: εδώ ο ήλιος ανατέλλει ή δύει τώρα
+quadrato nuovo {0}	νέο τετράγωνο {0}
+doppio clic: chiama la stazione	διπλό κλικ: κάλεσε τον σταθμό
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	κανένα ψηφιακό πρόγραμμα συνδεδεμένο μέσω UDP (WSJT-X, JTDX ή MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: στάλθηκε αίτημα κλήσης του {1}
+invio UDP non riuscito	η αποστολή UDP απέτυχε
+l'ascolto UDP è spento: accendilo nelle Impostazioni	η ακρόαση UDP είναι ανενεργή: ενεργοποίησέ τη στις Ρυθμίσεις
