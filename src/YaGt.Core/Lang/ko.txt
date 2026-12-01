@@ -310,3 +310,61 @@ l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP 수신이 꺼져 있�
 Clic sul fumetto: traiettoria SP e LP	말풍선 클릭: SP와 LP 경로
 SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP(짧은 경로) {0} 방향: 방위각 {1:0}°, {2:N0} km
 LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP(긴 경로) {0} 방향: 방위각 {1:0}°, {2:N0} km
+manuale	수동
+manuale, indici in rete non raggiungibili	수동, 온라인 지수에 연결할 수 없음
+Calcolo della previsione…	예보 계산 중…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	지도의 말풍선을 클릭(또는 위에 로케이터 입력)하면 그 국으로의 예보가 나옵니다.
+Errore nella previsione: 	예보 오류: 
+lui trasmette, io ricevo	상대가 송신, 내가 수신
+io trasmetto, lui riceve	내가 송신, 상대가 수신
+via lunga (LP)	롱 패스 (LP)
+via corta (SP)	쇼트 패스 (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, 방위 {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	업데이트 중…
+isotropa	등방성
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	{0}월   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, 필요 SNR {6} dB (2500 Hz)   ·   잡음 {7}   ·   안테나: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0}이고 경로가 높은 자기 위도(최대 {1:0}°)를 지납니다: 모델은 폭풍을 보지 못하므로 예보가 낙관적입니다.
+Migliore	최적
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: 신뢰도 {2:0}%, SNR {3} dB (2500 Hz) (10%-90%: {4}…{5}), MUFday {6:0.00}, 모드 {7}, 앙각 {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · 최근 1시간 스팟으로 {0} dB 보정됨
+Spot 60 min	스팟 60분
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: 최근 1시간 스팟 {1}개 (WSJT SNR 포함 {2}개), 그중 {3}개는 모델이 닫혔다고 본 경로 (신뢰도 10% 미만). 수신값 빼기 예보: {4} dB; 현재 시각에 적용한 보정: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP 엔진 (DVOACAP의 C# 이식, VE3NEA): 이번 달의 월간 중앙값, 표시된 SSN 사용. 색 = 신뢰도, 숫자 = SNR 중앙값.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Es, 산란, 오로라, TEP, 그레이라인 향상은 예보하지 않으며 현재의 폭풍과 플레어도 보지 못합니다. 테두리 = 그 시간의 최적 밴드.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	최근 1시간 스팟(나를 들은 국, 내가 들은 국)이 현재 전후 시간을 보정합니다: 파랑/빨강 점 = 위/아래로 보정. "!" = 닫혔다고 본 경로의 스팟.
+file d'antenna troppo corto	안테나 파일이 너무 짧습니다
+tabella d'antenna incompleta	안테나 표가 불완전합니다
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	안테나 유형 {0}은(는) 지원되지 않습니다 (11, 13, 14만)
+Mappa	지도
+Propagazione (sperimentale)	전파 (실험)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	상대국 로케이터; 비우면 = 지도에서 클릭한 국
+Via corta (SP)	쇼트 패스 (SP)
+Via lunga (LP)	롱 패스 (LP)
+SNR richiesto (dB)	필요 SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	2500 Hz 기준 SNR, WSJT-X와 같음: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	자동 (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	수동 SSN (온라인 지수에 연결할 수 없을 때도 사용)
+Correggi con gli spot	스팟으로 보정
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	예보를 최근 1시간 스팟과 비교해 현재 전후 시간을 보정합니다
+Mia antenna	내 안테나
+File VOACAP…	VOACAP 파일…
+Rotativa (punta la stazione)	회전식 (상대국을 향함)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	유형 13 파일(방위별 이득)만 해당: 끄면 옆의 고정 방향을 사용
+direzione fissa (°)	고정 방향 (°)
+isotropa (0 dBi)	등방성 (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	VOACAP 안테나 파일 (유형 11, 13 또는 14)
+Industriale	공업 지역
+Residenziale	주거 지역
+Rurale	시골
+Isolato	외딴 곳
+Verso	대상
+locatore	로케이터
+Io trasmetto	내가 송신
+Io ricevo	내가 수신
+Modo	모드
+Potenza (W)	출력 (W)
+Rumore	잡음
+Manuale	수동
+Isotropa	등방성
+Ricalcola	다시 계산

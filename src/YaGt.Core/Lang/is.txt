@@ -310,3 +310,61 @@ l'ascolto UDP è spento: accendilo nelle Impostazioni	slökkt er á UDP-hlustun:
 Clic sul fumetto: traiettoria SP e LP	Smelltu á blöðru: leið SP og LP
 SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (stutta leið) til {0}: stefna {1:0}°, {2:N0} km
 LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (langa leið) til {0}: stefna {1:0}°, {2:N0} km
+manuale	handvirkt
+manuale, indici in rete non raggiungibili	handvirkt, vísitölur á netinu nást ekki
+Calcolo della previsione…	Reikna spána…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	Smelltu á blöðru á kortinu (eða skrifaðu staðsetningarkóða hér fyrir ofan) fyrir spána til þeirrar stöðvar.
+Errore nella previsione: 	Villa í spánni: 
+lui trasmette, io ricevo	hann sendir, ég tek á móti
+io trasmetto, lui riceve	ég sendi, hann tekur á móti
+via lunga (LP)	löng leið (LP)
+via corta (SP)	stutt leið (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, stefna {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	uppfæri…
+isotropa	jafnátta
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	Mánuður {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, krafist SNR {6} dB (2500 Hz)   ·   suð {7}   ·   loftnet: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} og leið á háum segulbreiddum (allt að {1:0}°): líkanið sér ekki storminn, spáin er of bjartsýn.
+Migliore	Best
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: áreiðanleiki {2:0}%, SNR {3} dB í 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, háttur {7}, hæðarhorn {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · leiðrétt um {0} dB með spottum síðustu klukkustundar
+Spot 60 min	Spot 60 mín
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spot síðustu klukkustund ({2} með WSJT-SNR), {3} á leiðum sem líkanið taldi lokaðar (áreiðanleiki undir 10%). Heyrt mínus spáð: {4} dB; leiðrétting fyrir núverandi klukkustund: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP-vél (C#-útgáfa af DVOACAP, VE3NEA): mánaðarmiðgildi núverandi mánaðar, með tilgreindu SSN. Litur = áreiðanleiki, tala = miðgildi SNR.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Spáir ekki Es, dreifingu, norðurljósum, TEP né greyline-styrkingu; sér ekki storma og blossa augnabliksins. Rammi = besta band klukkustundarinnar.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Spot síðustu klukkustundar (hver heyrir í mér, hvern ég heyri) leiðrétta stundirnar kringum núna: blár/rauður punktur = leiðrétt upp/niður. "!" = spot á leiðum sem taldar voru lokaðar.
+file d'antenna troppo corto	loftnetsskráin er of stutt
+tabella d'antenna incompleta	loftnetstaflan er ófullgerð
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	loftnetsgerð {0} ekki studd (aðeins 11, 13 og 14)
+Mappa	Kort
+Propagazione (sperimentale)	Útbreiðsla (tilraun)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	Staðsetningarkóði stöðvarinnar; autt = stöðin sem smellt var á á kortinu
+Via corta (SP)	Stutt leið (SP)
+Via lunga (LP)	Löng leið (LP)
+SNR richiesto (dB)	Krafist SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR í 2500 Hz, eins og í WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	Sjálfvirkt (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Handvirkt SSN (líka notað ef vísitölur á netinu nást ekki)
+Correggi con gli spot	Leiðrétta með spottum
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Ber spána saman við spot síðustu klukkustundar og leiðréttir stundirnar kringum núna
+Mia antenna	Loftnetið mitt
+File VOACAP…	VOACAP-skrá…
+Rotativa (punta la stazione)	Snúanlegt (bendir á stöðina)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Aðeins fyrir skrár af gerð 13 (mögnun eftir stefnu): slökkt = fasta stefnan við hliðina gildir
+direzione fissa (°)	föst stefna (°)
+isotropa (0 dBi)	jafnátta (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	VOACAP-loftnetsskrá (gerð 11, 13 eða 14)
+Industriale	Iðnaður
+Residenziale	Íbúðahverfi
+Rurale	Dreifbýli
+Isolato	Afskekkt
+Verso	Til
+locatore	staðsetningarkóði
+Io trasmetto	Ég sendi
+Io ricevo	Ég tek á móti
+Modo	Háttur
+Potenza (W)	Afl (W)
+Rumore	Suð
+Manuale	Handvirkt
+Isotropa	Jafnátta
+Ricalcola	Endurreikna

@@ -68,6 +68,69 @@ public sealed class AppState
 
     public readonly Dictionary<string, DateTime> NewSquareSeen = new Dictionary<string, DateTime>();
 
+    // --- previsione di propagazione (linguetta sperimentale)
+    public readonly PropSettings Prop = new PropSettings();
+    public readonly SpaceWeather SpaceWx = new SpaceWeather();
+    public PropTable PropResult;
+    public volatile bool PropBusy;
+    /// <summary>Locatore scritto nella linguetta: se valido sostituisce la stazione cliccata.</summary>
+    public string PropLoc = "";
+    public event Action PropUpdated;
+    string _propKey = "";
+    bool _propAgain;
+
+    /// <summary>Destinazione della previsione: il locatore scritto, altrimenti la stazione cliccata.</summary>
+    public bool PropTarget(out LatLon pos, out string call)
+    {
+        call = "";
+        if (Locator.TryToLatLon((PropLoc ?? "").Trim(), out pos)) { call = PropLoc.Trim().ToUpperInvariant(); return true; }
+        if (SelPos.HasValue) { pos = SelPos.Value; call = SelCall; return true; }
+        return false;
+    }
+
+    /// <summary>Ricalcola la previsione se è cambiato qualcosa (o se sono passati 10 minuti, per la correzione con gli spot).</summary>
+    public void RequestProp(bool force = false)
+    {
+        if (!PropTarget(out var pos, out var call))
+        {
+            if (PropResult != null) { PropResult = null; _propKey = ""; PropUpdated?.Invoke(); }
+            return;
+        }
+        var s = Prop.Clone();
+        string key = string.Join("|", pos.ToString(), call, s.Mode, s.ReqSnr, s.PowerW, s.Noise, s.MinAngleDeg, s.Reverse, s.LongPath, s.SsnMode, s.SsnManual,
+                                 s.AntFile, s.AntRotating, s.AntBearing, s.Nowcast, MyLoc);
+        bool stale = PropResult == null || (DateTime.UtcNow - PropResult.Computed).TotalMinutes >= 10 || PropResult.Computed.Hour != DateTime.UtcNow.Hour;
+        if (!force && key == _propKey && !stale) return;
+        if (PropBusy) { _propAgain = true; return; }
+        _propKey = key;
+        PropBusy = true;
+        PropUpdated?.Invoke();
+        Task.Run(async () =>
+        {
+            try
+            {
+                if (s.SsnMode != "manual" && (DateTime.UtcNow - SpaceWx.Loaded).TotalHours >= 3)
+                    await SpaceWx.LoadAsync(Http, CancellationToken.None);
+                double ssn; string src;
+                if (s.SsnMode != "manual" && SpaceWx.Ssn.HasValue) { ssn = SpaceWx.Ssn.Value; src = SpaceWx.SsnSource; }
+                else { ssn = s.SsnManual; src = s.SsnMode == "manual" ? L.T("manuale") : L.T("manuale, indici in rete non raggiungibili"); }
+                var now = DateTime.UtcNow;
+                PropResult = PropForecast.Compute(Home, pos, call, s, ssn, src, SpaceWx.Kp, now, Spots.Snapshot(now, 60));
+            }
+            catch (Exception ex)
+            {
+                ErrorLog.Write("previsione di propagazione", ex);
+                PropResult = new PropTable { Error = ex.Message, Computed = DateTime.UtcNow };
+            }
+            finally
+            {
+                PropBusy = false;
+                PropUpdated?.Invoke();
+                if (_propAgain) { _propAgain = false; RequestProp(); }
+            }
+        });
+    }
+
     /// <summary>Doppio clic su un fumetto: chiede al programma digitale (via UDP) di chiamare quella stazione.</summary>
     public string RequestCall(string call, string grid)
     {
@@ -216,6 +279,7 @@ public sealed class AppState
         Udp2Host = S.Get("udp2_host", "127.0.0.1");
         Udp2Port = S.GetInt("udp2_port", 2333);
         Updater.Enabled = S.GetBool("auto_update", true);
+        Prop.Load(S);
     }
 
     public void SaveSettings()
@@ -232,6 +296,7 @@ public sealed class AppState
         S.SetBool("udp_forward", Udp.Forward); S.Set("udp_forward_host", Udp.ForwardHost); S.SetInt("udp_forward_port", Udp.ForwardPort); S.Set("udp_forward_to", Udp.ForwardTo);
         S.Set("band", BandFilter); S.SetInt("age_min", AgeMin); S.SetInt("refresh_min", RefreshMin);
         S.Set("proj", Proj == ProjKind.Azimuthal ? "azi" : "merc"); S.Set("theme", ThemeKey); S.Set("qlog_path", QLogPath); S.Set("log_sources", string.Join("|", StationLogs.Lines(LogSources))); S.SetBool("udp_check_start", UdpCheckAtStart); S.Set("udp2_mode", Udp2Mode); S.Set("udp2_host", Udp2Host); S.SetInt("udp2_port", Udp2Port); S.SetBool("auto_update", Updater.Enabled);
+        Prop.Save(S);
         S.Save();
     }
 

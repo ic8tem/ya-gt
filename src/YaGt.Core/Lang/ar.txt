@@ -310,3 +310,61 @@ l'ascolto UDP è spento: accendilo nelle Impostazioni	الاستماع عبر UD
 Clic sul fumetto: traiettoria SP e LP	النقر على الفقاعة: مسار SP وLP
 SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (المسار القصير) نحو {0}: السمت {1:0}°، {2:N0} كم
 LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (المسار الطويل) نحو {0}: السمت {1:0}°، {2:N0} كم
+manuale	يدوي
+manuale, indici in rete non raggiungibili	يدوي، المؤشرات على الإنترنت غير متاحة
+Calcolo della previsione…	جارٍ حساب التنبؤ…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	انقر فقاعة على الخريطة (أو اكتب محدد موقع في الأعلى) للحصول على التنبؤ نحو تلك المحطة.
+Errore nella previsione: 	خطأ في التنبؤ: 
+lui trasmette, io ricevo	هو يرسل، أنا أستقبل
+io trasmetto, lui riceve	أنا أرسل، هو يستقبل
+via lunga (LP)	المسار الطويل (LP)
+via corta (SP)	المسار القصير (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} كم، السمت {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	جارٍ التحديث…
+isotropa	متناحية
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	الشهر {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}، SNR المطلوبة {6} dB (2500 Hz)   ·   الضوضاء {7}   ·   الهوائي: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} ومسار في خطوط عرض مغناطيسية عالية (حتى {1:0}°): النموذج لا يرى العاصفة، والتنبؤ متفائل.
+Migliore	الأفضل
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC، {1}: الموثوقية {2:0}%، SNR {3} dB في 2500 Hz (10%-90%: {4}…{5})، MUFday {6:0.00}، النمط {7}، زاوية الارتفاع {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · مصحح بمقدار {0} dB حسب سبوتات الساعة الأخيرة
+Spot 60 min	سبوتات 60 دقيقة
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} سبوت في الساعة الأخيرة ({2} مع SNR WSJT)، و{3} على مسارات اعتبرها النموذج مغلقة (الموثوقية أقل من 10%). المسموع ناقص المتوقع: {4} dB؛ التصحيح المطبق على الساعة الحالية: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	محرك VOACAP (نقل DVOACAP إلى C#، VE3NEA): الوسيط الشهري للشهر الحالي مع SSN المعروض. اللون = الموثوقية، الرقم = SNR الوسيطة.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	لا يتنبأ بـ Es أو التشتت أو الشفق أو TEP أو التحسن في الخط الرمادي؛ ولا يرى العواصف والتوهجات الحالية. الإطار = أفضل نطاق في الساعة.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	سبوتات الساعة الأخيرة (من يسمعني، ومن أسمعه) تصحح الساعات القريبة من الآن: نقطة زرقاء/حمراء = تصحيح للأعلى/للأسفل. "!" = سبوتات على مسارات اعتُبرت مغلقة.
+file d'antenna troppo corto	ملف الهوائي قصير جدًا
+tabella d'antenna incompleta	جدول الهوائي غير مكتمل
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	نوع الهوائي {0} غير مدعوم (فقط 11 و13 و14)
+Mappa	الخريطة
+Propagazione (sperimentale)	الانتشار (تجريبي)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	محدد موقع المحطة؛ فارغ = المحطة التي نُقرت على الخريطة
+Via corta (SP)	المسار القصير (SP)
+Via lunga (LP)	المسار الطويل (LP)
+SNR richiesto (dB)	SNR المطلوبة (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR في 2500 Hz، كما في WSJT-X: FT8 -21، FT4 -17، CW -15، SSB +3
+Automatico (eSSN KC2G)	تلقائي (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	SSN يدوي (يُستخدم أيضًا إذا كانت المؤشرات على الإنترنت غير متاحة)
+Correggi con gli spot	التصحيح بالسبوتات
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	يقارن التنبؤ بسبوتات الساعة الأخيرة ويصحح الساعات القريبة من الآن
+Mia antenna	هوائيي
+File VOACAP…	ملف VOACAP…
+Rotativa (punta la stazione)	دوّار (موجّه نحو المحطة)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	لملفات النوع 13 فقط (الكسب حسب السمت): عند الإيقاف يُستخدم الاتجاه الثابت المجاور
+direzione fissa (°)	اتجاه ثابت (°)
+isotropa (0 dBi)	متناحية (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	ملف هوائي VOACAP (النوع 11 أو 13 أو 14)
+Industriale	صناعي
+Residenziale	سكني
+Rurale	ريفي
+Isolato	نائي
+Verso	نحو
+locatore	محدد الموقع
+Io trasmetto	أنا أرسل
+Io ricevo	أنا أستقبل
+Modo	النمط
+Potenza (W)	القدرة (W)
+Rumore	الضوضاء
+Manuale	يدوي
+Isotropa	متناحية
+Ricalcola	إعادة الحساب

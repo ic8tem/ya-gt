@@ -310,3 +310,61 @@ l'ascolto UDP è spento: accendilo nelle Impostazioni	mendengarkan UDP mati: nya
 Clic sul fumetto: traiettoria SP e LP	Klik gelembung: jalur SP dan LP
 SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (jalur pendek) ke {0}: azimut {1:0}°, {2:N0} km
 LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (jalur panjang) ke {0}: azimut {1:0}°, {2:N0} km
+manuale	manual
+manuale, indici in rete non raggiungibili	manual, indeks daring tidak terjangkau
+Calcolo della previsione…	Menghitung prakiraan…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	Klik gelembung di peta (atau ketik lokator di atas) untuk prakiraan ke stasiun itu.
+Errore nella previsione: 	Kesalahan prakiraan: 
+lui trasmette, io ricevo	dia memancar, saya menerima
+io trasmetto, lui riceve	saya memancar, dia menerima
+via lunga (LP)	jalur panjang (LP)
+via corta (SP)	jalur pendek (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	memperbarui…
+isotropa	isotropik
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	Bulan {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR yang diperlukan {6} dB (2500 Hz)   ·   derau {7}   ·   antena: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} dan jalur di lintang magnetik tinggi (hingga {1:0}°): model tidak melihat badai, prakiraan terlalu optimis.
+Migliore	Terbaik
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: keandalan {2:0}%, SNR {3} dB dalam 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, mode {7}, sudut elevasi {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · dikoreksi {0} dB dengan spot satu jam terakhir
+Spot 60 min	Spot 60 mnt
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spot dalam satu jam terakhir ({2} dengan SNR WSJT), {3} pada jalur yang dianggap tertutup oleh model (keandalan di bawah 10%). Terdengar dikurangi prakiraan: {4} dB; koreksi untuk jam sekarang: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	Mesin VOACAP (port C# dari DVOACAP, VE3NEA): median bulanan bulan ini, dengan SSN yang ditampilkan. Warna = keandalan, angka = median SNR.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Tidak memprakirakan Es, hamburan, aurora, TEP atau peningkatan greyline; tidak melihat badai dan suar saat ini. Bingkai = pita terbaik pada jam itu.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Spot satu jam terakhir (siapa yang mendengar saya, siapa yang saya dengar) mengoreksi jam-jam di sekitar sekarang: titik biru/merah = dikoreksi naik/turun. "!" = spot pada jalur yang dianggap tertutup.
+file d'antenna troppo corto	berkas antena terlalu pendek
+tabella d'antenna incompleta	tabel antena tidak lengkap
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	jenis antena {0} tidak didukung (hanya 11, 13 dan 14)
+Mappa	Peta
+Propagazione (sperimentale)	Propagasi (eksperimental)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	Lokator stasiun; kosong = stasiun yang diklik di peta
+Via corta (SP)	Jalur pendek (SP)
+Via lunga (LP)	Jalur panjang (LP)
+SNR richiesto (dB)	SNR yang diperlukan (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR dalam 2500 Hz, seperti di WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	Otomatis (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	SSN manual (juga dipakai jika indeks daring tidak terjangkau)
+Correggi con gli spot	Koreksi dengan spot
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Membandingkan prakiraan dengan spot satu jam terakhir dan mengoreksi jam-jam di sekitar sekarang
+Mia antenna	Antena saya
+File VOACAP…	Berkas VOACAP…
+Rotativa (punta la stazione)	Dapat diputar (mengarah ke stasiun)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Hanya untuk berkas jenis 13 (penguatan per azimut): jika mati, arah tetap di sebelahnya yang berlaku
+direzione fissa (°)	arah tetap (°)
+isotropa (0 dBi)	isotropik (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	Berkas antena VOACAP (jenis 11, 13 atau 14)
+Industriale	Industri
+Residenziale	Permukiman
+Rurale	Pedesaan
+Isolato	Terpencil
+Verso	Ke
+locatore	lokator
+Io trasmetto	Saya memancar
+Io ricevo	Saya menerima
+Modo	Mode
+Potenza (W)	Daya (W)
+Rumore	Derau
+Manuale	Manual
+Isotropa	Isotropik
+Ricalcola	Hitung ulang

@@ -87,7 +87,7 @@ public sealed class MapPanel : Control
     protected override void OnMouseUp(MouseEventArgs e)
     {
         base.OnMouseUp(e);
-        if (_drag && e.Button == MouseButtons.Left && Math.Abs(e.X - _down.X) < 4 && Math.Abs(e.Y - _down.Y) < 4 && State != null && State.ClickPaths)
+        if (_drag && e.Button == MouseButtons.Left && Math.Abs(e.X - _down.X) < 4 && Math.Abs(e.Y - _down.Y) < 4 && State != null)
         {
             // clic senza trascinare: sul fumetto sceglie la stazione per la traiettoria SP/LP, fuori la toglie
             HitArea h = null;
@@ -196,6 +196,7 @@ public sealed class MainForm : Form
     readonly Timer _tick;
     readonly ToolTip _tips = new ToolTip();
     ComboBox _lotwTag;
+    PropPage _prop;
     List<string> _lotwTags = new List<string>();
 
     public MainForm(AppState st)
@@ -227,7 +228,15 @@ public sealed class MainForm : Form
         var left = new FlowLayoutPanel { Dock = DockStyle.Left, Width = 262, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true, BackColor = W.C(W.Th.Panel), Padding = new Padding(8, 4, 4, 8) };
         BuildLayers(left);
 
-        Controls.Add(_map);
+        // al centro due linguette: la mappa e la previsione di propagazione (sperimentale)
+        _map.Dock = DockStyle.Fill;
+        _prop = new PropPage(st, Theme.Get(st.ThemeKey)) { Dock = DockStyle.Fill };
+        var tabs = new TabControl { Dock = DockStyle.Fill, Font = W.Ui };
+        var tMap = new TabPage("Mappa"); tMap.Controls.Add(_map);
+        var tProp = new TabPage("Propagazione (sperimentale)"); tProp.Controls.Add(_prop);
+        tabs.TabPages.Add(tMap); tabs.TabPages.Add(tProp);
+        tabs.SelectedIndexChanged += (_, _) => { _prop.Active = tabs.SelectedIndex == 1; if (_prop.Active) st.RequestProp(); };
+        Controls.Add(tabs);
         Controls.Add(left);
         Controls.Add(BuildToolbar());
         Controls.Add(bottom);
@@ -291,7 +300,7 @@ public sealed class MainForm : Form
         p.Controls.Add(W.Check("Le mie decodifiche (UDP)", _st.LayerDecodes, v => { _st.LayerDecodes = v; Redraw(); }, _tips, "Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale"));
         p.Controls.Add(W.Check("Nominativo nei fumetti", _st.BubbleCalls, v => { _st.BubbleCalls = v; Redraw(); }));
         p.Controls.Add(W.Check("Percorsi (cerchio massimo)", _st.LayerPaths, v => { _st.LayerPaths = v; Redraw(); }));
-        p.Controls.Add(W.Check("Clic sul fumetto: traiettoria SP e LP", _st.ClickPaths, v => { _st.ClickPaths = v; if (!v) _st.SelPos = null; Redraw(); }));
+        p.Controls.Add(W.Check("Clic sul fumetto: traiettoria SP e LP", _st.ClickPaths, v => { _st.ClickPaths = v; Redraw(); }));
         p.Controls.Add(W.Check("Griglia Maidenhead", _st.LayerGrid, v => { _st.LayerGrid = v; Redraw(); }));
         p.Controls.Add(W.Check("Greyline (giorno/notte)", _st.LayerGreyline, v => { _st.LayerGreyline = v; Redraw(); }));
         p.Controls.Add(W.Check("Propagazione KC2G", _st.LayerKc2g, v => { _st.LayerKc2g = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.Invalidate(); }, _tips, "prop.kc2g.com: curve della MUF(3000) o della foF2"));
@@ -320,7 +329,7 @@ public sealed class MainForm : Form
         p.Controls.Add(Ind(W.Check("Rete skimmer", _st.Cl2Skimmer, v => _st.SetSkimmer(v))));
         p.Controls.Add(W.Check("Decodifiche UDP (WSJT-X/MSHV)", _st.UdpEnabled, v => { _st.UdpEnabled = v; _st.SaveSettings(); _st.ApplySources(); }));
         p.Controls.Add(Sec("Tema"));
-        p.Controls.Add(W.Combo(new[] { "Chiaro (YA-NEC)", "Notte" }, _st.ThemeKey == "notte" ? 1 : 0, i => { _st.ThemeKey = i == 1 ? "notte" : "chiaro"; _map.Theme = Theme.Get(_st.ThemeKey); Redraw(); }, 170));
+        p.Controls.Add(W.Combo(new[] { "Chiaro (YA-NEC)", "Notte" }, _st.ThemeKey == "notte" ? 1 : 0, i => { _st.ThemeKey = i == 1 ? "notte" : "chiaro"; _map.Theme = Theme.Get(_st.ThemeKey); _prop?.SetTheme(_map.Theme); Redraw(); }, 170));
     }
 
     TrackBar Track(int value, Action<int> changed)
@@ -673,5 +682,128 @@ public sealed class UdpCheckForm : Form
         }
         if (extra != "") { _box.SelectionColor = Color.Black; _box.SelectionFont = new Font("Segoe UI", 9.5f, FontStyle.Bold); _box.AppendText(extra + "\n"); }
         _fix.Enabled = r.Any(x => x.Fix != null);
+    }
+}
+
+/// <summary>Tabella della previsione di propagazione (PropRenderer), con suggerimenti al passaggio del mouse.</summary>
+public sealed class PropPanel : Control
+{
+    public readonly PropRenderer Renderer = new PropRenderer();
+    public AppState State;
+    public Theme Theme = Theme.Get("chiaro");
+    readonly ToolTip _tip = new ToolTip { InitialDelay = 200, ReshowDelay = 100, AutoPopDelay = 20000 };
+    string _hover = "";
+
+    public PropPanel()
+    {
+        SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer | ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
+    }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        if (State == null) return;
+        try { Renderer.Render(new GdiCanvas(e.Graphics), State.PropResult, State.PropBusy, Theme, ClientSize.Width, ClientSize.Height, DateTime.UtcNow); }
+        catch (Exception ex) { ErrorLog.Write("disegno della previsione", ex); }
+    }
+
+    protected override void OnMouseMove(MouseEventArgs e)
+    {
+        base.OnMouseMove(e);
+        string text = "";
+        for (int i = Renderer.Hits.Count - 1; i >= 0; i--)
+            if (Renderer.Hits[i].Contains(e.X, e.Y)) { text = Renderer.Hits[i].Text; break; }
+        if (text == _hover) return;
+        _hover = text;
+        if (text.Length > 0) _tip.Show(text, this, e.X + 14, e.Y + 18, 20000); else _tip.Hide(this);
+    }
+}
+
+/// <summary>Linguetta "Propagazione (sperimentale)" della versione Windows 7.</summary>
+public sealed class PropPage : Panel
+{
+    readonly AppState _st;
+    readonly PropPanel _table;
+    readonly Label _ant;
+    readonly Timer _timer = new Timer { Interval = 2000 };
+    readonly ToolTip _tips = new ToolTip();
+    public bool Active;
+
+    static double Num(string s, double def) =>
+        double.TryParse((s ?? "").Trim().Replace(',', '.'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var v) ? v : def;
+
+    static string F(double v, string fmt) => v.ToString(fmt, System.Globalization.CultureInfo.InvariantCulture);
+
+    public PropPage(AppState st, Theme th)
+    {
+        _st = st;
+        var p = st.Prop;
+        _table = new PropPanel { State = st, Theme = th, Dock = DockStyle.Fill };
+        void Changed() { st.SaveSettings(); st.RequestProp(true); _table.Invalidate(); }
+        TextBox Box(string text, int w, Action<string> set, string tip = null)
+        {
+            var b = new TextBox { Text = text, Width = w, Font = W.Ui, Margin = new Padding(3, 4, 3, 3) };
+            b.Leave += (_, _) => set(b.Text);
+            b.KeyDown += (_, e) => { if (e.KeyCode == Keys.Enter) { set(b.Text); e.SuppressKeyPress = true; } };
+            if (tip != null) _tips.SetToolTip(b, L.T(tip));
+            return b;
+        }
+
+        var bar = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, WrapContents = true, BackColor = W.C(W.Th.Bar), Padding = new Padding(4, 2, 4, 2) };
+        bar.Controls.Add(W.Label("Verso"));
+        bar.Controls.Add(Box(st.PropLoc, 80, v => { st.PropLoc = (v ?? "").Trim(); st.RequestProp(true); _table.Invalidate(); }, "Locatore della stazione; vuoto = la stazione cliccata sulla mappa"));
+        bar.Controls.Add(W.Combo(new[] { "Via corta (SP)", "Via lunga (LP)" }, p.LongPath ? 1 : 0, i => { p.LongPath = i == 1; Changed(); }, 120));
+        bar.Controls.Add(W.Combo(new[] { "Io trasmetto", "Io ricevo" }, p.Reverse ? 1 : 0, i => { p.Reverse = i == 1; Changed(); }, 105));
+        bar.Controls.Add(W.Label("Modo"));
+        TextBox req = null;
+        bar.Controls.Add(W.Combo(PropSettings.Modes, p.Mode, i => { p.Mode = i; p.ReqSnr = PropSettings.ModeSnr[i]; if (req != null) req.Text = F(p.ReqSnr, "0.#"); Changed(); }, 60));
+        bar.Controls.Add(W.Label("SNR richiesto (dB)"));
+        req = Box(F(p.ReqSnr, "0.#"), 40, v => { p.ReqSnr = Num(v, p.ReqSnr); Changed(); }, "SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3");
+        bar.Controls.Add(req);
+        bar.Controls.Add(W.Label("Potenza (W)"));
+        bar.Controls.Add(Box(F(p.PowerW, "0.#"), 50, v => { p.PowerW = Math.Max(0.1, Num(v, p.PowerW)); Changed(); }));
+        bar.Controls.Add(W.Label("Rumore"));
+        bar.Controls.Add(W.Combo(PropSettings.NoiseNames, p.Noise, i => { p.Noise = i; Changed(); }, 105));
+        bar.Controls.Add(W.Label("SSN"));
+        bar.Controls.Add(W.Combo(new[] { "Automatico (eSSN KC2G)", "Manuale" }, p.SsnMode == "manual" ? 1 : 0, i => { p.SsnMode = i == 1 ? "manual" : "auto"; Changed(); }, 170));
+        bar.Controls.Add(Box(F(p.SsnManual, "0"), 40, v => { p.SsnManual = Math.Max(0, Math.Min(300, Num(v, p.SsnManual))); Changed(); }, "SSN manuale (usato anche se gli indici in rete non sono raggiungibili)"));
+        bar.Controls.Add(W.Check("Correggi con gli spot", p.Nowcast, v => { p.Nowcast = v; Changed(); }, _tips, "Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso"));
+        bar.SetFlowBreak(bar.Controls[bar.Controls.Count - 1], true);
+        bar.Controls.Add(W.Label("Mia antenna"));
+        _ant = W.Label(AntText(), false, W.Th.Muted);
+        bar.Controls.Add(_ant);
+        bar.Controls.Add(W.Button("File VOACAP…", PickAntenna));
+        bar.Controls.Add(W.Button("Isotropa", () => { p.AntFile = ""; _ant.Text = AntText(); Changed(); }));
+        bar.Controls.Add(W.Check("Rotativa (punta la stazione)", p.AntRotating, v => { p.AntRotating = v; Changed(); }, _tips, "Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto"));
+        bar.Controls.Add(W.Label("direzione fissa (°)"));
+        bar.Controls.Add(Box(F(p.AntBearing, "0"), 40, v => { p.AntBearing = ((Num(v, p.AntBearing) % 360) + 360) % 360; Changed(); }));
+        bar.Controls.Add(W.Button("Ricalcola", () => { st.RequestProp(true); _table.Invalidate(); }, true));
+
+        Controls.Add(_table);
+        Controls.Add(bar);
+        W.Translate(this);
+
+        st.PropUpdated += () => { try { BeginInvoke((Action)(() => _table.Invalidate())); } catch { } };
+        _timer.Tick += (_, _) => { if (Active) { st.RequestProp(); _table.Invalidate(); } };
+        _timer.Start();
+    }
+
+    public void SetTheme(Theme th) { _table.Theme = th; _table.Invalidate(); }
+
+    string AntText()
+    {
+        var f = _st.Prop.AntFile;
+        return string.IsNullOrWhiteSpace(f) ? L.T("isotropa (0 dBi)") : Path.GetFileName(f);
+    }
+
+    void PickAntenna()
+    {
+        using (var d = new OpenFileDialog { Title = L.T("File d'antenna VOACAP (tipo 11, 13 o 14)"), Filter = "*.*|*.*" })
+        {
+            if (d.ShowDialog(this) != DialogResult.OK) return;
+            _st.Prop.AntFile = d.FileName;
+            _ant.Text = AntText();
+            _st.SaveSettings();
+            _st.RequestProp(true);
+        }
     }
 }

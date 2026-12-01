@@ -310,3 +310,61 @@ l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP kuulamine on väljas: 
 Clic sul fumetto: traiettoria SP e LP	Klõps mullil: tee SP ja LP
 SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (lühike tee) jaamani {0}: asimuut {1:0}°, {2:N0} km
 LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (pikk tee) jaamani {0}: asimuut {1:0}°, {2:N0} km
+manuale	käsitsi
+manuale, indici in rete non raggiungibili	käsitsi, võrguindeksid pole kättesaadavad
+Calcolo della previsione…	Prognoosi arvutamine…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	Klõpsa kaardil mullil (või kirjuta ülal lokaator) prognoosi saamiseks selle jaamani.
+Errore nella previsione: 	Viga prognoosis: 
+lui trasmette, io ricevo	tema saadab, mina võtan vastu
+io trasmetto, lui riceve	mina saadan, tema võtab vastu
+via lunga (LP)	pikk tee (LP)
+via corta (SP)	lühike tee (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, asimuut {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	uuendamine…
+isotropa	isotroopne
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	Kuu {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, nõutud SNR {6} dB (2500 Hz)   ·   müra {7}   ·   antenn: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} ja tee kõrgetel magnetlaiustel (kuni {1:0}°): mudel ei näe tormi, prognoos on optimistlik.
+Migliore	Parim
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: töökindlus {2:0}%, SNR {3} dB 2500 Hz-s (10%-90%: {4}…{5}), MUFday {6:0.00}, režiim {7}, tõusunurk {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · parandatud {0} dB võrra viimase tunni spottidega
+Spot 60 min	Spotid 60 min
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spotti viimase tunni jooksul ({2} WSJT SNR-iga), {3} teedel, mida mudel pidas suletuks (töökindlus alla 10%). Kuuldud miinus prognoos: {4} dB; praegusele tunnile rakendatud parandus: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP-mootor (DVOACAP-i C#-port, VE3NEA): jooksva kuu mediaan näidatud SSN-iga. Värv = töökindlus, number = SNR-i mediaan.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Ei ennusta Es-i, hajumist, virmalisi, TEP-i ega greyline'i võimendust; ei näe hetke torme ega pursked. Raam = tunni parim riba.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Viimase tunni spotid (kes mind kuuleb, keda mina kuulen) parandavad praeguse ümber olevaid tunde: sinine/punane täpp = parandatud üles/alla. "!" = spotid teedel, mida peeti suletuks.
+file d'antenna troppo corto	antennifail on liiga lühike
+tabella d'antenna incompleta	antennitabel on puudulik
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	antenni tüüpi {0} ei toetata (ainult 11, 13 ja 14)
+Mappa	Kaart
+Propagazione (sperimentale)	Levi (katseline)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	Jaama lokaator; tühi = kaardil klõpsatud jaam
+Via corta (SP)	Lühike tee (SP)
+Via lunga (LP)	Pikk tee (LP)
+SNR richiesto (dB)	Nõutud SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR 2500 Hz-s, nagu WSJT-X-is: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	Automaatne (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Käsitsi SSN (kasutatakse ka siis, kui võrguindeksid pole kättesaadavad)
+Correggi con gli spot	Paranda spottidega
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Võrdleb prognoosi viimase tunni spottidega ja parandab praeguse ümber olevaid tunde
+Mia antenna	Minu antenn
+File VOACAP…	VOACAP-fail…
+Rotativa (punta la stazione)	Pööratav (suunatud jaamale)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Ainult tüüp 13 failidele (võimendus asimuudi järgi): väljas = kehtib kõrvalolev fikseeritud suund
+direzione fissa (°)	fikseeritud suund (°)
+isotropa (0 dBi)	isotroopne (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	VOACAP-antennifail (tüüp 11, 13 või 14)
+Industriale	Tööstus
+Residenziale	Elamupiirkond
+Rurale	Maapiirkond
+Isolato	Eraldatud
+Verso	Suund
+locatore	lokaator
+Io trasmetto	Mina saadan
+Io ricevo	Mina võtan vastu
+Modo	Režiim
+Potenza (W)	Võimsus (W)
+Rumore	Müra
+Manuale	Käsitsi
+Isotropa	Isotroopne
+Ricalcola	Arvuta uuesti

@@ -106,6 +106,17 @@ Oltre a QLog, in *Impostazioni → Altri log di stazione* si possono aggiungere,
 
 I file si rileggono quando cambiano, i log in rete al più ogni 30 minuti. I file degli altri programmi non vengono mai modificati: i database si copiano nella cartella `Dati` e si legge la copia. Nei database la tabella e le colonne del log si riconoscono dai nomi, così la lettura regge alle varie versioni dei programmi. Password e chiavi restano solo in `YA-GT.ini`.
 
+## Propagazione (sperimentale)
+
+Linguetta accanto alla mappa. Si clicca un fumetto (o si scrive un locatore in alto) e YA-GT calcola la previsione verso quella stazione con il **motore VOACAP**, portato in C# da DVOACAP di Alex Shovkoplyas VE3NEA (licenza MIT) e verificato sul suo caso di prova Tangeri-Belgrado: 240 previsioni su 240 uguali a quelle di DVOACAP (SNR e affidabilità alla cifra stampata), che a sua volta riproduce l'uscita di VOACAP.
+
+- **Tabella 24 ore UTC × bande** da 160 a 10 m: il colore è l'affidabilità (sotto il 10% la cella resta vuota), il numero l'SNR mediano in 2500 Hz come in WSJT-X; colonna della MUF del circuito e della **banda migliore** ora per ora; l'ora attuale è riquadrata. Al passaggio del mouse: affidabilità, SNR con i decili, MUFday, modo (es. 2F2), angolo di partenza.
+- **Via corta o lunga** (SP/LP), **io trasmetto o io ricevo**, modo con l'SNR richiesto (FT8 -21, FT4 -17, CW -15, SSB +3 dB, modificabile), potenza, rumore del luogo (industriale, residenziale, rurale, isolato).
+- **Indice solare del giorno**: eSSN di prop.kc2g.com (se non risponde, SSN previsto del NOAA; oppure valore manuale) e Kp del NOAA: con Kp ≥ 5 su percorsi ad alte latitudini magnetiche compare un avviso.
+- **Previsto contro ascoltato**: gli spot dell'ultima ora (chi mi sente, chi sento io) si confrontano con la previsione per lo stesso percorso; la differenza media per banda corregge le ore vicine all'adesso (punto blu/rosso nelle celle) e si contano gli spot arrivati su percorsi che il modello dava chiusi.
+- **La mia antenna**: file d'antenna nel formato VOACAP (tipo 11 guadagno per elevazione, 13 per azimut ed elevazione, 14 per frequenza ed elevazione), gli stessi di VOACAP, voacapl e HamCAP; per il tipo 13 antenna rotativa o direzione fissa.
+- **Limiti**: è la mediana mensile del modello; non prevede Es, scatter, aurora, TEP, il miglioramento in greyline né le tempeste del momento.
+
 ## Aggiornamento automatico
 
 Come YA-NEC, YA-GT controlla ogni 3 minuti se su GitHub c'è una versione nuova; se c'è, scarica il pacchetto portatile della tua piattaforma, ne controlla l'impronta SHA-256 e la firma digitale e lo installa: la versione nuova parte al prossimo avvio. Non vengono mai toccati `YA-GT.ini`, `CALL3.TXT` e la cartella `Dati`; la versione precedente resta in `Dati/aggiornamenti`. Si spegne in *Impostazioni*.
@@ -124,7 +135,7 @@ GNU GPL versione 3 (come LIVETROPOVHF e YA-NEC, da cui riprende codice). Copyrig
 
 ## Riconoscimenti
 
-PSKReporter (Philip Gladstone N1DQ) · Reverse Beacon Network · cluster DM4X · DXMAPS (EA6VQ) · prop.kc2g.com (Andrew Rodland KC2G) · NOAA SWPC (OVATION Prime) · ARRL LoTW · QLog (Ladislav Foldyna OK1MLG) · Log4OM (Daniele Pistollato IW3HMH) · protocollo UDP di WSJT-X (K1JT e WSJT Development Group), JTDX, MSHV (LZ2HV) · CALL3.TXT: WSJT-X Improved (DG2YCB), W7GJ, JTDX, MSHV-IC8TEM, LIVETROPOVHF · G7VRD · cty.dat (AD1C) · Natural Earth · Avalonia UI, MQTTnet, Microsoft.Data.Sqlite. Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM).
+PSKReporter (Philip Gladstone N1DQ) · Reverse Beacon Network · cluster DM4X · DXMAPS (EA6VQ) · prop.kc2g.com (Andrew Rodland KC2G) · NOAA SWPC (OVATION Prime, SSN, Kp) · DVOACAP (Alex Shovkoplyas VE3NEA, MIT, licenza in `licenses/DVOACAP-MIT.txt`) · VOACAP (NTIA/ITS) e voacapl (Jim Watson M0DNS) · ARRL LoTW · QLog (Ladislav Foldyna OK1MLG) · Log4OM (Daniele Pistollato IW3HMH) · protocollo UDP di WSJT-X (K1JT e WSJT Development Group), JTDX, MSHV (LZ2HV) · CALL3.TXT: WSJT-X Improved (DG2YCB), W7GJ, JTDX, MSHV-IC8TEM, LIVETROPOVHF · G7VRD · cty.dat (AD1C) · Natural Earth · Avalonia UI, MQTTnet, Microsoft.Data.Sqlite. Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM).
 
 ---
 
@@ -146,6 +157,7 @@ By **Costantino Cerrotta • IC8TEM** — ccerrotta@gmail.com · ic8tem@gmail.co
 - **QLog**: reads a copy of `qlog.db` (table `contacts`), never modifies QLog's file.
 - **UDP check**: reads and, on request, fixes the UDP settings of WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG and QLog (only when they are closed, after a backup copy); also at start-up.
 - **Other station logs**: ADIF/ADX (WSJT-X, JTDX, MSHV, Logger32…), Cabrillo, SQLite (Log4OM 2/1, N1MM Logger+, KLog, MacLoggerDX), Access on Windows (DXKeeper, ACLog, Swisslog, HRD), MySQL/MariaDB (CQRLOG, HRD), Wavelog/Cloudlog and QRZ Logbook APIs. Other programs' files are never modified: databases are read from a copy.
+- **Propagation (experimental) tab**: click a bubble (or type a locator) for a **VOACAP** forecast to that station, using a C# port of VE3NEA's DVOACAP (MIT), checked against its test cases. 24 UTC hours × 160-10 m bands (colour = reliability, number = median SNR in 2500 Hz), circuit MUF, best band per hour; short or long path, I transmit or I receive, mode with required SNR, power, local noise; daily eSSN from KC2G (NOAA predicted SSN or manual as fallback) and NOAA Kp; **forecast vs heard**: last-hour spots correct the hours around now; your antenna from VOACAP antenna files (types 11, 13, 14). Monthly median model: no Es, scatter, aurora, TEP, greyline enhancement or current storms.
 - **Automatic updates** from GitHub every 3 minutes (signed packages; YA-GT.ini, CALL3.TXT and Dati are never touched).
 - **Install**: Windows 10/11 setup or portable zip; Linux x86_64/aarch64 tar.gz; Windows 7 SP1/8.1 packages for .NET Framework 4.8. All data stays next to the program, nothing in AppData.
 

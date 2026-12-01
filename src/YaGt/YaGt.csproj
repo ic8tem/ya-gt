@@ -34,8 +34,10 @@
 
   <ItemGroup>
     <Compile Include="..\YaGt.Core\*.cs" Link="Core\%(Filename)%(Extension)" />
+    <Compile Include="..\YaGt.Core\Prop\*.cs" Link="Core\Prop\%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\YaGt.Core\Lang\*.txt" Link="Lang\%(Filename)%(Extension)" LogicalName="YaGt.Lang.%(Filename).txt" />
     <EmbeddedResource Include="..\YaGt.Core\Assets\*.txt" Link="Assets\%(Filename)%(Extension)" LogicalName="YaGt.Assets.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\YaGt.Core\Assets\voacap.bin.gz" Link="Assets\voacap.bin.gz" LogicalName="YaGt.Assets.voacap.bin.gz" />
     <EmbeddedResource Include="..\..\assets\ya-gt-256.png;..\..\assets\ya-gt.ico" Link="Assets\%(Filename)%(Extension)" LogicalName="YaGt.Assets.%(Filename)%(Extension)" />
     <!-- database nominativi e prefissi accanto al programma -->
     <None Include="..\..\CALL3.TXT" Link="CALL3.TXT" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

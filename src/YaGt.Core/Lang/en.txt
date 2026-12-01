@@ -310,3 +310,61 @@ l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP listening is off: turn
 Clic sul fumetto: traiettoria SP e LP	Click on a bubble: SP and LP path
 SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (short path) to {0}: azimuth {1:0}°, {2:N0} km
 LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (long path) to {0}: azimuth {1:0}°, {2:N0} km
+manuale	manual
+manuale, indici in rete non raggiungibili	manual, online indices not reachable
+Calcolo della previsione…	Computing the forecast…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	Click a bubble on the map (or type a locator above) for the forecast to that station.
+Errore nella previsione: 	Forecast error: 
+lui trasmette, io ricevo	he transmits, I receive
+io trasmetto, lui riceve	I transmit, he receives
+via lunga (LP)	long path (LP)
+via corta (SP)	short path (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, azimuth {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	updating…
+isotropa	isotropic
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	Month {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, required SNR {6} dB (2500 Hz)   ·   noise {7}   ·   antenna: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} and path at high magnetic latitudes (up to {1:0}°): the model does not see the storm, the forecast is optimistic.
+Migliore	Best
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: reliability {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, mode {7}, elevation {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · corrected by {0} dB with the last-hour spots
+Spot 60 min	Spots 60 min
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spots in the last hour ({2} with WSJT SNR), {3} on paths the model gave as closed (reliability below 10%). Heard minus forecast: {4} dB; correction applied to the current hour: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP engine (C# port of DVOACAP, VE3NEA): monthly median for the current month, with the SSN shown. Colour = reliability, number = median SNR.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	It does not forecast Es, scatter, aurora, TEP or greyline enhancement; it does not see current storms and flares. Border = best band of the hour.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Last-hour spots (who hears me, who I hear) correct the hours around now: blue/red dot = corrected up/down. "!" = spots on paths given as closed.
+file d'antenna troppo corto	antenna file too short
+tabella d'antenna incompleta	incomplete antenna table
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	antenna type {0} not supported (only 11, 13 and 14)
+Mappa	Map
+Propagazione (sperimentale)	Propagation (experimental)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	Locator of the station; empty = the station clicked on the map
+Via corta (SP)	Short path (SP)
+Via lunga (LP)	Long path (LP)
+SNR richiesto (dB)	Required SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR in 2500 Hz, as in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	Automatic (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Manual SSN (also used when the online indices are not reachable)
+Correggi con gli spot	Correct with spots
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Compares the forecast with the last-hour spots and corrects the hours around now
+Mia antenna	My antenna
+File VOACAP…	VOACAP file…
+Rotativa (punta la stazione)	Rotatable (points at the station)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Only for type 13 files (gain by azimuth): when off, the fixed direction next to it is used
+direzione fissa (°)	fixed direction (°)
+isotropa (0 dBi)	isotropic (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	VOACAP antenna file (type 11, 13 or 14)
+Industriale	Industrial
+Residenziale	Residential
+Rurale	Rural
+Isolato	Remote
+Verso	To
+locatore	locator
+Io trasmetto	I transmit
+Io ricevo	I receive
+Modo	Mode
+Potenza (W)	Power (W)
+Rumore	Noise
+Manuale	Manual
+Isotropa	Isotropic
+Ricalcola	Recalculate

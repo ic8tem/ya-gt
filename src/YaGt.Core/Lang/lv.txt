@@ -310,3 +310,61 @@ l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP klausīšanās ir izsl
 Clic sul fumetto: traiettoria SP e LP	Klikšķis uz burbuļa: ceļš SP un LP
 SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (īsais ceļš) uz {0}: azimuts {1:0}°, {2:N0} km
 LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (garais ceļš) uz {0}: azimuts {1:0}°, {2:N0} km
+manuale	manuāli
+manuale, indici in rete non raggiungibili	manuāli, tiešsaistes indeksi nav pieejami
+Calcolo della previsione…	Aprēķina prognozi…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	Noklikšķini uz burbuļa kartē (vai ieraksti lokatoru augšā), lai iegūtu prognozi līdz šai stacijai.
+Errore nella previsione: 	Kļūda prognozē: 
+lui trasmette, io ricevo	viņš raida, es uztveru
+io trasmetto, lui riceve	es raidu, viņš uztver
+via lunga (LP)	garais ceļš (LP)
+via corta (SP)	īsais ceļš (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, azimuts {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	atjaunina…
+isotropa	izotropa
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	Mēnesis {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, vajadzīgais SNR {6} dB (2500 Hz)   ·   troksnis {7}   ·   antena: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} un ceļš augstos magnētiskos platuma grādos (līdz {1:0}°): modelis neredz vētru, prognoze ir optimistiska.
+Migliore	Labākā
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: uzticamība {2:0}%, SNR {3} dB 2500 Hz joslā (10%-90%: {4}…{5}), MUFday {6:0.00}, režīms {7}, pacēluma leņķis {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · koriģēts par {0} dB ar pēdējās stundas spotiem
+Spot 60 min	Spoti 60 min
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spoti pēdējā stundā ({2} ar WSJT SNR), {3} ceļos, kurus modelis uzskatīja par slēgtiem (uzticamība zem 10%). Dzirdēts mīnus prognozēts: {4} dB; korekcija pašreizējai stundai: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP dzinējs (DVOACAP C# ports, VE3NEA): pašreizējā mēneša mediāna ar norādīto SSN. Krāsa = uzticamība, skaitlis = SNR mediāna.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Neprognozē Es, izkliedi, polārblāzmu, TEP vai greyline pastiprinājumu; neredz pašreizējās vētras un uzliesmojumus. Rāmis = stundas labākā josla.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Pēdējās stundas spoti (kas mani dzird, ko es dzirdu) koriģē stundas ap tagadni: zils/sarkans punkts = koriģēts uz augšu/leju. "!" = spoti ceļos, kas uzskatīti par slēgtiem.
+file d'antenna troppo corto	antenas fails ir pārāk īss
+tabella d'antenna incompleta	antenas tabula ir nepilnīga
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	antenas tips {0} netiek atbalstīts (tikai 11, 13 un 14)
+Mappa	Karte
+Propagazione (sperimentale)	Izplatīšanās (eksperimentāla)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	Stacijas lokators; tukšs = kartē noklikšķinātā stacija
+Via corta (SP)	Īsais ceļš (SP)
+Via lunga (LP)	Garais ceļš (LP)
+SNR richiesto (dB)	Vajadzīgais SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR 2500 Hz joslā, kā WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	Automātiski (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Manuāls SSN (izmanto arī tad, ja tiešsaistes indeksi nav pieejami)
+Correggi con gli spot	Koriģēt ar spotiem
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Salīdzina prognozi ar pēdējās stundas spotiem un koriģē stundas ap tagadni
+Mia antenna	Mana antena
+File VOACAP…	VOACAP fails…
+Rotativa (punta la stazione)	Grozāma (vērsta uz staciju)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Tikai 13. tipa failiem (pastiprinājums pēc azimuta): izslēgts = derīgs blakus norādītais fiksētais virziens
+direzione fissa (°)	fiksēts virziens (°)
+isotropa (0 dBi)	izotropa (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	VOACAP antenas fails (tips 11, 13 vai 14)
+Industriale	Rūpnieciska
+Residenziale	Dzīvojamā
+Rurale	Lauku
+Isolato	Nomaļa
+Verso	Uz
+locatore	lokators
+Io trasmetto	Es raidu
+Io ricevo	Es uztveru
+Modo	Režīms
+Potenza (W)	Jauda (W)
+Rumore	Troksnis
+Manuale	Manuāli
+Isotropa	Izotropa
+Ricalcola	Pārrēķināt

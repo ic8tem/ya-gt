@@ -310,3 +310,61 @@ l'ascolto UDP è spento: accendilo nelle Impostazioni	naslouchání UDP je vypnu
 Clic sul fumetto: traiettoria SP e LP	Klik na bublinu: trasa SP a LP
 SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (krátká cesta) k {0}: azimut {1:0}°, {2:N0} km
 LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (dlouhá cesta) k {0}: azimut {1:0}°, {2:N0} km
+manuale	ručně
+manuale, indici in rete non raggiungibili	ručně, online indexy nedostupné
+Calcolo della previsione…	Výpočet předpovědi…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	Klikněte na bublinu na mapě (nebo nahoře napište lokátor) pro předpověď k této stanici.
+Errore nella previsione: 	Chyba předpovědi: 
+lui trasmette, io ricevo	on vysílá, já přijímám
+io trasmetto, lui riceve	já vysílám, on přijímá
+via lunga (LP)	dlouhá cesta (LP)
+via corta (SP)	krátká cesta (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	aktualizace…
+isotropa	izotropní
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	Měsíc {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, požadovaný SNR {6} dB (2500 Hz)   ·   šum {7}   ·   anténa: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} a cesta ve vysokých magnetických šířkách (až {1:0}°): model bouři nevidí, předpověď je optimistická.
+Migliore	Nejlepší
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: spolehlivost {2:0}%, SNR {3} dB v 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, mód {7}, elevace {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · opraveno o {0} dB podle spotů z poslední hodiny
+Spot 60 min	Spoty 60 min
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spotů za poslední hodinu ({2} se SNR WSJT), {3} na cestách, které model dával za zavřené (spolehlivost pod 10%). Slyšeno minus předpověď: {4} dB; oprava pro aktuální hodinu: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	Motor VOACAP (port DVOACAP do C#, VE3NEA): měsíční medián aktuálního měsíce s uvedeným SSN. Barva = spolehlivost, číslo = medián SNR.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Nepředpovídá Es, rozptyl, polární záři, TEP ani zesílení v greyline; nevidí aktuální bouře a erupce. Rámeček = nejlepší pásmo hodiny.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Spoty z poslední hodiny (kdo mě slyší, koho slyším) opravují hodiny kolem teď: modrá/červená tečka = opraveno nahoru/dolů. "!" = spoty na cestách dávaných za zavřené.
+file d'antenna troppo corto	soubor antény je příliš krátký
+tabella d'antenna incompleta	tabulka antény je neúplná
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	typ antény {0} není podporován (jen 11, 13 a 14)
+Mappa	Mapa
+Propagazione (sperimentale)	Šíření (experimentální)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	Lokátor stanice; prázdné = stanice kliknutá na mapě
+Via corta (SP)	Krátká cesta (SP)
+Via lunga (LP)	Dlouhá cesta (LP)
+SNR richiesto (dB)	Požadovaný SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR v 2500 Hz, jako ve WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	Automaticky (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Ruční SSN (použije se i tehdy, když online indexy nejsou dostupné)
+Correggi con gli spot	Opravit podle spotů
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Porovná předpověď se spoty z poslední hodiny a opraví hodiny kolem teď
+Mia antenna	Moje anténa
+File VOACAP…	Soubor VOACAP…
+Rotativa (punta la stazione)	Otočná (míří na stanici)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Jen pro soubory typu 13 (zisk podle azimutu): vypnuto = platí pevný směr vedle
+direzione fissa (°)	pevný směr (°)
+isotropa (0 dBi)	izotropní (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	Soubor antény VOACAP (typ 11, 13 nebo 14)
+Industriale	Průmyslový
+Residenziale	Obytný
+Rurale	Venkovský
+Isolato	Odlehlý
+Verso	K
+locatore	lokátor
+Io trasmetto	Já vysílám
+Io ricevo	Já přijímám
+Modo	Mód
+Potenza (W)	Výkon (W)
+Rumore	Šum
+Manuale	Ručně
+Isotropa	Izotropní
+Ricalcola	Přepočítat

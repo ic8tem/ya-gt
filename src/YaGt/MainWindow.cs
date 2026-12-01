@@ -16,6 +16,7 @@ public sealed class MainWindow : Window
     readonly TextBlock _status, _conn, _hover, _clock;
     readonly DispatcherTimer _tick;
     ComboBox _lotwTag;
+    PropView _propView;
 
     public MainWindow(AppState st)
     {
@@ -50,7 +51,14 @@ public sealed class MainWindow : Window
             Child = new ScrollViewer { Content = BuildLayers(), Padding = new Thickness(10, 4, 14, 10) }
         };
         DockPanel.SetDock(left, Avalonia.Controls.Dock.Left); root.Children.Add(left);
-        root.Children.Add(new Border { Child = _map, BorderBrush = Ui.B(Ui.Th.Line), BorderThickness = new Thickness(0) });
+        // al centro due linguette: la mappa e la previsione di propagazione (sperimentale)
+        var prop = new PropView(st, YaGt.Core.Theme.Get(st.ThemeKey));
+        var tabs = new TabControl { Padding = new Thickness(0), Margin = new Thickness(0) };
+        tabs.Items.Add(new TabItem { Header = L.T("Mappa"), FontSize = 13, Content = new Border { Child = _map, BorderBrush = Ui.B(Ui.Th.Line), BorderThickness = new Thickness(0) } });
+        tabs.Items.Add(new TabItem { Header = L.T("Propagazione (sperimentale)"), FontSize = 13, Content = prop });
+        tabs.SelectionChanged += (_, _) => { prop.Active = tabs.SelectedIndex == 1; if (prop.Active) st.RequestProp(); };
+        _propView = prop;
+        root.Children.Add(tabs);
         Content = root;
 
         st.Updated += () => Dispatcher.UIThread.Post(() => { _map.InvalidateVisual(); _status.Text = st.StatusText(); });
@@ -142,7 +150,7 @@ public sealed class MainWindow : Window
         p.Children.Add(Ui.Check("Le mie decodifiche (UDP)", _st.LayerDecodes, v => { _st.LayerDecodes = v; Redraw(); }, "Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale"));
         p.Children.Add(Ui.Check("Nominativo nei fumetti", _st.BubbleCalls, v => { _st.BubbleCalls = v; Redraw(); }));
         p.Children.Add(Ui.Check("Percorsi (cerchio massimo)", _st.LayerPaths, v => { _st.LayerPaths = v; Redraw(); }));
-        p.Children.Add(Ui.Check("Clic sul fumetto: traiettoria SP e LP", _st.ClickPaths, v => { _st.ClickPaths = v; if (!v) _st.SelPos = null; Redraw(); }));
+        p.Children.Add(Ui.Check("Clic sul fumetto: traiettoria SP e LP", _st.ClickPaths, v => { _st.ClickPaths = v; Redraw(); }));
         p.Children.Add(Ui.Check("Griglia Maidenhead", _st.LayerGrid, v => { _st.LayerGrid = v; Redraw(); }));
         p.Children.Add(Ui.Check("Greyline (giorno/notte)", _st.LayerGreyline, v => { _st.LayerGreyline = v; Redraw(); }));
 
@@ -187,7 +195,7 @@ public sealed class MainWindow : Window
         p.Children.Add(Ui.Check("Decodifiche UDP (WSJT-X/MSHV)", _st.UdpEnabled, v => { _st.UdpEnabled = v; _st.SaveSettings(); _st.ApplySources(); }, "Porta e inoltro UDP in Impostazioni"));
 
         p.Children.Add(Ui.Section("Tema"));
-        p.Children.Add(Ui.Combo(new[] { "Chiaro (YA-NEC)", "Notte" }, _st.ThemeKey == "notte" ? 1 : 0, i => { _st.ThemeKey = i == 1 ? "notte" : "chiaro"; _map.MapTheme = YaGt.Core.Theme.Get(_st.ThemeKey); Redraw(); }, 170));
+        p.Children.Add(Ui.Combo(new[] { "Chiaro (YA-NEC)", "Notte" }, _st.ThemeKey == "notte" ? 1 : 0, i => { _st.ThemeKey = i == 1 ? "notte" : "chiaro"; _map.MapTheme = YaGt.Core.Theme.Get(_st.ThemeKey); _propView?.SetTheme(_map.MapTheme); Redraw(); }, 170));
         return p;
     }
 

@@ -310,3 +310,61 @@ l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP-luisteren staat uit: z
 Clic sul fumetto: traiettoria SP e LP	Klik op een ballon: pad SP en LP
 SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (korte pad) naar {0}: azimut {1:0}°, {2:N0} km
 LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (lange pad) naar {0}: azimut {1:0}°, {2:N0} km
+manuale	handmatig
+manuale, indici in rete non raggiungibili	handmatig, online-indices niet bereikbaar
+Calcolo della previsione…	Voorspelling berekenen…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	Klik op een ballon op de kaart (of typ hierboven een locator) voor de voorspelling naar dat station.
+Errore nella previsione: 	Fout in de voorspelling: 
+lui trasmette, io ricevo	hij zendt, ik ontvang
+io trasmetto, lui riceve	ik zend, hij ontvangt
+via lunga (LP)	lange pad (LP)
+via corta (SP)	korte pad (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	bijwerken…
+isotropa	isotroop
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	Maand {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, vereiste SNR {6} dB (2500 Hz)   ·   ruis {7}   ·   antenne: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} en pad op hoge magnetische breedten (tot {1:0}°): het model ziet de storm niet, de voorspelling is optimistisch.
+Migliore	Beste
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: betrouwbaarheid {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, mode {7}, elevatie {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · gecorrigeerd met {0} dB door de spots van het laatste uur
+Spot 60 min	Spots 60 min
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spots in het laatste uur ({2} met WSJT-SNR), {3} op paden die het model gesloten gaf (betrouwbaarheid onder 10%). Gehoord min voorspeld: {4} dB; correctie op het huidige uur: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	VOACAP-engine (C#-port van DVOACAP, VE3NEA): maandmediaan van de huidige maand, met de aangegeven SSN. Kleur = betrouwbaarheid, getal = mediaan-SNR.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Voorspelt geen Es, scatter, aurora, TEP of greyline-versterking; ziet geen actuele stormen en uitbarstingen. Rand = beste band van het uur.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Spots van het laatste uur (wie mij hoort, wie ik hoor) corrigeren de uren rond nu: blauwe/rode stip = omhoog/omlaag gecorrigeerd. "!" = spots op paden die gesloten werden gegeven.
+file d'antenna troppo corto	antennebestand te kort
+tabella d'antenna incompleta	antennetabel onvolledig
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	antennetype {0} niet ondersteund (alleen 11, 13 en 14)
+Mappa	Kaart
+Propagazione (sperimentale)	Propagatie (experimenteel)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	Locator van het station; leeg = het op de kaart aangeklikte station
+Via corta (SP)	Korte pad (SP)
+Via lunga (LP)	Lange pad (LP)
+SNR richiesto (dB)	Vereiste SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR in 2500 Hz, zoals in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	Automatisch (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Handmatige SSN (ook gebruikt als de online-indices niet bereikbaar zijn)
+Correggi con gli spot	Corrigeren met spots
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Vergelijkt de voorspelling met de spots van het laatste uur en corrigeert de uren rond nu
+Mia antenna	Mijn antenne
+File VOACAP…	VOACAP-bestand…
+Rotativa (punta la stazione)	Draaibaar (wijst naar het station)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Alleen voor bestanden van type 13 (winst per azimut): uit = de vaste richting ernaast geldt
+direzione fissa (°)	vaste richting (°)
+isotropa (0 dBi)	isotroop (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	VOACAP-antennebestand (type 11, 13 of 14)
+Industriale	Industrieel
+Residenziale	Woonwijk
+Rurale	Landelijk
+Isolato	Afgelegen
+Verso	Naar
+locatore	locator
+Io trasmetto	Ik zend
+Io ricevo	Ik ontvang
+Modo	Mode
+Potenza (W)	Vermogen (W)
+Rumore	Ruis
+Manuale	Handmatig
+Isotropa	Isotroop
+Ricalcola	Herberekenen

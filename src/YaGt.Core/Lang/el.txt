@@ -310,3 +310,61 @@ l'ascolto UDP è spento: accendilo nelle Impostazioni	η ακρόαση UDP εί
 Clic sul fumetto: traiettoria SP e LP	Κλικ σε συννεφάκι: διαδρομή SP και LP
 SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (σύντομη διαδρομή) προς {0}: αζιμούθιο {1:0}°, {2:N0} km
 LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (μακριά διαδρομή) προς {0}: αζιμούθιο {1:0}°, {2:N0} km
+manuale	χειροκίνητα
+manuale, indici in rete non raggiungibili	χειροκίνητα, οι δείκτες στο διαδίκτυο δεν είναι προσβάσιμοι
+Calcolo della previsione…	Υπολογισμός πρόγνωσης…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	Κάνε κλικ σε ένα συννεφάκι στον χάρτη (ή γράψε έναν λοκάτορα επάνω) για την πρόγνωση προς αυτόν τον σταθμό.
+Errore nella previsione: 	Σφάλμα στην πρόγνωση: 
+lui trasmette, io ricevo	εκείνος εκπέμπει, εγώ λαμβάνω
+io trasmetto, lui riceve	εγώ εκπέμπω, εκείνος λαμβάνει
+via lunga (LP)	μακρύς δρόμος (LP)
+via corta (SP)	σύντομος δρόμος (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, αζιμούθιο {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	ενημέρωση…
+isotropa	ισοτροπική
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	Μήνας {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, απαιτούμενο SNR {6} dB (2500 Hz)   ·   θόρυβος {7}   ·   κεραία: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} και διαδρομή σε μεγάλα μαγνητικά πλάτη (έως {1:0}°): το μοντέλο δεν βλέπει την καταιγίδα, η πρόγνωση είναι αισιόδοξη.
+Migliore	Καλύτερη
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: αξιοπιστία {2:0}%, SNR {3} dB σε 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, τρόπος {7}, γωνία ανύψωσης {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · διορθωμένο κατά {0} dB με τα spot της τελευταίας ώρας
+Spot 60 min	Spot 60 λεπτά
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spot την τελευταία ώρα ({2} με SNR WSJT), {3} σε διαδρομές που το μοντέλο έδινε κλειστές (αξιοπιστία κάτω από 10%). Ακούστηκε μείον πρόγνωση: {4} dB· διόρθωση στην τρέχουσα ώρα: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	Μηχανή VOACAP (μεταφορά του DVOACAP σε C#, VE3NEA): μηνιαία διάμεσος του τρέχοντος μήνα, με το SSN που φαίνεται. Χρώμα = αξιοπιστία, αριθμός = διάμεσο SNR.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Δεν προβλέπει Es, σκέδαση, σέλας, TEP ούτε την ενίσχυση στη greyline· δεν βλέπει τις τρέχουσες καταιγίδες και εκλάμψεις. Πλαίσιο = καλύτερη μπάντα της ώρας.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Τα spot της τελευταίας ώρας (ποιος με ακούει, ποιον ακούω) διορθώνουν τις ώρες γύρω από το τώρα: μπλε/κόκκινη τελεία = διόρθωση προς τα πάνω/κάτω. "!" = spot σε διαδρομές που δίνονταν κλειστές.
+file d'antenna troppo corto	το αρχείο κεραίας είναι πολύ μικρό
+tabella d'antenna incompleta	ο πίνακας κεραίας είναι ελλιπής
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	ο τύπος κεραίας {0} δεν υποστηρίζεται (μόνο 11, 13 και 14)
+Mappa	Χάρτης
+Propagazione (sperimentale)	Διάδοση (πειραματικό)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	Λοκάτορας του σταθμού· κενό = ο σταθμός που επιλέχθηκε στον χάρτη
+Via corta (SP)	Σύντομος δρόμος (SP)
+Via lunga (LP)	Μακρύς δρόμος (LP)
+SNR richiesto (dB)	Απαιτούμενο SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR σε 2500 Hz, όπως στο WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	Αυτόματο (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Χειροκίνητο SSN (χρησιμοποιείται και όταν οι δείκτες στο διαδίκτυο δεν είναι προσβάσιμοι)
+Correggi con gli spot	Διόρθωση με τα spot
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Συγκρίνει την πρόγνωση με τα spot της τελευταίας ώρας και διορθώνει τις ώρες γύρω από το τώρα
+Mia antenna	Η κεραία μου
+File VOACAP…	Αρχείο VOACAP…
+Rotativa (punta la stazione)	Περιστρεφόμενη (στοχεύει τον σταθμό)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Μόνο για αρχεία τύπου 13 (κέρδος ανά αζιμούθιο): απενεργοποιημένο = ισχύει η σταθερή κατεύθυνση δίπλα
+direzione fissa (°)	σταθερή κατεύθυνση (°)
+isotropa (0 dBi)	ισοτροπική (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	Αρχείο κεραίας VOACAP (τύπος 11, 13 ή 14)
+Industriale	Βιομηχανικό
+Residenziale	Οικιστικό
+Rurale	Αγροτικό
+Isolato	Απομονωμένο
+Verso	Προς
+locatore	λοκάτορας
+Io trasmetto	Εγώ εκπέμπω
+Io ricevo	Εγώ λαμβάνω
+Modo	Τρόπος
+Potenza (W)	Ισχύς (W)
+Rumore	Θόρυβος
+Manuale	Χειροκίνητα
+Isotropa	Ισοτροπική
+Ricalcola	Επανυπολογισμός

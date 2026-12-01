@@ -97,7 +97,7 @@ public sealed class MapControl : Control
     /// <summary>Clic senza trascinare: sul fumetto sceglie la stazione per la traiettoria SP/LP, fuori la toglie.</summary>
     void Select(double x, double y)
     {
-        if (State == null || !State.ClickPaths) return;
+        if (State == null) return;
         HitArea h = null;
         for (int i = Renderer.Hits.Count - 1; i >= 0; i--)
             if (Renderer.Hits[i].Pos.HasValue && Renderer.Hits[i].Contains(x, y)) { h = Renderer.Hits[i]; break; }

@@ -1,0 +1,151 @@
+using System.Globalization;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Platform.Storage;
+using Avalonia.Threading;
+
+namespace YaGt.Core.Gui;
+
+/// <summary>Tabella della previsione disegnata da PropRenderer, con i suggerimenti al passaggio del mouse.</summary>
+public sealed class PropControl : Control
+{
+    public readonly PropRenderer Renderer = new PropRenderer();
+    public AppState State;
+    public Theme Th = YaGt.Core.Theme.Get("chiaro");
+    string _hover = "";
+
+    public PropControl() { ClipToBounds = true; }
+
+    public override void Render(DrawingContext context)
+    {
+        base.Render(context);
+        if (State == null) return;
+        try { Renderer.Render(new AvaloniaCanvas(context), State.PropResult, State.PropBusy, Th, Bounds.Width, Bounds.Height, DateTime.UtcNow); }
+        catch (Exception ex) { ErrorLog.Write("disegno della previsione", ex); }
+    }
+
+    protected override void OnPointerMoved(PointerEventArgs e)
+    {
+        base.OnPointerMoved(e);
+        var pt = e.GetPosition(this);
+        string text = "";
+        for (int i = Renderer.Hits.Count - 1; i >= 0; i--)
+            if (Renderer.Hits[i].Contains(pt.X, pt.Y)) { text = Renderer.Hits[i].Text; break; }
+        if (text == _hover) return;
+        _hover = text;
+        ToolTip.SetTip(this, text.Length > 0 ? text : null);
+        ToolTip.SetIsOpen(this, text.Length > 0);
+    }
+}
+
+/// <summary>Linguetta "Propagazione (sperimentale)": comandi in alto e tabella sotto.</summary>
+public sealed class PropView : DockPanel
+{
+    readonly AppState _st;
+    readonly PropControl _table;
+    readonly TextBox _req, _ssn, _power, _loc, _bearing;
+    readonly TextBlock _ant;
+    readonly DispatcherTimer _timer;
+    public bool Active;
+
+    static double Num(string s, double def) =>
+        double.TryParse((s ?? "").Trim().Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var v) ? v : def;
+
+    public PropView(AppState st, Theme th)
+    {
+        _st = st;
+        var p = st.Prop;
+        _table = new PropControl { State = st, Th = th };
+        void Changed() { st.SaveSettings(); st.RequestProp(true); _table.InvalidateVisual(); }
+        TextBox Box(string text, double w, Action<string> set)
+        {
+            var b = new TextBox { Text = text, Width = w, FontSize = 12, Margin = new Thickness(2), VerticalAlignment = VerticalAlignment.Center };
+            b.LostFocus += (_, _) => set(b.Text);
+            b.KeyDown += (_, e) => { if (e.Key == Key.Enter) set(b.Text); };
+            return b;
+        }
+        TextBlock Lb(string t) { var l = Ui.Label(t, 12); l.Margin = new Thickness(8, 0, 3, 0); return l; }
+
+        var bar = new WrapPanel { Orientation = Orientation.Horizontal };
+        bar.Children.Add(Lb("Verso"));
+        _loc = Box(st.PropLoc, 90, v => { st.PropLoc = (v ?? "").Trim(); st.RequestProp(true); _table.InvalidateVisual(); });
+        _loc.Watermark = "locatore";
+        ToolTip.SetTip(_loc, "Locatore della stazione; vuoto = la stazione cliccata sulla mappa");
+        bar.Children.Add(_loc);
+        bar.Children.Add(Ui.Combo(new[] { "Via corta (SP)", "Via lunga (LP)" }, p.LongPath ? 1 : 0, i => { p.LongPath = i == 1; Changed(); }, 135));
+        bar.Children.Add(Ui.Combo(new[] { "Io trasmetto", "Io ricevo" }, p.Reverse ? 1 : 0, i => { p.Reverse = i == 1; Changed(); }, 120));
+        bar.Children.Add(Lb("Modo"));
+        _req = Box(p.ReqSnr.ToString("0.#", CultureInfo.InvariantCulture), 46, v => { p.ReqSnr = Num(v, p.ReqSnr); Changed(); });
+        bar.Children.Add(Ui.Combo(PropSettings.Modes, p.Mode, i => { p.Mode = i; p.ReqSnr = PropSettings.ModeSnr[i]; _req.Text = p.ReqSnr.ToString("0.#", CultureInfo.InvariantCulture); Changed(); }, 75));
+        bar.Children.Add(Lb("SNR richiesto (dB)"));
+        ToolTip.SetTip(_req, "SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3");
+        bar.Children.Add(_req);
+        bar.Children.Add(Lb("Potenza (W)"));
+        _power = Box(p.PowerW.ToString("0.#", CultureInfo.InvariantCulture), 56, v => { p.PowerW = Math.Max(0.1, Num(v, p.PowerW)); Changed(); });
+        bar.Children.Add(_power);
+        bar.Children.Add(Lb("Rumore"));
+        bar.Children.Add(Ui.Combo(PropSettings.NoiseNames, p.Noise, i => { p.Noise = i; Changed(); }, 120));
+        bar.Children.Add(Lb("SSN"));
+        bar.Children.Add(Ui.Combo(new[] { "Automatico (eSSN KC2G)", "Manuale" }, p.SsnMode == "manual" ? 1 : 0, i => { p.SsnMode = i == 1 ? "manual" : "auto"; Changed(); }, 190));
+        _ssn = Box(p.SsnManual.ToString("0", CultureInfo.InvariantCulture), 46, v => { p.SsnManual = Math.Max(0, Math.Min(300, Num(v, p.SsnManual))); Changed(); });
+        ToolTip.SetTip(_ssn, "SSN manuale (usato anche se gli indici in rete non sono raggiungibili)");
+        bar.Children.Add(_ssn);
+        bar.Children.Add(Ui.Check("Correggi con gli spot", p.Nowcast, v => { p.Nowcast = v; Changed(); }, "Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso"));
+
+        var bar2 = new WrapPanel { Orientation = Orientation.Horizontal };
+        bar2.Children.Add(Lb("Mia antenna"));
+        _ant = Ui.Label(AntText(), 12, false, Ui.Th.Muted);
+        _ant.TextWrapping = TextWrapping.NoWrap;
+        _ant.MaxWidth = 360;
+        bar2.Children.Add(_ant);
+        bar2.Children.Add(Ui.Button("File VOACAP…", async () => await PickAntenna()));
+        bar2.Children.Add(Ui.Button("Isotropa", () => { p.AntFile = ""; _ant.Text = AntText(); Changed(); }));
+        bar2.Children.Add(Ui.Check("Rotativa (punta la stazione)", p.AntRotating, v => { p.AntRotating = v; Changed(); }, "Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto"));
+        bar2.Children.Add(Lb("direzione fissa (°)"));
+        _bearing = Box(p.AntBearing.ToString("0", CultureInfo.InvariantCulture), 46, v => { p.AntBearing = ((Num(v, p.AntBearing) % 360) + 360) % 360; Changed(); });
+        bar2.Children.Add(_bearing);
+        bar2.Children.Add(Ui.Button("Ricalcola", () => { st.RequestProp(true); _table.InvalidateVisual(); }, true));
+
+        var top = new Border
+        {
+            Background = Ui.B(Ui.Th.Bar), BorderBrush = Ui.B(Ui.Th.Line), BorderThickness = new Thickness(0, 0, 0, 1), Padding = new Thickness(6, 3),
+            Child = new StackPanel { Children = { bar, bar2 } }
+        };
+        SetDock(top, Avalonia.Controls.Dock.Top);
+        Children.Add(top);
+        Children.Add(_table);
+
+        st.PropUpdated += () => Dispatcher.UIThread.Post(() => _table.InvalidateVisual());
+        _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+        _timer.Tick += (_, _) => { if (Active) { st.RequestProp(); _table.InvalidateVisual(); } };
+        _timer.Start();
+    }
+
+    public void SetTheme(Theme th) { _table.Th = th; _table.InvalidateVisual(); }
+
+    string AntText()
+    {
+        var f = _st.Prop.AntFile;
+        return string.IsNullOrWhiteSpace(f) ? L.T("isotropa (0 dBi)") : Path.GetFileName(f);
+    }
+
+    async Task PickAntenna()
+    {
+        var top = TopLevel.GetTopLevel(this);
+        if (top == null) return;
+        var files = await top.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = L.T("File d'antenna VOACAP (tipo 11, 13 o 14)"), AllowMultiple = false,
+            FileTypeFilter = new[] { FilePickerFileTypes.All },
+        });
+        var path = files.FirstOrDefault()?.TryGetLocalPath();
+        if (path == null) return;
+        _st.Prop.AntFile = path;
+        _ant.Text = AntText();
+        _st.SaveSettings();
+        _st.RequestProp(true);
+    }
+}
