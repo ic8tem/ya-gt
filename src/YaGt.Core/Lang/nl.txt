@@ -399,3 +399,34 @@ il setup non è partito: {0}	de setup is niet gestart: {0}
 Installa adesso	Nu installeren
 Più tardi	Later
 È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	YA-GT versie {0} staat klaar (setup gedownload en gecontroleerd met de handtekening).\nYA-GT sluiten en nu installeren? Instellingen en gegevens blijven behouden.
+file VOACAP	VOACAP-bestand
+{0} a terra	{0} op de grond
+{0} a {1:0} m	{0} op {1:0} m
+sul terreno vero (HFTA, Copernicus GLO-30)	op het echte terrein (HFTA, Copernicus GLO-30)
+le verticali	de verticalen
+su {0}	op {0}
+Primo lobo della mia antenna verso la stazione: {0}	Eerste lob van mijn antenne naar het station: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Hoogte boven de grond: van het midden (dipool, Yagi, Moxon, loop), van de top (inverted V) of van de voet (verticalen, 0 = op de grond met radialen)
+Per banda…	Per band…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Voor richtantennes: indien uit, geldt de vaste richting die ernaast staat
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Afstraalhoeken vanaf de echte positie: de terreinberekening van YA-NEC (zoals HFTA) op het Copernicus GLO-30-profiel naar het station, voor horizontale antennes
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Kopieer {0} (mijn antenne naar dit station, type 14) naar itshfbc/antennas/user.
+nessun file scelto	geen bestand gekozen
+antenne per banda	antennes per band
+Antenne per banda	Antennes per band
+come la mia antenna	zoals mijn antenne
+Tutte come la mia antenna	Alle zoals mijn antenne
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Elke antenne geldt als afgestemd op haar band. Het VOACAP-bestand is dat gekozen met "VOACAP-bestand…"; grond, richting en echt terrein gelden voor alle.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Kant-en-klare antennes berekend boven de gekozen grond (of het echte terrein), een VOACAP-antennebestand of isotroop. De Yagi's gebruiken stromen uit wederzijdse impedanties; Moxon, quad en delta zijn vereenvoudigde modellen.
+altezza (m)	hoogte (m)
+V invertita	Inverted V
+Verticale λ/4	Verticaal λ/4
+Verticale 5/8 λ	Verticaal 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	VOACAP-bestand
+Mare	Zee
+Suolo buono	Goede grond
+Suolo medio	Gemiddelde grond
+Suolo scarso	Slechte grond

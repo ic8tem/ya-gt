@@ -399,3 +399,34 @@ il setup non è partito: {0}	kurulum dosyası başlamadı: {0}
 Installa adesso	Şimdi kur
 Più tardi	Sonra
 È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	YA-GT {0} sürümü hazır (kurulum dosyası indirildi ve imzayla denetlendi).\nYA-GT kapatılıp şimdi kurulsun mu? Ayarlar ve veriler korunur.
+file VOACAP	VOACAP dosyası
+{0} a terra	{0} yerde
+{0} a {1:0} m	{0}, {1:0} m'de
+sul terreno vero (HFTA, Copernicus GLO-30)	gerçek arazide (HFTA, Copernicus GLO-30)
+le verticali	dikey antenler
+su {0}	{0} üzerinde
+Primo lobo della mia antenna verso la stazione: {0}	Antenimin istasyona doğru ilk lobu: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Yerden yükseklik: merkezin (dipol, Yagi, Moxon, loop), tepenin (ters V) veya tabanın (dikeyler, 0 = radyallerle yerde)
+Per banda…	Bant başına…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Yönlü antenler için: kapalıyken yanına yazılan sabit yön geçerlidir
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Gerçek konumdan kalkış açıları: YA-NEC'in arazi hesabı (HFTA gibi) istasyona doğru Copernicus GLO-30 profili üzerinde, yatay antenler için
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	{0} dosyasını (bu istasyona doğru antenim, tip 14) itshfbc/antennas/user klasörüne kopyalayın.
+nessun file scelto	dosya seçilmedi
+antenne per banda	bant başına antenler
+Antenne per banda	Bant başına antenler
+come la mia antenna	antenim gibi
+Tutte come la mia antenna	Hepsi antenim gibi
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Her anten kendi bandına ayarlı kabul edilir. VOACAP dosyası "VOACAP dosyası…" ile seçilendir; zemin, yön ve gerçek arazi hepsi için geçerlidir.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Seçilen zemin (veya gerçek arazi) üzerinde hesaplanan hazır antenler, bir VOACAP anten dosyası ya da izotropik. Yagi'ler karşılıklı empedans akımlarını kullanır; Moxon, quad ve delta basitleştirilmiş modellerdir.
+altezza (m)	yükseklik (m)
+V invertita	Ters V
+Verticale λ/4	Dikey λ/4
+Verticale 5/8 λ	Dikey 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	VOACAP dosyası
+Mare	Deniz
+Suolo buono	İyi zemin
+Suolo medio	Orta zemin
+Suolo scarso	Zayıf zemin

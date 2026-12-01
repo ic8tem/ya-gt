@@ -399,3 +399,34 @@ il setup non è partito: {0}	설치 파일이 시작되지 않았습니다: {0}
 Installa adesso	지금 설치
 Più tardi	나중에
 È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	YA-GT 버전 {0} 준비 완료 (설치 파일을 다운로드하고 서명으로 확인함).\nYA-GT를 닫고 지금 설치할까요? 설정과 데이터는 유지됩니다.
+file VOACAP	VOACAP 파일
+{0} a terra	{0} (지면 설치)
+{0} a {1:0} m	{0} (높이 {1:0} m)
+sul terreno vero (HFTA, Copernicus GLO-30)	실제 지형 위 (HFTA, Copernicus GLO-30)
+le verticali	수직 안테나
+su {0}	{0} 위
+Primo lobo della mia antenna verso la stazione: {0}	국 방향 내 안테나의 첫 로브: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	지상 높이: 중심(다이폴, Yagi, Moxon, 루프), 꼭짓점(역 V) 또는 바닥(수직, 0 = 래디얼과 함께 지면)의 높이
+Per banda…	밴드별…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	지향성 안테나: 끄면 옆에 적은 고정 방향이 적용됩니다
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	실제 위치에서의 발사각: 국 방향 Copernicus GLO-30 단면에 대한 YA-NEC의 지형 계산(HFTA 방식), 수평 안테나용
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	{0}(이 국을 향한 내 안테나, 유형 14)을 itshfbc/antennas/user에 복사하세요.
+nessun file scelto	선택된 파일 없음
+antenne per banda	밴드별 안테나
+Antenne per banda	밴드별 안테나
+come la mia antenna	내 안테나와 같음
+Tutte come la mia antenna	모두 내 안테나와 같음
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	각 안테나는 자기 밴드에 동조된 것으로 봅니다. VOACAP 파일은 "VOACAP 파일…"로 선택한 것이며, 지면·방향·실제 지형은 모두에 적용됩니다.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	선택한 지면(또는 실제 지형) 위에서 계산한 기성 안테나, VOACAP 안테나 파일 또는 등방성. Yagi는 상호 임피던스로 구한 전류를 쓰고, Moxon·quad·delta는 단순화된 모델입니다.
+altezza (m)	높이 (m)
+V invertita	역 V
+Verticale λ/4	수직 λ/4
+Verticale 5/8 λ	수직 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 소자)
+Delta loop	Delta loop
+File VOACAP	VOACAP 파일
+Mare	바다
+Suolo buono	좋은 지면
+Suolo medio	보통 지면
+Suolo scarso	나쁜 지면

@@ -62,13 +62,16 @@ public sealed class PropRenderer
         g.DrawText(L.F("Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}",
             t.Month, t.Ssn, t.SsnSource, kp, s.PowerW, PropSettings.Modes[s.Mode], Sgn(s.ReqSnr), L.T(PropSettings.NoiseNames[s.Noise]), ant), x0, y, 11, th.Muted);
         y += 18;
-        if (t.TerrainHorizon != null)
+        if (t.TerrainLobeEl != null && t.TerrainLobeEl.Any(v => !double.IsNaN(v)))
         {
             var parts = new List<string>();
-            foreach (int b in new[] { 1, 3, 5, 7, 9 })
+            foreach (int b in new[] { 0, 1, 3, 5, 7, 9 })
                 if (!double.IsNaN(t.TerrainLobeEl[b]))
                     parts.Add(PropTable.BandNames[b] + " " + t.TerrainLobeEl[b].ToString("0.#", Ci) + "° " + Sgn(t.TerrainLobeGain[b]) + " dBi");
-            g.DrawText(L.F("Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}", t.TerrainBase, t.TerrainHorizon[5], string.Join("  ·  ", parts)), x0, y, 11, th.Text);
+            string lobes = string.Join("  ·  ", parts);
+            double hz = t.TerrainHorizon == null ? double.NaN : t.TerrainHorizon.Where(v => !double.IsNaN(v)).DefaultIfEmpty(double.NaN).First();
+            g.DrawText(double.IsNaN(hz) ? L.F("Primo lobo della mia antenna verso la stazione: {0}", lobes)
+                                        : L.F("Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}", t.TerrainBase, hz, lobes), x0, y, 11, th.Text);
             y += 16;
         }
         bool polar = t.Kp.HasValue && t.Kp.Value >= 5 && t.MaxMagLat.Max() >= 55;
@@ -80,7 +83,7 @@ public sealed class PropRenderer
 
         int nb = PropTable.BandMHz.Length;
         double footer = 3 * 16 + 4 * 15 + 10;
-        if (t.TerrainHorizon != null) footer += 4;
+        if (t.TerrainLobeEl != null) footer += 4;
         double rowH = Math.Max(13, Math.Min(22, (h - y - footer - 20) / 24.0));
         double hourW = 44, mufW = 50, bestW = 64;
         double colW = Math.Max(40, Math.Min(84, (w - x0 * 2 - hourW - mufW - bestW) / nb));

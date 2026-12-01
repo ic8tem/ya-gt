@@ -399,3 +399,34 @@ il setup non è partito: {0}	el instalador no se ha iniciado: {0}
 Installa adesso	Instalar ahora
 Più tardi	Más tarde
 È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	La versión {0} de YA-GT está lista (instalador descargado y comprobado con la firma).\n¿Cierro YA-GT y la instalo ahora? Ajustes y datos se conservan.
+file VOACAP	archivo VOACAP
+{0} a terra	{0} a ras de suelo
+{0} a {1:0} m	{0} a {1:0} m
+sul terreno vero (HFTA, Copernicus GLO-30)	sobre el terreno real (HFTA, Copernicus GLO-30)
+le verticali	las verticales
+su {0}	sobre {0}
+Primo lobo della mia antenna verso la stazione: {0}	Primer lóbulo de mi antena hacia la estación: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Altura sobre el suelo: del centro (dipolo, Yagi, Moxon, lazo), del vértice (V invertida) o de la base (verticales, 0 = en el suelo con radiales)
+Per banda…	Por banda…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Para antenas directivas: si está desactivada, vale la dirección fija escrita al lado
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Ángulos de salida desde la posición real: el cálculo del terreno de YA-NEC (al estilo HFTA) sobre el perfil Copernicus GLO-30 hacia la estación, para antenas horizontales
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Copia {0} (mi antena hacia esta estación, tipo 14) en itshfbc/antennas/user.
+nessun file scelto	ningún archivo elegido
+antenne per banda	antenas por banda
+Antenne per banda	Antenas por banda
+come la mia antenna	como mi antena
+Tutte come la mia antenna	Todas como mi antena
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Cada antena se considera sintonizada en su banda. El archivo VOACAP es el elegido con «Archivo VOACAP…»; el suelo, la dirección y el terreno real valen para todas.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Antenas listas calculadas sobre el suelo elegido (o el terreno real), un archivo de antena VOACAP o isotrópica. Las Yagi usan corrientes de impedancias mutuas; Moxon, quad y delta son modelos simplificados.
+altezza (m)	altura (m)
+V invertita	V invertida
+Verticale λ/4	Vertical λ/4
+Verticale 5/8 λ	Vertical 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	Archivo VOACAP
+Mare	Mar
+Suolo buono	Suelo bueno
+Suolo medio	Suelo medio
+Suolo scarso	Suelo pobre

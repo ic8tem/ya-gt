@@ -399,3 +399,34 @@ il setup non è partito: {0}	instalētājs nepalaidās: {0}
 Installa adesso	Instalēt tagad
 Più tardi	Vēlāk
 È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	YA-GT versija {0} ir gatava (instalētājs lejupielādēts un pārbaudīts ar parakstu).\nAizvērt YA-GT un instalēt tagad? Iestatījumi un dati saglabājas.
+file VOACAP	VOACAP fails
+{0} a terra	{0} uz zemes
+{0} a {1:0} m	{0} {1:0} m augstumā
+sul terreno vero (HFTA, Copernicus GLO-30)	uz reālā reljefa (HFTA, Copernicus GLO-30)
+le verticali	vertikālās
+su {0}	uz {0}
+Primo lobo della mia antenna verso la stazione: {0}	Manas antenas pirmā vēzīte stacijas virzienā: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Augstums virs zemes: centram (dipols, Yagi, Moxon, cilpa), virsotnei (apgrieztā V) vai pamatam (vertikālās, 0 = uz zemes ar radiāļiem)
+Per banda…	Pa joslām…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Virziena antenām: ja izslēgts, ir spēkā blakus ierakstītais fiksētais virziens
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Starojuma leņķi no reālās atrašanās vietas: YA-NEC reljefa aprēķins (HFTA stilā) pēc Copernicus GLO-30 profila stacijas virzienā, horizontālajām antenām
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Kopējiet {0} (mana antena uz šo staciju, tips 14) uz itshfbc/antennas/user.
+nessun file scelto	nav izvēlēts fails
+antenne per banda	antenas pa joslām
+Antenne per banda	Antenas pa joslām
+come la mia antenna	kā mana antena
+Tutte come la mia antenna	Visas kā mana antena
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Katra antena tiek uzskatīta par noskaņotu savā joslā. VOACAP fails ir tas, kas izvēlēts ar „VOACAP fails…”; grunts, virziens un reālais reljefs attiecas uz visām.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Gatavas antenas, aprēķinātas virs izvēlētās grunts (vai reālā reljefa), VOACAP antenas fails vai izotropa. Yagi antenas izmanto savstarpējo pretestību strāvas; Moxon, quad un delta ir vienkāršoti modeļi.
+altezza (m)	augstums (m)
+V invertita	Apgrieztā V
+Verticale λ/4	Vertikālā λ/4
+Verticale 5/8 λ	Vertikālā 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	VOACAP fails
+Mare	Jūra
+Suolo buono	Laba grunts
+Suolo medio	Vidēja grunts
+Suolo scarso	Slikta grunts

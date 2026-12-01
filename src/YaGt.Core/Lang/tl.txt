@@ -399,3 +399,34 @@ il setup non è partito: {0}	hindi tumakbo ang setup: {0}
 Installa adesso	I-install ngayon
 Più tardi	Mamaya
 È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	Handa na ang bersyon {0} ng YA-GT (na-download ang setup at nasuri gamit ang pirma).\nIsara ang YA-GT at i-install ngayon? Mananatili ang mga setting at data.
+file VOACAP	file ng VOACAP
+{0} a terra	{0} sa lupa
+{0} a {1:0} m	{0} sa {1:0} m
+sul terreno vero (HFTA, Copernicus GLO-30)	sa tunay na lupain (HFTA, Copernicus GLO-30)
+le verticali	ang mga patayong antena
+su {0}	sa {0}
+Primo lobo della mia antenna verso la stazione: {0}	Unang lobe ng aking antena patungo sa istasyon: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Taas mula sa lupa: ng gitna (dipole, Yagi, Moxon, loop), ng tuktok (baligtad na V) o ng base (patayo, 0 = sa lupa na may radial)
+Per banda…	Bawat banda…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Para sa mga directional na antena: kapag naka-off, ang nakapirming direksiyon sa tabi ang gagamitin
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Mga anggulo ng paglabas mula sa tunay na posisyon: ang kalkulasyon ng lupain ng YA-NEC (gaya ng HFTA) sa profile ng Copernicus GLO-30 patungo sa istasyon, para sa mga pahigang antena
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Kopyahin ang {0} (aking antena patungo sa istasyong ito, uri 14) sa itshfbc/antennas/user.
+nessun file scelto	walang napiling file
+antenne per banda	mga antena bawat banda
+Antenne per banda	Mga antena bawat banda
+come la mia antenna	gaya ng aking antena
+Tutte come la mia antenna	Lahat gaya ng aking antena
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Itinuturing na naka-tune ang bawat antena sa banda nito. Ang file ng VOACAP ay ang pinili gamit ang "File ng VOACAP…"; ang lupa, direksiyon at tunay na lupain ay para sa lahat.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Mga handang antena na kinalkula sa napiling lupa (o tunay na lupain), isang file ng antena ng VOACAP o isotropic. Ang mga Yagi ay gumagamit ng mga kuryente mula sa mutual impedance; ang Moxon, quad at delta ay pinasimpleng modelo.
+altezza (m)	taas (m)
+V invertita	Baligtad na V
+Verticale λ/4	Patayo λ/4
+Verticale 5/8 λ	Patayo 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	File ng VOACAP
+Mare	Dagat
+Suolo buono	Mabuting lupa
+Suolo medio	Katamtamang lupa
+Suolo scarso	Mahinang lupa

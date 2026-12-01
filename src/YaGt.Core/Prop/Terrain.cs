@@ -355,11 +355,6 @@ public static class TerrainGain
         }
     }
 
-    public static readonly string[] AntNames = { "Dipolo", "Yagi 2 el.", "Yagi 3 el.", "Yagi 4 el.", "Yagi 5 el.", "Yagi 6 el." };
-    /// <summary>Guadagno in spazio libero (dBi) ed esponente del diagramma verticale (1+cos)/2 ^ p delle antenne semplificate.</summary>
-    static readonly double[] FreeGain = { 2.15, 6.3, 8.1, 9.2, 10.3, 11.0 };
-    static readonly double[] PatternExp = { 0, 1.0, 1.5, 2.0, 2.5, 3.0 };
-
     static Complex Gamma(double psi, double eps, double sigma, double fMHz, bool vert)
     {
         double lam = 299.792458 / fMHz;
@@ -405,23 +400,21 @@ public static class TerrainGain
     }
 
     /// <summary>
-    /// Guadagno (dBi) contro elevazione verso l'azimut del profilo. ant = indice di AntNames, heightM = altezza dell'antenna sul suolo.
+    /// Guadagno (dBi) contro elevazione verso l'azimut del profilo. pattern = campo orizzontale in spazio libero dell'antenna
+    /// (AntModels.FreeField) per elevazione in gradi, heightM = altezza dell'antenna sul suolo.
     /// Il campo "diretto" e' orizzontale (componente phi), con la fase riferita al suolo sotto l'antenna, come il campo del NEC in YA-NEC.
     /// </summary>
-    public static Result Compute(TerrainProfile p, double fMHz, int ant, double heightM, Options o)
+    public static Result Compute(TerrainProfile p, double fMHz, Func<double, Complex> pattern, double heightM, Options o)
     {
-        ant = Math.Max(0, Math.Min(AntNames.Length - 1, ant));
         var r = new Result();
         double lam = 299.792458 / fMHz, k = 2 * Math.PI / lam;
-        double g0 = Math.Pow(10, FreeGain[ant] / 10), pe = PatternExp[ant];
         double za = Math.Max(0.5, heightM);
         // campo in spazio libero nella direzione di elevazione el (gradi, anche negativa o oltre 90 = all'indietro)
         Complex Direct(double elDeg)
         {
             double th = elDeg * Math.PI / 180;
-            double amp = Math.Sqrt(g0) * Math.Pow(Math.Max(0, (1 + Math.Cos(th)) / 2), pe);
             double ph = k * za * Math.Sin(th);
-            return amp * new Complex(Math.Cos(ph), Math.Sin(ph));
+            return pattern(elDeg) * new Complex(Math.Cos(ph), Math.Sin(ph));
         }
 
         int m = p.D.Length;
@@ -525,18 +518,25 @@ public static class TerrainGain
 
 /// <summary>
 /// La mia antenna sul terreno vero come antenna del motore VOACAP: per ogni frequenza e azimut (a passi di 2 gradi) si calcola
-/// una volta il diagramma verticale sul profilo Copernicus e lo si riusa.
+/// una volta il diagramma verticale sul profilo Copernicus e lo si riusa. Antenna fissa: il diagramma si prende nel piano
+/// verticale che va alla stazione, cioe' fuori dal lobo di (azimut - direzione).
 /// </summary>
 public sealed class TerrainAntenna : IVoaAntenna
 {
     readonly Func<double, TerrainProfile> _profile;   // azimut in gradi -> profilo (gia' scaricato)
-    readonly int _ant; readonly double _height, _step;
+    public readonly int Model;
+    public readonly double HeightM;
+    readonly double _step;
+    readonly bool _rot; readonly double _bearing;
     readonly TerrainGain.Options _opt = new TerrainGain.Options();
     readonly Dictionary<string, TerrainGain.Result> _cache = new Dictionary<string, TerrainGain.Result>();
 
     /// <summary>stepDeg = passo dell'azimut con cui si riusano i diagrammi (2 gradi per la tabella, 10 per gli spot).</summary>
-    public TerrainAntenna(Func<double, TerrainProfile> profile, int ant, double heightM, double stepDeg = 2)
-    { _profile = profile; _ant = ant; _height = heightM; _step = Math.Max(1, stepDeg); }
+    public TerrainAntenna(Func<double, TerrainProfile> profile, int model, double heightM, int ground, bool rotating, double bearingDeg, double stepDeg = 2)
+    {
+        _profile = profile; Model = model; HeightM = heightM; _step = Math.Max(1, stepDeg); _rot = rotating; _bearing = bearingDeg;
+        if (ground != 0) { _opt.EpsLand = AntModels.GroundEps[ground]; _opt.SigmaLand = AntModels.GroundSigma[ground]; }
+    }
 
     public TerrainGain.Result Pattern(double freqMHz, double azDeg)
     {
@@ -545,7 +545,8 @@ public sealed class TerrainAntenna : IVoaAntenna
         lock (_cache)
             if (_cache.TryGetValue(key, out var r)) return r;
         var p = _profile(az);
-        var res = p == null ? null : TerrainGain.Compute(p, freqMHz, _ant, _height, _opt);
+        double off = _rot ? 0 : az - _bearing;
+        var res = p == null ? null : TerrainGain.Compute(p, freqMHz, AntModels.FreeField(Model, freqMHz, HeightM, off), HeightM, _opt);
         lock (_cache) _cache[key] = res;
         return res;
     }

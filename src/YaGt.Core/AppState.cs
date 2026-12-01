@@ -99,7 +99,7 @@ public sealed class AppState
         }
         var s = Prop.Clone();
         string key = string.Join("|", pos.ToString(), call, s.Mode, s.ReqSnr, s.PowerW, s.Noise, s.MinAngleDeg, s.Reverse, s.LongPath, s.SsnMode, s.SsnManual,
-                                 s.AntFile, s.AntRotating, s.AntBearing, s.Nowcast, MyLoc, s.Terrain, s.TerrainAnt, s.TerrainHeight, s.TerrainLoc);
+                                 s.AntFile, s.AntRotating, s.AntBearing, s.Nowcast, MyLoc, s.Terrain, s.TerrainLoc, s.AntModel, s.AntHeight, s.Ground, string.Join(",", s.BandAnts));
         bool stale = PropResult == null || (DateTime.UtcNow - PropResult.Computed).TotalMinutes >= 10 || PropResult.Computed.Hour != DateTime.UtcNow.Hour;
         if (!force && key == _propKey && !stale) return;
         if (PropBusy) { _propAgain = true; return; }

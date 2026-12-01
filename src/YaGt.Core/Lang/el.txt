@@ -399,3 +399,34 @@ il setup non è partito: {0}	το πρόγραμμα εγκατάστασης δ
 Installa adesso	Εγκατάσταση τώρα
 Più tardi	Αργότερα
 È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	Η έκδοση {0} του YA-GT είναι έτοιμη (πρόγραμμα εγκατάστασης κατέβηκε και ελέγχθηκε με την υπογραφή).\nΝα κλείσω το YA-GT και να την εγκαταστήσω τώρα; Ρυθμίσεις και δεδομένα διατηρούνται.
+file VOACAP	αρχείο VOACAP
+{0} a terra	{0} στο έδαφος
+{0} a {1:0} m	{0} στα {1:0} m
+sul terreno vero (HFTA, Copernicus GLO-30)	πάνω στο πραγματικό ανάγλυφο (HFTA, Copernicus GLO-30)
+le verticali	οι κατακόρυφες
+su {0}	σε {0}
+Primo lobo della mia antenna verso la stazione: {0}	Πρώτος λοβός της κεραίας μου προς τον σταθμό: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Ύψος από το έδαφος: του κέντρου (δίπολο, Yagi, Moxon, βρόχος), της κορυφής (ανεστραμμένο V) ή της βάσης (κατακόρυφες, 0 = στο έδαφος με ακτινικά)
+Per banda…	Ανά μπάντα…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Για κατευθυντικές κεραίες: όταν είναι κλειστό, ισχύει η σταθερή κατεύθυνση που γράφεται δίπλα
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Γωνίες εκπομπής από την πραγματική θέση: ο υπολογισμός ανάγλυφου του YA-NEC (όπως το HFTA) στο προφίλ Copernicus GLO-30 προς τον σταθμό, για οριζόντιες κεραίες
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Αντιγράψτε το {0} (η κεραία μου προς αυτόν τον σταθμό, τύπος 14) στο itshfbc/antennas/user.
+nessun file scelto	δεν επιλέχθηκε αρχείο
+antenne per banda	κεραίες ανά μπάντα
+Antenne per banda	Κεραίες ανά μπάντα
+come la mia antenna	όπως η κεραία μου
+Tutte come la mia antenna	Όλες όπως η κεραία μου
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Κάθε κεραία θεωρείται συντονισμένη στη μπάντα της. Το αρχείο VOACAP είναι αυτό που επιλέχθηκε με το «Αρχείο VOACAP…»· το έδαφος, η κατεύθυνση και το πραγματικό ανάγλυφο ισχύουν για όλες.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Έτοιμες κεραίες υπολογισμένες πάνω από το επιλεγμένο έδαφος (ή το πραγματικό ανάγλυφο), αρχείο κεραίας VOACAP ή ισοτροπική. Οι Yagi χρησιμοποιούν ρεύματα από αμοιβαίες σύνθετες αντιστάσεις· οι Moxon, quad και delta είναι απλοποιημένα μοντέλα.
+altezza (m)	ύψος (m)
+V invertita	Ανεστραμμένο V
+Verticale λ/4	Κατακόρυφη λ/4
+Verticale 5/8 λ	Κατακόρυφη 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 στ.)
+Delta loop	Delta loop
+File VOACAP	Αρχείο VOACAP
+Mare	Θάλασσα
+Suolo buono	Καλό έδαφος
+Suolo medio	Μέτριο έδαφος
+Suolo scarso	Φτωχό έδαφος

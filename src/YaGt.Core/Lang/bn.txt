@@ -399,3 +399,34 @@ il setup non è partito: {0}	সেটআপ চালু হয়নি: {0}
 Installa adesso	এখনই ইনস্টল করুন
 Più tardi	পরে
 È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	YA-GT-এর সংস্করণ {0} প্রস্তুত (সেটআপ ডাউনলোড ও স্বাক্ষর দিয়ে যাচাই করা হয়েছে)।\nYA-GT বন্ধ করে এখনই ইনস্টল করব? সেটিংস ও ডেটা থাকবে।
+file VOACAP	VOACAP ফাইল
+{0} a terra	{0} মাটিতে
+{0} a {1:0} m	{0}, {1:0} মি উচ্চতায়
+sul terreno vero (HFTA, Copernicus GLO-30)	প্রকৃত ভূখণ্ডের উপর (HFTA, Copernicus GLO-30)
+le verticali	উল্লম্ব অ্যান্টেনা
+su {0}	{0}-এর উপর
+Primo lobo della mia antenna verso la stazione: {0}	স্টেশনের দিকে আমার অ্যান্টেনার প্রথম লোব: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	মাটি থেকে উচ্চতা: কেন্দ্রের (ডাইপোল, Yagi, Moxon, লুপ), শীর্ষের (উল্টো V) বা ভিত্তির (উল্লম্ব, 0 = রেডিয়ালসহ মাটিতে)
+Per banda…	প্রতি ব্যান্ডে…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	দিকনির্দেশক অ্যান্টেনার জন্য: বন্ধ থাকলে পাশে লেখা স্থির দিক প্রযোজ্য
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	প্রকৃত অবস্থান থেকে উৎক্ষেপণ কোণ: স্টেশনের দিকে Copernicus GLO-30 প্রোফাইলে YA-NEC-এর ভূখণ্ড গণনা (HFTA-র মতো), অনুভূমিক অ্যান্টেনার জন্য
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	{0} (এই স্টেশনের দিকে আমার অ্যান্টেনা, টাইপ 14) itshfbc/antennas/user-এ কপি করুন।
+nessun file scelto	কোনো ফাইল বাছাই হয়নি
+antenne per banda	প্রতি ব্যান্ডের অ্যান্টেনা
+Antenne per banda	প্রতি ব্যান্ডের অ্যান্টেনা
+come la mia antenna	আমার অ্যান্টেনার মতো
+Tutte come la mia antenna	সব আমার অ্যান্টেনার মতো
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	প্রতিটি অ্যান্টেনা তার ব্যান্ডে টিউন করা ধরা হয়। VOACAP ফাইল হলো "VOACAP ফাইল…" দিয়ে বাছাই করা ফাইল; মাটি, দিক ও প্রকৃত ভূখণ্ড সবার জন্য প্রযোজ্য।
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	বাছাই করা মাটি (বা প্রকৃত ভূখণ্ড)-এর উপর গণনা করা তৈরি অ্যান্টেনা, VOACAP অ্যান্টেনা ফাইল বা আইসোট্রপিক। Yagi পারস্পরিক ইম্পিড্যান্সের কারেন্ট ব্যবহার করে; Moxon, quad ও delta সরলীকৃত মডেল।
+altezza (m)	উচ্চতা (মি)
+V invertita	উল্টো V
+Verticale λ/4	উল্লম্ব λ/4
+Verticale 5/8 λ	উল্লম্ব 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 এলি.)
+Delta loop	Delta loop
+File VOACAP	VOACAP ফাইল
+Mare	সমুদ্র
+Suolo buono	ভালো মাটি
+Suolo medio	মাঝারি মাটি
+Suolo scarso	দুর্বল মাটি

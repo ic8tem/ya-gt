@@ -4,7 +4,7 @@
 //   riga 2   N = numero di righe di parametri; poi N righe: [1] guadagno da aggiungere (dBi), [2] tipo, [3] ...
 //   tipo 11  91 guadagni (dBi) per elevazione 0..90°, formato libero
 //   tipo 13  360 azimut (0..359° rispetto alla direzione del lobo) × 91 elevazioni, formato (9x,10f7.3)
-//   tipo 14  30 frequenze (1..30 MHz) × (efficienza + 91 elevazioni), formato (2x,f6.1,(t10,10f7.3))
+//   tipo 14  30 frequenze (1..30 MHz): frequenza, efficienza e 91 elevazioni, formato (2x,f6.1,(t10,10f7.3))
 // Gli altri tipi (formule CCIR, IONCAP, HFMUFES) non si leggono: si usa l'antenna isotropa.
 using System.Globalization;
 
@@ -98,8 +98,9 @@ public sealed class VoaAntennaFile : IVoaAntenna
             for (int f = 0; f < 30; f++)
             {
                 if (i >= lines.Count) throw new InvalidDataException(L.T("tabella d'antenna incompleta"));
+                // riga della frequenza: frequenza (f6.1), poi dalla colonna 10 l'efficienza e i guadagni
                 var g = new List<double>();
-                g.AddRange(Fixed(lines[i++], 10, 10));
+                g.AddRange(Fixed(lines[i++], 10, 10).Skip(1));
                 while (g.Count < 91)
                 {
                     if (i >= lines.Count) throw new InvalidDataException(L.T("tabella d'antenna incompleta"));

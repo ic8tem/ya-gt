@@ -399,3 +399,34 @@ il setup non è partito: {0}	קובץ ההתקנה לא הופעל: {0}
 Installa adesso	התקן עכשיו
 Più tardi	אחר כך
 È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	גרסה {0} של YA-GT מוכנה (קובץ ההתקנה הורד ונבדק עם החתימה).\nלסגור את YA-GT ולהתקין עכשיו? ההגדרות והנתונים נשמרים.
+file VOACAP	קובץ VOACAP
+{0} a terra	{0} על הקרקע
+{0} a {1:0} m	{0} בגובה {1:0} מ'
+sul terreno vero (HFTA, Copernicus GLO-30)	על פני השטח האמיתיים (HFTA, Copernicus GLO-30)
+le verticali	האנכיות
+su {0}	על {0}
+Primo lobo della mia antenna verso la stazione: {0}	האונה הראשונה של האנטנה שלי לכיוון התחנה: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	גובה מעל הקרקע: של המרכז (דיפול, Yagi, Moxon, לולאה), של הקודקוד (V הפוך) או של הבסיס (אנכיות, 0 = על הקרקע עם רדיאלים)
+Per banda…	לפי תחום…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	לאנטנות כיווניות: כשכבוי, חל הכיוון הקבוע שרשום לידו
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	זוויות שיגור מהמיקום האמיתי: חישוב פני השטח של YA-NEC (בסגנון HFTA) על פרופיל Copernicus GLO-30 לכיוון התחנה, לאנטנות אופקיות
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	העתק את {0} (האנטנה שלי לכיוון תחנה זו, סוג 14) אל itshfbc/antennas/user.
+nessun file scelto	לא נבחר קובץ
+antenne per banda	אנטנות לפי תחום
+Antenne per banda	אנטנות לפי תחום
+come la mia antenna	כמו האנטנה שלי
+Tutte come la mia antenna	כולן כמו האנטנה שלי
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	כל אנטנה נחשבת מכוונת לתחום שלה. קובץ ה-VOACAP הוא זה שנבחר עם "קובץ VOACAP…"; הקרקע, הכיוון ופני השטח האמיתיים חלים על כולן.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	אנטנות מוכנות המחושבות מעל הקרקע שנבחרה (או פני השטח האמיתיים), קובץ אנטנה VOACAP או איזוטרופית. אנטנות ה-Yagi משתמשות בזרמים מעכבות הדדיות; Moxon, quad ו-delta הם מודלים מפושטים.
+altezza (m)	גובה (מ')
+V invertita	V הפוך
+Verticale λ/4	אנכית λ/4
+Verticale 5/8 λ	אנכית 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (אלמנט 1)
+Delta loop	Delta loop
+File VOACAP	קובץ VOACAP
+Mare	ים
+Suolo buono	קרקע טובה
+Suolo medio	קרקע בינונית
+Suolo scarso	קרקע דלה

@@ -399,3 +399,34 @@ il setup non è partito: {0}	berkas setup tidak berjalan: {0}
 Installa adesso	Pasang sekarang
 Più tardi	Nanti
 È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	YA-GT versi {0} siap (setup diunduh dan diperiksa dengan tanda tangan).\nTutup YA-GT dan pasang sekarang? Pengaturan dan data tetap ada.
+file VOACAP	berkas VOACAP
+{0} a terra	{0} di tanah
+{0} a {1:0} m	{0} pada {1:0} m
+sul terreno vero (HFTA, Copernicus GLO-30)	di medan sebenarnya (HFTA, Copernicus GLO-30)
+le verticali	antena vertikal
+su {0}	di atas {0}
+Primo lobo della mia antenna verso la stazione: {0}	Lobus pertama antena saya ke arah stasiun: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Tinggi di atas tanah: titik tengah (dipol, Yagi, Moxon, loop), puncak (V terbalik) atau dasar (vertikal, 0 = di tanah dengan radial)
+Per banda…	Per band…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Untuk antena terarah: jika mati, berlaku arah tetap yang ditulis di sebelahnya
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Sudut pancar dari posisi sebenarnya: perhitungan medan YA-NEC (gaya HFTA) pada profil Copernicus GLO-30 ke arah stasiun, untuk antena horizontal
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Salin {0} (antena saya ke arah stasiun ini, tipe 14) ke itshfbc/antennas/user.
+nessun file scelto	tidak ada berkas dipilih
+antenne per banda	antena per band
+Antenne per banda	Antena per band
+come la mia antenna	seperti antena saya
+Tutte come la mia antenna	Semua seperti antena saya
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Setiap antena dianggap tertala pada band-nya. Berkas VOACAP adalah yang dipilih dengan "Berkas VOACAP…"; tanah, arah, dan medan sebenarnya berlaku untuk semua.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Antena siap pakai yang dihitung di atas tanah pilihan (atau medan sebenarnya), berkas antena VOACAP atau isotropik. Yagi memakai arus dari impedansi bersama; Moxon, quad, dan delta adalah model sederhana.
+altezza (m)	tinggi (m)
+V invertita	V terbalik
+Verticale λ/4	Vertikal λ/4
+Verticale 5/8 λ	Vertikal 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	Berkas VOACAP
+Mare	Laut
+Suolo buono	Tanah baik
+Suolo medio	Tanah sedang
+Suolo scarso	Tanah buruk

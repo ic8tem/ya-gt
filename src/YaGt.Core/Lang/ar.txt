@@ -399,3 +399,34 @@ il setup non è partito: {0}	لم يبدأ برنامج الإعداد: {0}
 Installa adesso	ثبّت الآن
 Più tardi	لاحقًا
 È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	الإصدار {0} من YA-GT جاهز (تم تنزيل برنامج الإعداد والتحقق منه بالتوقيع).\nهل أغلق YA-GT وأثبّته الآن؟ تبقى الإعدادات والبيانات.
+file VOACAP	ملف VOACAP
+{0} a terra	{0} على الأرض
+{0} a {1:0} m	{0} على ارتفاع {1:0} م
+sul terreno vero (HFTA, Copernicus GLO-30)	على التضاريس الحقيقية (HFTA، Copernicus GLO-30)
+le verticali	الهوائيات الرأسية
+su {0}	على {0}
+Primo lobo della mia antenna verso la stazione: {0}	الفص الأول لهوائيي نحو المحطة: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	الارتفاع فوق الأرض: للمركز (ثنائي القطب، Yagi، Moxon، حلقة)، أو للقمة (V مقلوب) أو للقاعدة (الرأسية، 0 = على الأرض مع أسلاك أرضية)
+Per banda…	لكل نطاق…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	للهوائيات الموجهة: عند الإيقاف يُعتمد الاتجاه الثابت المكتوب بجانبه
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	زوايا الإقلاع من الموقع الحقيقي: حساب التضاريس في YA-NEC (على طريقة HFTA) على مقطع Copernicus GLO-30 نحو المحطة، للهوائيات الأفقية
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	انسخ {0} (هوائيي نحو هذه المحطة، النوع 14) إلى itshfbc/antennas/user.
+nessun file scelto	لم يُختر أي ملف
+antenne per banda	هوائيات لكل نطاق
+Antenne per banda	هوائيات لكل نطاق
+come la mia antenna	مثل هوائيي
+Tutte come la mia antenna	الكل مثل هوائيي
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	يُعتبر كل هوائي مضبوطًا على نطاقه. ملف VOACAP هو المختار بزر «ملف VOACAP…»؛ والتربة والاتجاه والتضاريس الحقيقية تنطبق على الجميع.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	هوائيات جاهزة محسوبة فوق التربة المختارة (أو التضاريس الحقيقية)، أو ملف هوائي VOACAP أو متناحٍ. تستخدم هوائيات Yagi تيارات الممانعات المتبادلة؛ أما Moxon وquad وdelta فنماذج مبسطة.
+altezza (m)	الارتفاع (م)
+V invertita	V مقلوب
+Verticale λ/4	رأسي λ/4
+Verticale 5/8 λ	رأسي 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (عنصر واحد)
+Delta loop	Delta loop
+File VOACAP	ملف VOACAP
+Mare	بحر
+Suolo buono	تربة جيدة
+Suolo medio	تربة متوسطة
+Suolo scarso	تربة ضعيفة

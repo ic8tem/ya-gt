@@ -31,11 +31,34 @@ public sealed class PropSettings
     public bool AntRotating = true;
     public double AntBearing;
     public bool Nowcast = true;
-    /// <summary>La mia antenna sul terreno vero (calcolo alla HFTA di YA-NEC su Copernicus GLO-30) al posto di isotropa o file VOACAP.</summary>
+    /// <summary>La mia antenna sul terreno vero (calcolo alla HFTA di YA-NEC su Copernicus GLO-30) per le antenne orizzontali.</summary>
     public bool Terrain;
-    public int TerrainAnt = 2;           // indice di TerrainGain.AntNames (Yagi 3 el.)
-    public double TerrainHeight = 10;    // m sul suolo
     public string TerrainLoc = "";       // locatore preciso dell'antenna (vuoto = quello della stazione)
+    /// <summary>Mia antenna: indice di AntModels.Names (isotropa, antenne pronte o file VOACAP).</summary>
+    public int AntModel;
+    public double AntHeight = 10;        // m sul suolo (base per le verticali: 0 = a terra)
+    public int Ground = 2;               // indice di AntModels.GroundNames (suolo medio)
+    /// <summary>Antenna per banda (come PropTable.BandNames): "modello:altezza", vuoto = come la mia antenna.</summary>
+    public string[] BandAnts = new string[10];
+
+    /// <summary>Modello e altezza per la banda b (quelli generali se la banda non ha un'antenna sua).</summary>
+    public (int Model, double Height) BandAnt(int b)
+    {
+        var v = b >= 0 && b < BandAnts.Length ? BandAnts[b] : null;
+        if (!string.IsNullOrWhiteSpace(v))
+        {
+            var p = v.Split(':');
+            if (int.TryParse(p[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out var m) && m >= 0 && m < AntModels.Names.Length)
+            {
+                double h = AntHeight;
+                if (p.Length > 1 && double.TryParse(p[1], NumberStyles.Float, CultureInfo.InvariantCulture, out var hv)) h = hv;
+                return (m, Math.Max(0, Math.Min(300, h)));
+            }
+        }
+        return (AntModel, AntHeight);
+    }
+
+    public bool PerBand => BandAnts.Any(v => !string.IsNullOrWhiteSpace(v));
 
     public void Load(Settings s)
     {
@@ -53,9 +76,24 @@ public sealed class PropSettings
         AntBearing = s.GetDouble("prop_ant_bearing", 0);
         Nowcast = s.GetBool("prop_nowcast", true);
         Terrain = s.GetBool("prop_terrain", false);
-        TerrainAnt = Math.Max(0, Math.Min(TerrainGain.AntNames.Length - 1, s.GetInt("prop_terrain_ant", 2)));
-        TerrainHeight = Math.Max(1, s.GetDouble("prop_terrain_h", 10));
         TerrainLoc = s.Get("prop_terrain_loc", "");
+        if (s.Get("prop_ant_model", "") == "")
+        {
+            // impostazioni della 1.2.x: il terreno aveva il suo menu (dipolo, Yagi 2-6 el.), altrimenti file VOACAP o isotropa
+            int ta = s.GetInt("prop_terrain_ant", 2);
+            AntModel = Terrain ? (ta <= 0 ? AntModels.Dipole : AntModels.Yagi2 + Math.Min(4, ta - 1)) : (string.IsNullOrWhiteSpace(AntFile) ? AntModels.Iso : AntModels.File);
+            AntHeight = s.GetDouble("prop_terrain_h", 10);
+        }
+        else
+        {
+            AntModel = Math.Max(0, Math.Min(AntModels.Names.Length - 1, s.GetInt("prop_ant_model", 0)));
+            AntHeight = s.GetDouble("prop_ant_h", 10);
+        }
+        AntHeight = Math.Max(0, Math.Min(300, AntHeight));
+        Ground = Math.Max(0, Math.Min(AntModels.GroundNames.Length - 1, s.GetInt("prop_ground", 2)));
+        var ba = s.Get("prop_band_ant", "").Split('|');
+        BandAnts = new string[PropTable.BandNames.Length];
+        for (int i = 0; i < BandAnts.Length; i++) BandAnts[i] = i < ba.Length ? ba[i].Trim() : "";
     }
 
     public void Save(Settings s)
@@ -65,11 +103,17 @@ public sealed class PropSettings
         s.SetBool("prop_lp", LongPath); s.Set("prop_ssn_mode", SsnMode); s.SetDouble("prop_ssn", SsnManual);
         s.Set("prop_ant", AntFile); s.SetBool("prop_ant_rot", AntRotating); s.SetDouble("prop_ant_bearing", AntBearing);
         s.SetBool("prop_nowcast", Nowcast);
-        s.SetBool("prop_terrain", Terrain); s.SetInt("prop_terrain_ant", TerrainAnt); s.SetDouble("prop_terrain_h", TerrainHeight);
-        s.Set("prop_terrain_loc", TerrainLoc);
+        s.SetBool("prop_terrain", Terrain); s.Set("prop_terrain_loc", TerrainLoc);
+        s.SetInt("prop_ant_model", AntModel); s.SetDouble("prop_ant_h", AntHeight); s.SetInt("prop_ground", Ground);
+        s.Set("prop_band_ant", string.Join("|", BandAnts.Select(v => v ?? "")));
     }
 
-    public PropSettings Clone() => (PropSettings)MemberwiseClone();
+    public PropSettings Clone()
+    {
+        var c = (PropSettings)MemberwiseClone();
+        c.BandAnts = (string[])BandAnts.Clone();
+        return c;
+    }
 }
 
 /// <summary>Indici solari e geomagnetici del giorno: eSSN di KC2G (o SSN mensile previsto dal NOAA) e Kp.</summary>
@@ -236,8 +280,12 @@ public sealed class PropTable
     public double? Kp;
     public double DistKm, Az;
     public string AntName = "";
-    /// <summary>Terreno vero: orizzonte e primo lobo verso la stazione, per banda (NaN se non calcolato).</summary>
-    public double[] TerrainHorizon, TerrainLobeEl, TerrainLobeGain;
+    /// <summary>Terreno vero: orizzonte verso la stazione per banda (null se il terreno non c'e', NaN per le bande senza).</summary>
+    public double[] TerrainHorizon;
+    /// <summary>Primo lobo della mia antenna verso la stazione, per banda (null per l'isotropa, NaN dove non si calcola).</summary>
+    public double[] TerrainLobeEl, TerrainLobeGain;
+    /// <summary>La mia antenna come l'ha usata il motore (per l'esportazione del file d'antenna).</summary>
+    public IVoaAntenna MyAnt;
     public double TerrainBase = double.NaN;
     public PropSettings Set;
     public readonly PropCell[,] Cells = new PropCell[24, BandMHz.Length];
@@ -291,20 +339,98 @@ public static class PropForecast
         Locator.TryToLatLon((s.TerrainLoc ?? "").Trim(), out var p) ? p : home;
 
     /// <summary>Antenna sul terreno vero; le mattonelle Copernicus devono essere gia' caricate (Glo30.PrepareAsync).</summary>
-    public static TerrainAntenna Terrain(PropSettings s, LatLon home, double stepDeg = 2)
+    public static TerrainAntenna Terrain(PropSettings s, LatLon home, int model, double heightM, double stepDeg = 2)
     {
         var pos = TerrainPos(s, home);
-        string key = pos + "|" + s.TerrainAnt + "|" + s.TerrainHeight.ToString(CultureInfo.InvariantCulture) + "|" + stepDeg.ToString(CultureInfo.InvariantCulture);
+        string key = string.Join("|", pos, model, heightM.ToString(CultureInfo.InvariantCulture), s.Ground, s.AntRotating, s.AntBearing.ToString(CultureInfo.InvariantCulture),
+                                 stepDeg.ToString(CultureInfo.InvariantCulture));
         lock (_terr)
         {
             if (!_terr.TryGetValue(key, out var a))
             {
-                if (_terr.Count > 6) _terr.Clear();
-                a = new TerrainAntenna(az => TerrainProfile.Sample(pos, az, 5000, 20), s.TerrainAnt, s.TerrainHeight, stepDeg);
+                if (_terr.Count > 40) _terr.Clear();
+                a = new TerrainAntenna(az => TerrainProfile.Sample(pos, az, 5000, 20), model, heightM, s.Ground, s.AntRotating, s.AntBearing, stepDeg);
                 _terr[key] = a;
             }
             return a;
         }
+    }
+
+    static readonly Dictionary<string, ModelAntenna> _models = new Dictionary<string, ModelAntenna>();
+
+    static ModelAntenna Model(PropSettings s, int model, double heightM)
+    {
+        string key = string.Join("|", model, heightM.ToString(CultureInfo.InvariantCulture), s.Ground, s.AntRotating, s.AntBearing.ToString(CultureInfo.InvariantCulture));
+        lock (_models)
+        {
+            if (!_models.TryGetValue(key, out var a))
+            {
+                if (_models.Count > 60) _models.Clear();
+                a = new ModelAntenna(model, heightM, s.Ground) { Rotating = s.AntRotating, BearingDeg = s.AntBearing };
+                _models[key] = a;
+            }
+            return a;
+        }
+    }
+
+    /// <summary>
+    /// La mia antenna per il motore: isotropa, file VOACAP, antenna pronta sul suolo piatto o (se orizzontale e col terreno acceso)
+    /// sul terreno vero; con le antenne per banda, una per banda. Restituisce null per l'isotropa.
+    /// </summary>
+    public static IVoaAntenna MyAntenna(PropSettings s, LatLon home, double stepDeg, out string name)
+    {
+        string fileErr = "";
+        IVoaAntenna One(int m, double h)
+        {
+            if (m == AntModels.File) { var f = Antenna(s, out var e); if (f == null && e != "") fileErr = e; return f; }
+            if (!AntModels.IsModel(m)) return null;
+            if (s.Terrain && AntModels.IsHorizontal(m)) return Terrain(s, home, m, h, stepDeg);
+            return Model(s, m, h);
+        }
+        string Desc(int m, double h)
+        {
+            if (m == AntModels.File)
+            {
+                var f = Antenna(s, out var e);
+                return f != null ? (f.Description != "" ? f.Description : Path.GetFileName(s.AntFile)) : e != "" ? "⚠ " + e : L.T("isotropa (0 dBi)");
+            }
+            return AntModels.Describe(m, h);
+        }
+        string tail = "";
+        bool anyModel = false, anyTerr = false, anyFlat = false;
+        void Note(int m) { if (!AntModels.IsModel(m)) return; anyModel = true; if (s.Terrain && AntModels.IsHorizontal(m)) anyTerr = true; else anyFlat = true; }
+        IVoaAntenna res;
+        if (!s.PerBand)
+        {
+            res = One(s.AntModel, s.AntHeight);
+            name = Desc(s.AntModel, s.AntHeight);
+            Note(s.AntModel);
+        }
+        else
+        {
+            int nb = PropTable.BandMHz.Length;
+            var arr = new IVoaAntenna[nb];
+            var parts = new List<string>();
+            int start = 0;
+            for (int b = 0; b < nb; b++)
+            {
+                var (m, h) = s.BandAnt(b);
+                arr[b] = One(m, h);
+                Note(m);
+                bool last = b == nb - 1 || s.BandAnt(b + 1) != (m, h);
+                if (!last) continue;
+                string bands = start == b ? PropTable.BandNames[b] : PropTable.BandNames[start].Replace("m", "") + "-" + PropTable.BandNames[b];
+                parts.Add(bands + " " + Desc(m, h));
+                start = b + 1;
+            }
+            res = arr.All(x => x == null) ? null : new BandAntenna(arr);
+            name = string.Join(", ", parts);
+        }
+        if (anyTerr) tail += " " + L.T("sul terreno vero (HFTA, Copernicus GLO-30)");
+        if (anyFlat) tail += (anyTerr ? "; " + L.T("le verticali") + " " : " ") + L.F("su {0}", L.T(AntModels.GroundNames[s.Ground]).ToLowerInvariant());
+        if (anyModel) name += tail;
+        if (fileErr != "" && !name.Contains("⚠")) name += " ⚠ " + fileErr;
+        return res;
     }
 
     static VoacapEngine Engine(PropSettings s, double ssn, int month, IVoaAntenna ant, bool myAntOnTx)
@@ -358,31 +484,40 @@ public static class PropForecast
         t.DistKm = Geo.DistKm(home, other);
         t.Az = Geo.Azimuth(home, other);
         if (s.LongPath) { t.DistKm = 2 * Math.PI * Geo.EarthKm - t.DistKm; t.Az = (t.Az + 180) % 360; }
-        IVoaAntenna ant;
-        if (s.Terrain)
+        var ant = MyAntenna(s, home, 2, out var antName);
+        t.AntName = antName;
+        t.MyAnt = ant;
+        if (ant != null)
         {
-            var ta = Terrain(s, home);
-            ant = ta;
             var tp = TerrainPos(s, home);
             double az = Geo.Azimuth(tp, other);
             if (s.LongPath) az = (az + 180) % 360;
             int nb = PropTable.BandMHz.Length;
-            t.TerrainHorizon = new double[nb]; t.TerrainLobeEl = new double[nb]; t.TerrainLobeGain = new double[nb];
+            t.TerrainLobeEl = new double[nb]; t.TerrainLobeGain = new double[nb];
+            var hor = new double[nb];
+            bool terr = false;
             for (int b = 0; b < nb; b++)
             {
-                var r = ta.Pattern(PropTable.BandMHz[b], az);
-                t.TerrainHorizon[b] = r?.Horizon ?? double.NaN;
-                t.TerrainLobeEl[b] = r?.FirstLobeEl ?? double.NaN;
-                t.TerrainLobeGain[b] = r?.FirstLobeGain ?? double.NaN;
+                t.TerrainLobeEl[b] = t.TerrainLobeGain[b] = hor[b] = double.NaN;
+                var a = ant is BandAntenna ba ? ba.Bands[b] : ant;
+                if (a is TerrainAntenna ta)
+                {
+                    var r = ta.Pattern(PropTable.BandMHz[b], az);
+                    if (r == null) continue;
+                    terr = true;
+                    hor[b] = r.Horizon; t.TerrainLobeEl[b] = r.FirstLobeEl; t.TerrainLobeGain[b] = r.FirstLobeGain;
+                }
+                else if (a is ModelAntenna ma)
+                {
+                    var (el, g) = ma.FirstLobe(PropTable.BandMHz[b], az * Math.PI / 180);
+                    t.TerrainLobeEl[b] = el; t.TerrainLobeGain[b] = g;
+                }
             }
-            t.TerrainBase = TerrainProfile.Sample(tp, az, 100, 20).BaseHeight;
-            t.AntName = L.F("{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)", L.T(TerrainGain.AntNames[s.TerrainAnt]), s.TerrainHeight);
-        }
-        else
-        {
-            var vf = Antenna(s, out var antErr);
-            ant = vf;
-            t.AntName = vf != null ? vf.Description : antErr != "" ? "⚠ " + antErr : "";
+            if (terr)
+            {
+                t.TerrainHorizon = hor;
+                t.TerrainBase = TerrainProfile.Sample(tp, az, 100, 20).BaseHeight;
+            }
         }
         var e = Engine(s, ssn, t.Month, ant, !s.Reverse);
         e.Pm.LongPath = s.LongPath;
@@ -400,7 +535,7 @@ public static class PropForecast
         }
         if (s.Nowcast && spots != null)
         {
-            t.Checks = Nowcast(home, s, ssn, nowUtc, spots, s.Terrain ? Terrain(s, home, 10) : ant);
+            t.Checks = Nowcast(home, s, ssn, nowUtc, spots, MyAntenna(s, home, 10, out _));
             int nowH = nowUtc.Hour;
             for (int h = 0; h < 24; h++)
             {
@@ -503,16 +638,43 @@ public static class VoacapDeck
     static string Card(string name) => name.PadRight(10);
     static string Lab(string s) { s = (s ?? "").Replace("[", "").Replace("]", ""); return (s.Length > 20 ? s.Substring(0, 20) : s).PadRight(20); }
 
+    /// <summary>Nome del file d'antenna che YA-GT scrive accanto all'esportazione (da copiare in itshfbc/antennas/user).</summary>
+    public const string AntFileOut = "ya-gt.ant";
+
     /// <summary>
     /// Nome del file d'antenna come lo vuole la scheda ANTENNA di voacapl (cartella itshfbc/antennas, "/" e minuscole,
-    /// come nelle prove di voacapl): "default/isotrope" oppure "user/nome" (al massimo 21 caratteri).
+    /// come nelle prove di voacapl): "default/isotrope" oppure "user/ya-gt.ant".
     /// </summary>
-    public static string AntennaRef(PropSettings s) =>
-        string.IsNullOrWhiteSpace(s.AntFile) ? "default/isotrope" : "user/" + AntFileName(s);
+    public static string AntennaRef(PropTable t) => t.MyAnt == null ? "default/isotrope" : "user/" + AntFileOut;
 
-    /// <summary>Nome con cui copiare il file d'antenna nella cartella antennas/user (senza spazi, minuscolo, max 16).</summary>
-    public static string AntFileName(PropSettings s) =>
-        Trunc(Path.GetFileName(s.AntFile).Replace(" ", "").ToLowerInvariant(), 16);
+    /// <summary>
+    /// La mia antenna come file VOACAP di tipo 14 (30 frequenze da 1 a 30 MHz × 91 elevazioni), verso la stazione della tabella:
+    /// comprende suolo, terreno vero, direzione fissa e antenne per banda. Formato (2x,f6.1,(t10,10f7.3)): frequenza,
+    /// efficienza (0) e i 91 guadagni.
+    /// </summary>
+    public static string BuildAntFile(PropTable t)
+    {
+        var sb = new System.Text.StringBuilder();
+        void Line(string l) => sb.Append(l).Append("\r\n");
+        Line(Trunc("YA-GT: " + (t.AntName ?? "").Replace("⚠", ""), 78));
+        Line(I(3, 5) + "    parameters");
+        Line(F(0, 10, 3) + "  [ 1] Max Gain dBi..:");
+        Line(F(14, 10, 3) + "  [ 2] Antenna Type..:");
+        Line(F(0, 10, 3) + "  [ 3] Azimuth.......:");
+        double az = t.Az * Math.PI / 180;
+        for (int f = 1; f <= 30; f++)
+        {
+            var v = new List<double> { 0 };
+            for (int e = 0; e <= 90; e++) v.Add(Math.Max(-99.9, Math.Min(99.9, t.MyAnt == null ? 0 : t.MyAnt.GainDb(f, e * Math.PI / 180, az))));
+            for (int i = 0; i < v.Count; i += 10)
+            {
+                var row = new System.Text.StringBuilder(i == 0 ? "  " + F(f, 6, 1) + " " : new string(' ', 9));
+                for (int j = i; j < Math.Min(v.Count, i + 10); j++) row.Append(F(v[j], 7, 3));
+                Line(row.ToString());
+            }
+        }
+        return sb.ToString();
+    }
 
     static string Trunc(string s, int n) => s.Length > n ? s.Substring(0, n) : s;
 
@@ -540,7 +702,7 @@ public static class VoacapDeck
              F(s.ReqSnr + PropForecast.Bw2500, 5, 1) + F(3, 5, 2) + F(0.1, 5, 2));
         Line(Card("FPROB") + F(1, 5, 2) + F(1, 5, 2) + F(1, 5, 2) + F(0, 5, 2));
         double kw = s.PowerW / 1000.0;
-        string ant = AntennaRef(s);
+        string ant = AntennaRef(t);
         string txAnt = t.Reverse ? "default/isotrope" : ant, rxAnt = t.Reverse ? ant : "default/isotrope";
         double beam = s.AntRotating ? t.Az : s.AntBearing;
         double txBeam = t.Reverse ? 0 : beam, rxBeam = t.Reverse ? beam : 0;
@@ -571,9 +733,8 @@ public static class VoacapDeck
         string Pos(LatLon p) => F(Math.Abs(p.Lat), 5, 2) + (p.Lat >= 0 ? "N" : "S") + F(Math.Abs(p.Lon), 9, 2) + (p.Lon >= 0 ? "E" : "W");
         string AntW(bool mine)
         {
-            if (!mine || string.IsNullOrWhiteSpace(s.AntFile)) return "DEFAULT \\ISOTROPE";
-            var n = Path.GetFileName(s.AntFile).Replace(" ", "").ToUpperInvariant();
-            return "USER    \\" + Trunc(n, 12);
+            if (!mine || t.MyAnt == null) return "DEFAULT \\ISOTROPE";
+            return "USER    \\" + AntFileOut.ToUpperInvariant();
         }
         Line("Method   :   30=Short/Long smoothing                             ");
         var months = new System.Text.StringBuilder(I(t.Computed.Year, 5) + "=" + I(t.Month, 5));

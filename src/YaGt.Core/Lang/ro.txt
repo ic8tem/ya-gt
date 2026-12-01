@@ -399,3 +399,34 @@ il setup non è partito: {0}	programul de instalare nu a pornit: {0}
 Installa adesso	Instalează acum
 Più tardi	Mai târziu
 È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	Versiunea {0} a YA-GT este gata (instalator descărcat și verificat cu semnătura).\nÎnchid YA-GT și o instalez acum? Setările și datele rămân.
+file VOACAP	fișier VOACAP
+{0} a terra	{0} la sol
+{0} a {1:0} m	{0} la {1:0} m
+sul terreno vero (HFTA, Copernicus GLO-30)	pe terenul real (HFTA, Copernicus GLO-30)
+le verticali	verticalele
+su {0}	pe {0}
+Primo lobo della mia antenna verso la stazione: {0}	Primul lob al antenei mele spre stație: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Înălțime deasupra solului: a centrului (dipol, Yagi, Moxon, buclă), a vârfului (V inversat) sau a bazei (verticale, 0 = la sol cu radiale)
+Per banda…	Pe bandă…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Pentru antene directive: dacă e oprită, se aplică direcția fixă scrisă alături
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Unghiuri de plecare din poziția reală: calculul terenului din YA-NEC (ca HFTA) pe profilul Copernicus GLO-30 spre stație, pentru antenele orizontale
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Copiați {0} (antena mea spre această stație, tip 14) în itshfbc/antennas/user.
+nessun file scelto	niciun fișier ales
+antenne per banda	antene pe bandă
+Antenne per banda	Antene pe bandă
+come la mia antenna	ca antena mea
+Tutte come la mia antenna	Toate ca antena mea
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Fiecare antenă se consideră acordată pe banda ei. Fișierul VOACAP este cel ales cu „Fișier VOACAP…”; solul, direcția și terenul real se aplică tuturor.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Antene gata calculate deasupra solului ales (sau a terenului real), un fișier de antenă VOACAP sau izotropă. Antenele Yagi folosesc curenții din impedanțele mutuale; Moxon, quad și delta sunt modele simplificate.
+altezza (m)	înălțime (m)
+V invertita	V inversat
+Verticale λ/4	Verticală λ/4
+Verticale 5/8 λ	Verticală 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	Fișier VOACAP
+Mare	Mare
+Suolo buono	Sol bun
+Suolo medio	Sol mediu
+Suolo scarso	Sol slab

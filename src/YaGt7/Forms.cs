@@ -820,20 +820,29 @@ public sealed class PropPage : Panel
         bar.Controls.Add(W.Check("Correggi con gli spot", p.Nowcast, v => { p.Nowcast = v; Changed(); }, _tips, "Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso"));
         bar.SetFlowBreak(bar.Controls[bar.Controls.Count - 1], true);
         bar.Controls.Add(W.Label("Mia antenna"));
+        var model = W.Combo(YaGt.Core.Prop.AntModels.Names, p.AntModel, i =>
+        {
+            p.AntModel = i;
+            if (i == YaGt.Core.Prop.AntModels.File && string.IsNullOrWhiteSpace(p.AntFile)) PickAntenna();
+            _ant.Text = AntText(); Changed();
+        }, 125);
+        _tips.SetToolTip(model, L.T("Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati."));
+        bar.Controls.Add(model);
+        bar.Controls.Add(W.Label("altezza (m)"));
+        bar.Controls.Add(Box(F(p.AntHeight, "0.#"), 40, v => { p.AntHeight = Math.Max(0, Math.Min(300, Num(v, p.AntHeight))); Changed(); },
+            "Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)"));
+        bar.Controls.Add(W.Combo(YaGt.Core.Prop.AntModels.GroundNames, p.Ground, i => { p.Ground = i; Changed(); }, 105));
+        bar.Controls.Add(W.Button("Per banda…", BandDialog));
+        bar.Controls.Add(W.Button("File VOACAP…", PickAntenna));
         _ant = W.Label(AntText(), false, W.Th.Muted);
         bar.Controls.Add(_ant);
-        bar.Controls.Add(W.Button("File VOACAP…", PickAntenna));
-        bar.Controls.Add(W.Button("Isotropa", () => { p.AntFile = ""; _ant.Text = AntText(); Changed(); }));
-        bar.Controls.Add(W.Check("Rotativa (punta la stazione)", p.AntRotating, v => { p.AntRotating = v; Changed(); }, _tips, "Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto"));
+        bar.Controls.Add(W.Check("Rotativa (punta la stazione)", p.AntRotating, v => { p.AntRotating = v; Changed(); }, _tips, "Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto"));
         bar.Controls.Add(W.Label("direzione fissa (°)"));
         bar.Controls.Add(Box(F(p.AntBearing, "0"), 40, v => { p.AntBearing = ((Num(v, p.AntBearing) % 360) + 360) % 360; Changed(); }));
         bar.Controls.Add(W.Button("Ricalcola", () => { st.RequestProp(true); _table.Invalidate(); }, true));
         bar.SetFlowBreak(bar.Controls[bar.Controls.Count - 1], true);
         bar.Controls.Add(W.Check("Terreno reale (HFTA, Copernicus GLO-30)", p.Terrain, v => { p.Terrain = v; Changed(); }, _tips,
-            "Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP"));
-        bar.Controls.Add(W.Combo(YaGt.Core.Prop.TerrainGain.AntNames, p.TerrainAnt, i => { p.TerrainAnt = i; Changed(); }, 95));
-        bar.Controls.Add(W.Label("altezza sul suolo (m)"));
-        bar.Controls.Add(Box(F(p.TerrainHeight, "0.#"), 40, v => { p.TerrainHeight = Math.Max(1, Math.Min(200, Num(v, p.TerrainHeight))); Changed(); }));
+            "Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali"));
         bar.Controls.Add(W.Label("locatore preciso dell'antenna"));
         bar.Controls.Add(Box(p.TerrainLoc, 95, v => { p.TerrainLoc = (v ?? "").Trim(); Changed(); }, "Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione"));
         bar.Controls.Add(W.Button("Esporta per voacapl…", Export));
@@ -851,8 +860,66 @@ public sealed class PropPage : Panel
 
     string AntText()
     {
-        var f = _st.Prop.AntFile;
-        return string.IsNullOrWhiteSpace(f) ? L.T("isotropa (0 dBi)") : Path.GetFileName(f);
+        var p = _st.Prop;
+        var parts = new List<string>();
+        if (p.AntModel == YaGt.Core.Prop.AntModels.File) parts.Add(string.IsNullOrWhiteSpace(p.AntFile) ? L.T("nessun file scelto") : Path.GetFileName(p.AntFile));
+        if (p.PerBand) parts.Add(L.T("antenne per banda"));
+        return string.Join(" · ", parts);
+    }
+
+    /// <summary>Finestra delle antenne per banda: per ogni banda il modello e l'altezza, oppure "come la mia antenna".</summary>
+    void BandDialog()
+    {
+        var p = _st.Prop;
+        int nb = PropTable.BandNames.Length;
+        var names = new[] { "come la mia antenna" }.Concat(YaGt.Core.Prop.AntModels.Names).ToArray();
+        using (var f = new Form
+        {
+            Text = L.T("Antenne per banda"), FormBorderStyle = FormBorderStyle.FixedDialog, MaximizeBox = false, MinimizeBox = false,
+            StartPosition = FormStartPosition.CenterParent, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, BackColor = W.C(W.Th.Page),
+            Font = W.Ui, Padding = new Padding(10), ShowInTaskbar = false,
+        })
+        {
+            var tl = new TableLayoutPanel { ColumnCount = 4, AutoSize = true, Dock = DockStyle.Top };
+            var combos = new ComboBox[nb]; var boxes = new TextBox[nb];
+            for (int b = 0; b < nb; b++)
+            {
+                bool own = !string.IsNullOrWhiteSpace(p.BandAnts[b]);
+                var (m, h) = p.BandAnt(b);
+                combos[b] = W.Combo(names, own ? m + 1 : 0, _ => { }, 190);
+                boxes[b] = new TextBox { Text = F(h, "0.#"), Width = 50, Font = W.Ui, Margin = new Padding(3, 4, 3, 3) };
+                tl.Controls.Add(W.Label(PropTable.BandNames[b], true), 0, b);
+                tl.Controls.Add(combos[b], 1, b);
+                tl.Controls.Add(W.Label(L.T("altezza (m)")), 2, b);
+                tl.Controls.Add(boxes[b], 3, b);
+            }
+            var note = new Label
+            {
+                Text = L.T("Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con \"File VOACAP…\"; il suolo, la direzione e il terreno reale valgono per tutte."),
+                AutoSize = true, MaximumSize = new Size(Math.Max(380, tl.PreferredSize.Width), 0), Font = W.Ui, ForeColor = W.C(W.Th.Muted), Dock = DockStyle.Top, Padding = new Padding(0, 0, 0, 6),
+            };
+            var buttons = new FlowLayoutPanel { FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Dock = DockStyle.Top, Padding = new Padding(0, 6, 0, 0) };
+            buttons.Controls.Add(W.Button("OK", () =>
+            {
+                for (int b = 0; b < nb; b++)
+                {
+                    int sel = combos[b].SelectedIndex;
+                    double h = Math.Max(0, Math.Min(300, Num(boxes[b].Text, p.AntHeight)));
+                    p.BandAnts[b] = sel <= 0 ? "" : (sel - 1).ToString(System.Globalization.CultureInfo.InvariantCulture) + ":" + F(h, "0.##");
+                }
+                f.DialogResult = DialogResult.OK;
+            }, true));
+            buttons.Controls.Add(W.Button(L.T("Annulla"), () => f.DialogResult = DialogResult.Cancel));
+            buttons.Controls.Add(W.Button(L.T("Tutte come la mia antenna"), () => { foreach (var c in combos) c.SelectedIndex = 0; }));
+            f.Controls.Add(buttons);
+            f.Controls.Add(tl);
+            f.Controls.Add(note);
+            if (f.ShowDialog(this) == DialogResult.OK)
+            {
+                _ant.Text = AntText();
+                _st.SaveSettings(); _st.RequestProp(true); _table.Invalidate();
+            }
+        }
     }
 
     void Export()
@@ -868,9 +935,13 @@ public sealed class PropPage : Panel
                 var voa = Path.ChangeExtension(d.FileName, ".voa");
                 File.WriteAllText(voa, VoacapDeck.BuildVoa(t, _st.MyCall));
                 string msg = L.F("Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).", Path.GetFileName(d.FileName), Path.GetFileName(voa));
-                if (!string.IsNullOrWhiteSpace(_st.Prop.AntFile) && !_st.Prop.Terrain)
-                    msg += " " + L.F("Copia il file d'antenna in itshfbc/antennas/user/{0}.", VoacapDeck.AntFileName(_st.Prop));
-                if (_st.Prop.Terrain) msg += " " + L.T("Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.");
+                if (t.MyAnt != null)
+                {
+                    Cursor = Cursors.WaitCursor;
+                    try { File.WriteAllText(Path.Combine(Path.GetDirectoryName(d.FileName) ?? "", VoacapDeck.AntFileOut), VoacapDeck.BuildAntFile(t)); }
+                    finally { Cursor = Cursors.Default; }
+                    msg += " " + L.F("Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.", VoacapDeck.AntFileOut);
+                }
                 MessageBox.Show(this, msg, "YA-GT");
             }
             catch (Exception ex) { MessageBox.Show(this, ex.Message, "YA-GT"); }
@@ -883,6 +954,7 @@ public sealed class PropPage : Panel
         {
             if (d.ShowDialog(this) != DialogResult.OK) return;
             _st.Prop.AntFile = d.FileName;
+            _st.Prop.AntModel = YaGt.Core.Prop.AntModels.File;
             _ant.Text = AntText();
             _st.SaveSettings();
             _st.RequestProp(true);

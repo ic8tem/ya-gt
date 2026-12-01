@@ -399,3 +399,34 @@ il setup non è partito: {0}	a telepítő nem indult el: {0}
 Installa adesso	Telepítés most
 Più tardi	Később
 È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	A YA-GT {0} verziója készen áll (telepítő letöltve és az aláírással ellenőrizve).\nBezárjam a YA-GT-t és telepítsem most? A beállítások és az adatok megmaradnak.
+file VOACAP	VOACAP-fájl
+{0} a terra	{0} a földön
+{0} a {1:0} m	{0} {1:0} m magasan
+sul terreno vero (HFTA, Copernicus GLO-30)	a valódi terepen (HFTA, Copernicus GLO-30)
+le verticali	a vertikálok
+su {0}	{0}
+Primo lobo della mia antenna verso la stazione: {0}	Az antennám első lebenye az állomás felé: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Magasság a talaj felett: a középponté (dipól, Yagi, Moxon, hurok), a csúcsé (fordított V) vagy a talpé (vertikálok, 0 = a földön radiálokkal)
+Per banda…	Sávonként…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Iránysugárzó antennákhoz: kikapcsolva a mellé írt rögzített irány érvényes
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Kisugárzási szögek a valódi helyről: a YA-NEC terepszámítása (HFTA módra) a Copernicus GLO-30 profilon az állomás felé, vízszintes antennákhoz
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Másolja a(z) {0} fájlt (az antennám erre az állomásra, 14-es típus) az itshfbc/antennas/user mappába.
+nessun file scelto	nincs fájl kiválasztva
+antenne per banda	antennák sávonként
+Antenne per banda	Antennák sávonként
+come la mia antenna	mint az antennám
+Tutte come la mia antenna	Mind mint az antennám
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Minden antennát a saját sávjára hangoltnak tekint. A VOACAP-fájl az, amelyet a „VOACAP-fájl…” gombbal választott; a talaj, az irány és a valódi terep mindegyikre érvényes.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Kész antennák a választott talaj (vagy a valódi terep) felett számolva, VOACAP-antennafájl vagy izotróp. A Yagik a kölcsönös impedanciák áramait használják; a Moxon, a quad és a delta egyszerűsített modellek.
+altezza (m)	magasság (m)
+V invertita	Fordított V
+Verticale λ/4	Vertikál λ/4
+Verticale 5/8 λ	Vertikál 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	VOACAP-fájl
+Mare	Tenger
+Suolo buono	Jó talaj
+Suolo medio	Közepes talaj
+Suolo scarso	Gyenge talaj

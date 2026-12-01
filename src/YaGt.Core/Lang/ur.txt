@@ -399,3 +399,34 @@ il setup non è partito: {0}	سیٹ اپ شروع نہیں ہوا: {0}
 Installa adesso	ابھی انسٹال کریں
 Più tardi	بعد میں
 È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	YA-GT کا ورژن {0} تیار ہے (سیٹ اپ ڈاؤن لوڈ ہوا اور دستخط سے جانچا گیا)۔\nYA-GT بند کر کے ابھی انسٹال کروں؟ ترتیبات اور ڈیٹا محفوظ رہتے ہیں۔
+file VOACAP	VOACAP فائل
+{0} a terra	{0} زمین پر
+{0} a {1:0} m	{0}، {1:0} میٹر پر
+sul terreno vero (HFTA, Copernicus GLO-30)	حقیقی زمینی سطح پر (HFTA، Copernicus GLO-30)
+le verticali	عمودی اینٹینے
+su {0}	{0} پر
+Primo lobo della mia antenna verso la stazione: {0}	اسٹیشن کی طرف میرے اینٹینا کا پہلا لوب: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	زمین سے اونچائی: مرکز کی (ڈائی پول، Yagi، Moxon، لوپ)، چوٹی کی (الٹا V) یا بنیاد کی (عمودی، 0 = ریڈیلز کے ساتھ زمین پر)
+Per banda…	ہر بینڈ کے لیے…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	سمتی اینٹینوں کے لیے: بند ہونے پر ساتھ لکھی مقررہ سمت لاگو ہوتی ہے
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	حقیقی مقام سے اڑان کے زاویے: اسٹیشن کی طرف Copernicus GLO-30 پروفائل پر YA-NEC کا زمینی حساب (HFTA کی طرح)، افقی اینٹینوں کے لیے
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	{0} (اس اسٹیشن کی طرف میرا اینٹینا، قسم 14) کو itshfbc/antennas/user میں کاپی کریں۔
+nessun file scelto	کوئی فائل منتخب نہیں
+antenne per banda	ہر بینڈ کے اینٹینے
+Antenne per banda	ہر بینڈ کے اینٹینے
+come la mia antenna	میرے اینٹینا جیسا
+Tutte come la mia antenna	سب میرے اینٹینا جیسے
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	ہر اینٹینا اپنے بینڈ پر ٹیون مانا جاتا ہے۔ VOACAP فائل وہی ہے جو "VOACAP فائل…" سے چنی گئی؛ زمین، سمت اور حقیقی سطح سب پر لاگو ہیں۔
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	منتخب زمین (یا حقیقی سطح) پر حساب کیے گئے تیار اینٹینے، VOACAP اینٹینا فائل یا آئسوٹروپک۔ Yagi باہمی امپیڈنس کے کرنٹ استعمال کرتے ہیں؛ Moxon، quad اور delta سادہ ماڈل ہیں۔
+altezza (m)	اونچائی (میٹر)
+V invertita	الٹا V
+Verticale λ/4	عمودی λ/4
+Verticale 5/8 λ	عمودی 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 عنصر)
+Delta loop	Delta loop
+File VOACAP	VOACAP فائل
+Mare	سمندر
+Suolo buono	اچھی زمین
+Suolo medio	درمیانی زمین
+Suolo scarso	کمزور زمین

@@ -399,3 +399,34 @@ il setup non è partito: {0}	セットアップが起動しませんでした：
 Installa adesso	今すぐインストール
 Più tardi	後で
 È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	YA-GT バージョン {0} の準備ができました（セットアップをダウンロードし、署名で確認済み）。\nYA-GT を閉じて今すぐインストールしますか？設定とデータはそのまま残ります。
+file VOACAP	VOACAP ファイル
+{0} a terra	{0}（地上設置）
+{0} a {1:0} m	{0}（高さ {1:0} m）
+sul terreno vero (HFTA, Copernicus GLO-30)	実地形上（HFTA、Copernicus GLO-30）
+le verticali	垂直アンテナ
+su {0}	{0}上
+Primo lobo della mia antenna verso la stazione: {0}	局方向の自分のアンテナの第1ローブ：{0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	地上高：中心（ダイポール、八木、Moxon、ループ）、頂点（逆V）、または基部（垂直、0 = ラジアル付きで地上）の高さ
+Per banda…	バンド別…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	指向性アンテナ用：オフのときは横に書いた固定方向を使います
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	実際の位置からの打ち上げ角：局方向の Copernicus GLO-30 断面で YA-NEC の地形計算（HFTA 方式）、水平アンテナ用
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	{0}（この局へ向けた自分のアンテナ、タイプ 14）を itshfbc/antennas/user にコピーしてください。
+nessun file scelto	ファイル未選択
+antenne per banda	バンド別アンテナ
+Antenne per banda	バンド別アンテナ
+come la mia antenna	自分のアンテナと同じ
+Tutte come la mia antenna	すべて自分のアンテナと同じ
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	各アンテナはそのバンドに同調しているものとします。VOACAP ファイルは「VOACAP ファイル…」で選んだものです。地面、方向、実地形はすべてに適用されます。
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	選んだ地面（または実地形）上で計算した既製アンテナ、VOACAP アンテナファイル、または等方性。八木は相互インピーダンスによる電流を使用し、Moxon、quad、delta は簡略モデルです。
+altezza (m)	高さ (m)
+V invertita	逆V
+Verticale λ/4	垂直 λ/4
+Verticale 5/8 λ	垂直 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad（1素子）
+Delta loop	Delta loop
+File VOACAP	VOACAP ファイル
+Mare	海
+Suolo buono	良い地面
+Suolo medio	平均的な地面
+Suolo scarso	悪い地面

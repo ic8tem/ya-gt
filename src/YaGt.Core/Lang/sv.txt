@@ -399,3 +399,34 @@ il setup non è partito: {0}	installationsfilen startade inte: {0}
 Installa adesso	Installera nu
 Più tardi	Senare
 È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	YA-GT version {0} är klar (installationsfilen hämtad och kontrollerad med signaturen).\nStäng YA-GT och installera nu? Inställningar och data behålls.
+file VOACAP	VOACAP-fil
+{0} a terra	{0} på marken
+{0} a {1:0} m	{0} på {1:0} m
+sul terreno vero (HFTA, Copernicus GLO-30)	på den verkliga terrängen (HFTA, Copernicus GLO-30)
+le verticali	vertikalerna
+su {0}	på {0}
+Primo lobo della mia antenna verso la stazione: {0}	Min antenns första lob mot stationen: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Höjd över marken: för mitten (dipol, Yagi, Moxon, loop), för toppen (inverted V) eller för foten (vertikaler, 0 = på marken med radialer)
+Per banda…	Per band…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	För riktantenner: när avstängd gäller den fasta riktningen bredvid
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Utstrålningsvinklar från den verkliga platsen: YA-NEC:s terrängberäkning (som HFTA) på Copernicus GLO-30-profilen mot stationen, för horisontella antenner
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Kopiera {0} (min antenn mot denna station, typ 14) till itshfbc/antennas/user.
+nessun file scelto	ingen fil vald
+antenne per banda	antenner per band
+Antenne per banda	Antenner per band
+come la mia antenna	som min antenn
+Tutte come la mia antenna	Alla som min antenn
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Varje antenn antas avstämd på sitt band. VOACAP-filen är den som valts med ”VOACAP-fil…”; mark, riktning och verklig terräng gäller för alla.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Färdiga antenner beräknade över vald mark (eller verklig terräng), en VOACAP-antennfil eller isotrop. Yagiantennerna använder strömmar från ömsesidiga impedanser; Moxon, quad och delta är förenklade modeller.
+altezza (m)	höjd (m)
+V invertita	Inverted V
+Verticale λ/4	Vertikal λ/4
+Verticale 5/8 λ	Vertikal 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	VOACAP-fil
+Mare	Hav
+Suolo buono	Bra mark
+Suolo medio	Medelmark
+Suolo scarso	Dålig mark

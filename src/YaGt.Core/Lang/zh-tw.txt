@@ -399,3 +399,34 @@ il setup non è partito: {0}	安裝程式未能啟動：{0}
 Installa adesso	立即安裝
 Più tardi	稍後
 È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	YA-GT {0} 版已就緒（安裝程式已下載並經簽章驗證）。\n現在關閉 YA-GT 並安裝嗎？設定和資料會保留。
+file VOACAP	VOACAP 檔案
+{0} a terra	{0}（貼地）
+{0} a {1:0} m	{0}，高 {1:0} 公尺
+sul terreno vero (HFTA, Copernicus GLO-30)	在真實地形上（HFTA，Copernicus GLO-30）
+le verticali	垂直天線
+su {0}	在{0}上
+Primo lobo della mia antenna verso la stazione: {0}	我的天線朝向電台的第一波瓣：{0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	離地高度：中心（偶極、Yagi、Moxon、環）、頂點（倒 V）或底座（垂直天線，0 = 貼地帶地網）的高度
+Per banda…	按波段…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	指向性天線：關閉時使用旁邊填寫的固定方向
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	從真實位置出發的仰角：YA-NEC 的地形計算（類似 HFTA），沿朝向電台的 Copernicus GLO-30 剖面，適用於水平天線
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	請將 {0}（朝向該電台的我的天線，類型 14）複製到 itshfbc/antennas/user。
+nessun file scelto	未選擇檔案
+antenne per banda	按波段的天線
+Antenne per banda	按波段的天線
+come la mia antenna	與我的天線相同
+Tutte come la mia antenna	全部與我的天線相同
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	每支天線都視為在其波段上已調諧。VOACAP 檔案是用「VOACAP 檔案…」選擇的那個；地面、方向和真實地形對所有天線有效。
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	在所選地面（或真實地形）上計算的現成天線、VOACAP 天線檔案或等向性天線。Yagi 使用互阻抗求得的電流；Moxon、quad 和 delta 為簡化模型。
+altezza (m)	高度（公尺）
+V invertita	倒 V
+Verticale λ/4	垂直 λ/4
+Verticale 5/8 λ	垂直 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad（1 單元）
+Delta loop	Delta loop
+File VOACAP	VOACAP 檔案
+Mare	海面
+Suolo buono	良好地面
+Suolo medio	一般地面
+Suolo scarso	較差地面

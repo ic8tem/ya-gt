@@ -399,3 +399,34 @@ il setup non è partito: {0}	paigaldusfail ei käivitunud: {0}
 Installa adesso	Paigalda kohe
 Più tardi	Hiljem
 È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	YA-GT versioon {0} on valmis (paigaldusfail alla laaditud ja allkirjaga kontrollitud).\nSulgen YA-GT ja paigaldan kohe? Seaded ja andmed jäävad alles.
+file VOACAP	VOACAP-fail
+{0} a terra	{0} maapinnal
+{0} a {1:0} m	{0} {1:0} m kõrgusel
+sul terreno vero (HFTA, Copernicus GLO-30)	tegelikul maastikul (HFTA, Copernicus GLO-30)
+le verticali	vertikaalid
+su {0}	{0}
+Primo lobo della mia antenna verso la stazione: {0}	Minu antenni esimene keel jaama suunas: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Kõrgus maapinnast: keskpunkti (dipool, Yagi, Moxon, silmus), tipu (ümberpööratud V) või aluse (vertikaalid, 0 = maas radiaalidega) oma
+Per banda…	Bandi kaupa…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Suunaantennidele: kui väljas, kehtib kõrval kirjutatud fikseeritud suund
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Kiirgusnurgad tegelikust asukohast: YA-NEC-i maastikuarvutus (HFTA moodi) Copernicus GLO-30 profiilil jaama suunas, horisontaalsetele antennidele
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Kopeeri {0} (minu antenn selle jaama suunas, tüüp 14) kausta itshfbc/antennas/user.
+nessun file scelto	faili pole valitud
+antenne per banda	antennid bandi kaupa
+Antenne per banda	Antennid bandi kaupa
+come la mia antenna	nagu minu antenn
+Tutte come la mia antenna	Kõik nagu minu antenn
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Iga antenn loetakse oma bandile häälestatuks. VOACAP-fail on see, mis on valitud nupuga „VOACAP-fail…“; pinnas, suund ja tegelik maastik kehtivad kõigile.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Valmisantennid, arvutatud valitud pinnase (või tegeliku maastiku) kohal, VOACAP-antennifail või isotroopne. Yagid kasutavad vastastikuste takistuste voolusid; Moxon, quad ja delta on lihtsustatud mudelid.
+altezza (m)	kõrgus (m)
+V invertita	Ümberpööratud V
+Verticale λ/4	Vertikaal λ/4
+Verticale 5/8 λ	Vertikaal 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	VOACAP-fail
+Mare	Meri
+Suolo buono	Hea pinnas
+Suolo medio	Keskmine pinnas
+Suolo scarso	Halb pinnas

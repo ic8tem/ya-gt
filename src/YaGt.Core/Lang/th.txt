@@ -399,3 +399,34 @@ il setup non è partito: {0}	ไฟล์ติดตั้งไม่เริ
 Installa adesso	ติดตั้งเดี๋ยวนี้
 Più tardi	ภายหลัง
 È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	YA-GT เวอร์ชัน {0} พร้อมแล้ว (ดาวน์โหลดไฟล์ติดตั้งและตรวจสอบด้วยลายเซ็นแล้ว)\nปิด YA-GT และติดตั้งเดี๋ยวนี้หรือไม่? การตั้งค่าและข้อมูลยังคงอยู่
+file VOACAP	ไฟล์ VOACAP
+{0} a terra	{0} บนพื้น
+{0} a {1:0} m	{0} ที่ {1:0} ม.
+sul terreno vero (HFTA, Copernicus GLO-30)	บนภูมิประเทศจริง (HFTA, Copernicus GLO-30)
+le verticali	สายอากาศแนวตั้ง
+su {0}	บน{0}
+Primo lobo della mia antenna verso la stazione: {0}	โลบแรกของสายอากาศของฉันไปยังสถานี: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	ความสูงจากพื้น: ของจุดกลาง (ไดโพล, Yagi, Moxon, ลูป), ของยอด (V คว่ำ) หรือของฐาน (แนวตั้ง, 0 = บนพื้นพร้อมเรเดียล)
+Per banda…	ต่อย่าน…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	สำหรับสายอากาศทิศทาง: เมื่อปิด จะใช้ทิศคงที่ที่เขียนไว้ข้างๆ
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	มุมแผ่คลื่นจากตำแหน่งจริง: การคำนวณภูมิประเทศของ YA-NEC (แบบ HFTA) บนโปรไฟล์ Copernicus GLO-30 ไปยังสถานี สำหรับสายอากาศแนวนอน
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	คัดลอก {0} (สายอากาศของฉันไปยังสถานีนี้ ชนิด 14) ไปที่ itshfbc/antennas/user
+nessun file scelto	ยังไม่ได้เลือกไฟล์
+antenne per banda	สายอากาศต่อย่าน
+Antenne per banda	สายอากาศต่อย่าน
+come la mia antenna	เหมือนสายอากาศของฉัน
+Tutte come la mia antenna	ทั้งหมดเหมือนสายอากาศของฉัน
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	ถือว่าสายอากาศแต่ละต้นจูนในย่านของตน ไฟล์ VOACAP คือไฟล์ที่เลือกด้วย "ไฟล์ VOACAP…" ส่วนพื้นดิน ทิศทาง และภูมิประเทศจริงใช้กับทุกต้น
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	สายอากาศสำเร็จรูปที่คำนวณบนพื้นดินที่เลือก (หรือภูมิประเทศจริง) ไฟล์สายอากาศ VOACAP หรือไอโซทรอปิก Yagi ใช้กระแสจากอิมพีแดนซ์ร่วม ส่วน Moxon, quad และ delta เป็นแบบจำลองอย่างง่าย
+altezza (m)	ความสูง (ม.)
+V invertita	V คว่ำ
+Verticale λ/4	แนวตั้ง λ/4
+Verticale 5/8 λ	แนวตั้ง 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 อิล.)
+Delta loop	Delta loop
+File VOACAP	ไฟล์ VOACAP
+Mare	ทะเล
+Suolo buono	พื้นดินดี
+Suolo medio	พื้นดินปานกลาง
+Suolo scarso	พื้นดินแย่
