@@ -61,6 +61,11 @@ public sealed class AppState
     /// <summary>Altri log di stazione (file ADIF/Cabrillo/SQLite/Access, MySQL, Wavelog, QRZ), uno per riga.</summary>
     public readonly StationLogs Logs = new StationLogs();
     /// <summary>Quando un fumetto è comparso in un quadrato nuovo (nominativo|quadrato): lampeggia almeno 2 minuti.</summary>
+    /// <summary>Clic su un fumetto: si disegnano la traiettoria breve (SP) e quella lunga (LP) verso quella stazione.</summary>
+    public bool ClickPaths = true;
+    public string SelCall = "";
+    public LatLon? SelPos;
+
     public readonly Dictionary<string, DateTime> NewSquareSeen = new Dictionary<string, DateTime>();
 
     /// <summary>Doppio clic su un fumetto: chiede al programma digitale (via UDP) di chiamare quella stazione.</summary>
@@ -168,6 +173,7 @@ public sealed class AppState
         LayerLotw = S.GetBool("layer_lotw", false);
         LayerQLog = S.GetBool("layer_qlog", false);
         LayerPaths = S.GetBool("layer_paths", false);
+        ClickPaths = S.GetBool("click_paths", true);
         Kc2gMetric = S.Get("kc2g_metric", "mufd");
         Kc2gAlpha = S.GetInt("kc2g_alpha", 85);
         AuroraAlpha = S.GetInt("aurora_alpha", 70);
@@ -217,7 +223,7 @@ public sealed class AppState
         S.Set("call", MyCall); S.Set("loc", MyLoc);
         S.SetBool("layer_grid", LayerGrid); S.SetBool("layer_greyline", LayerGreyline); S.SetBool("layer_kc2g", LayerKc2g);
         S.SetBool("layer_aurora", LayerAurora); S.SetBool("layer_heardme", LayerHeardMe); S.SetBool("layer_iheard", LayerIHeard);
-        S.SetBool("layer_decodes", LayerDecodes); S.SetBool("layer_lotw", LayerLotw); S.SetBool("layer_qlog", LayerQLog); S.SetBool("layer_paths", LayerPaths);
+        S.SetBool("layer_decodes", LayerDecodes); S.SetBool("layer_lotw", LayerLotw); S.SetBool("layer_qlog", LayerQLog); S.SetBool("layer_paths", LayerPaths); S.SetBool("click_paths", ClickPaths);
         S.Set("kc2g_metric", Kc2gMetric); S.SetInt("kc2g_alpha", Kc2gAlpha); S.SetInt("aurora_alpha", AuroraAlpha);
         S.Set("lotw_tag", LotwTag); S.SetBool("lotw_tag_v2", true); S.SetBool("layer_stats", LayerStats); S.SetBool("lotw_only_confirmed", LotwOnlyConfirmed); S.SetBool("lotw_only_eme", LotwOnlyEme);
         S.SetBool("bubble_calls", BubbleCalls);

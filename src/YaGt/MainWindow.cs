@@ -142,6 +142,7 @@ public sealed class MainWindow : Window
         p.Children.Add(Ui.Check("Le mie decodifiche (UDP)", _st.LayerDecodes, v => { _st.LayerDecodes = v; Redraw(); }, "Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale"));
         p.Children.Add(Ui.Check("Nominativo nei fumetti", _st.BubbleCalls, v => { _st.BubbleCalls = v; Redraw(); }));
         p.Children.Add(Ui.Check("Percorsi (cerchio massimo)", _st.LayerPaths, v => { _st.LayerPaths = v; Redraw(); }));
+        p.Children.Add(Ui.Check("Clic sul fumetto: traiettoria SP e LP", _st.ClickPaths, v => { _st.ClickPaths = v; if (!v) _st.SelPos = null; Redraw(); }));
         p.Children.Add(Ui.Check("Griglia Maidenhead", _st.LayerGrid, v => { _st.LayerGrid = v; Redraw(); }));
         p.Children.Add(Ui.Check("Greyline (giorno/notte)", _st.LayerGreyline, v => { _st.LayerGreyline = v; Redraw(); }));
 

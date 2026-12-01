@@ -307,3 +307,6 @@ nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	inget digitalp
 {0}: richiesta di chiamare {1} mandata	{0}: begäran att anropa {1} skickad
 invio UDP non riuscito	UDP-sändning misslyckades
 l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP-lyssning är av: slå på den i Inställningar
+Clic sul fumetto: traiettoria SP e LP	Klick på en bubbla: väg SP och LP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (kort väg) till {0}: azimut {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (lång väg) till {0}: azimut {1:0}°, {2:N0} km

@@ -307,3 +307,6 @@ nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	UDP से क
 {0}: richiesta di chiamare {1} mandata	{0}: {1} को कॉल करने का अनुरोध भेजा गया
 invio UDP non riuscito	UDP भेजना विफल
 l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP सुनना बंद है: इसे सेटिंग्स में चालू करें
+Clic sul fumetto: traiettoria SP e LP	बबल पर क्लिक: SP और LP मार्ग
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (छोटा मार्ग) {0} की ओर: दिगंश {1:0}°, {2:N0} किमी
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (लंबा मार्ग) {0} की ओर: दिगंश {1:0}°, {2:N0} किमी

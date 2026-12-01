@@ -307,3 +307,6 @@ nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	no digital-mod
 {0}: richiesta di chiamare {1} mandata	{0}: request to call {1} sent
 invio UDP non riuscito	UDP sending failed
 l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP listening is off: turn it on in Settings
+Clic sul fumetto: traiettoria SP e LP	Click on a bubble: SP and LP path
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (short path) to {0}: azimuth {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (long path) to {0}: azimuth {1:0}°, {2:N0} km

@@ -307,3 +307,6 @@ nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	UDP で接続�
 {0}: richiesta di chiamare {1} mandata	{0}: {1} を呼ぶ要求を送りました
 invio UDP non riuscito	UDP 送信に失敗しました
 l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP 受信がオフです: 設定でオンにしてください
+Clic sul fumetto: traiettoria SP e LP	吹き出しをクリック: SP と LP の経路
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (ショートパス) {0} へ: 方位 {1:0}°、{2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (ロングパス) {0} へ: 方位 {1:0}°、{2:N0} km

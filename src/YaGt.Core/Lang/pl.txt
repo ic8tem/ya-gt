@@ -307,3 +307,6 @@ nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	brak programu 
 {0}: richiesta di chiamare {1} mandata	{0}: wysłano prośbę o wywołanie {1}
 invio UDP non riuscito	wysyłanie UDP nie powiodło się
 l'ascolto UDP è spento: accendilo nelle Impostazioni	nasłuch UDP jest wyłączony: włącz go w Ustawieniach
+Clic sul fumetto: traiettoria SP e LP	Kliknięcie dymka: trasa SP i LP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (krótka droga) do {0}: azymut {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (długa droga) do {0}: azymut {1:0}°, {2:N0} km

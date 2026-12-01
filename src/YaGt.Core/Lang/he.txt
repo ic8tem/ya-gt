@@ -307,3 +307,6 @@ nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	אין תוכ�
 {0}: richiesta di chiamare {1} mandata	{0}: נשלחה בקשה לקרוא ל-{1}
 invio UDP non riuscito	שליחת UDP נכשלה
 l'ascolto UDP è spento: accendilo nelle Impostazioni	האזנת UDP כבויה: הפעל אותה בהגדרות
+Clic sul fumetto: traiettoria SP e LP	לחיצה על בועה: מסלול SP ו-LP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (מסלול קצר) אל {0}: אזימוט {1:0}°, {2:N0} ק"מ
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (מסלול ארוך) אל {0}: אזימוט {1:0}°, {2:N0} ק"מ

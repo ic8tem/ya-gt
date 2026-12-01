@@ -307,3 +307,6 @@ nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	UDP로 연결�
 {0}: richiesta di chiamare {1} mandata	{0}: {1} 호출 요청을 보냈습니다
 invio UDP non riuscito	UDP 전송 실패
 l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP 수신이 꺼져 있습니다: 설정에서 켜세요
+Clic sul fumetto: traiettoria SP e LP	말풍선 클릭: SP와 LP 경로
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP(짧은 경로) {0} 방향: 방위각 {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP(긴 경로) {0} 방향: 방위각 {1:0}°, {2:N0} km

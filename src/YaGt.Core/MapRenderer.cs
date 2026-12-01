@@ -9,6 +9,7 @@ public sealed class HitArea
     public string Text = "";
     /// <summary>Stazione del fumetto (per il doppio clic che chiede al programma digitale di chiamarla).</summary>
     public string Call = "", Grid = "";
+    public LatLon? Pos;
     public bool Contains(double x, double y) => x >= X && x <= X + W && y >= Y && y <= Y + H;
 }
 
@@ -148,7 +149,8 @@ public sealed class MapRenderer
         // --- 6. terminatore
         if (st.LayerGreyline) DrawTerminator(g, th, f.Utc, offs);
 
-        // --- 7. percorsi
+        // --- 7. percorsi (e traiettoria SP/LP della stazione cliccata)
+        if (st.ClickPaths && st.SelPos.HasValue) DrawSpLp(g, st, st.Home, st.SelPos.Value, st.SelCall, offs);
         if (st.LayerPaths)
         {
             if (st.LayerHeardMe) foreach (var s in f.HeardMe) DrawPath(g, st.Home, s.Pos, Theme.WithAlpha(ColHeardMe, 160), offs);
@@ -493,6 +495,49 @@ public sealed class MapRenderer
             foreach (var off in offs) g.DrawPolyline(Proj.ToScreen(seg, off), col, 1.5);
     }
 
+    public const uint ColSP = 0xFF7B2CBF, ColLP = 0xFFE36414;
+
+    /// <summary>Traiettoria breve (SP, linea piena) e lunga (LP, tratteggiata) dalla stazione di casa a quella cliccata,
+    /// con azimut e distanza; passando il mouse sulle linee esce il fumetto.</summary>
+    void DrawSpLp(ICanvas g, AppState st, LatLon home, LatLon dx, string call, List<double> offs)
+    {
+        double km = Geo.DistKm(home, dx), az = Geo.Azimuth(home, dx);
+        double circ = 2 * Math.PI * Geo.EarthKm, lpKm = circ - km, lpAz = (az + 180) % 360;
+        string tipSp = L.F("SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km", call, az, km);
+        string tipLp = L.F("LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km", call, lpAz, lpKm);
+        void Trace(double azim, double dist, uint col, bool dash, string tip)
+        {
+            int n = Math.Max(16, (int)(dist / 150));
+            var pts = new List<LatLon>(n + 1);
+            for (int i = 0; i <= n; i++) pts.Add(Geo.Destination(home, azim, dist * i / n));
+            foreach (var seg in Proj.ProjectLine(pts))
+                foreach (var off in offs)
+                {
+                    var sp = Proj.ToScreen(seg, off);
+                    g.DrawPolyline(sp, Theme.WithAlpha(0xFFFFFFFF, 170), 4.2);
+                    g.DrawPolyline(sp, col, 2.4, dash);
+                    for (int i = 0; i < sp.Length; i += 2) Hits.Add(new HitArea { X = sp[i].X - 5, Y = sp[i].Y - 5, W = 10, H = 10, Text = tip });
+                }
+        }
+        Trace(lpAz, lpKm, ColLP, true, tipLp);
+        Trace(az, km, ColSP, false, tipSp);
+        // etichetta vicino alla stazione
+        foreach (var off in offs)
+        {
+            Proj.Forward(dx.Lat, dx.Lon, out var x, out var y);
+            var p = Proj.ToScreen(x + off, y);
+            if (p.X < 0 || p.X > Proj.Width || p.Y < 0 || p.Y > Proj.Height) continue;
+            var t1 = L.F("SP {0:0}° · {1:N0} km", az, km);
+            var t2 = L.F("LP {0:0}° · {1:N0} km", lpAz, lpKm);
+            var s1 = g.MeasureText(t1, 10, true); var s2 = g.MeasureText(t2, 10, true);
+            double w = Math.Max(s1.X, s2.X) + 10, h = s1.Y + s2.Y + 6, bx = Math.Min(p.X + 10, Proj.Width - w - 2), by = Math.Max(2, p.Y + 10);
+            g.FillRoundRect(bx, by, w, h, 4, 0xEEFFFFFF);
+            g.StrokeRoundRect(bx, by, w, h, 4, 0xFF9CA3AF, 1);
+            g.DrawText(t1, bx + 5, by + 2, 10, ColSP, true);
+            g.DrawText(t2, bx + 5, by + 3 + s1.Y, 10, ColLP, true);
+        }
+    }
+
     void DrawQLog(ICanvas g, Frame f, List<double> offs)
     {
         foreach (var q in f.QLog)
@@ -600,7 +645,7 @@ public sealed class MapRenderer
             tip += " · " + L.T("doppio clic: chiama la stazione");
             if (!FindSpot(placed, p, w, h, out var bx, out var by))
             {
-                Hits.Add(new HitArea { X = p.X - 5, Y = p.Y - 5, W = 10, H = 10, Text = tip, Call = call, Grid = g4 });
+                Hits.Add(new HitArea { X = p.X - 5, Y = p.Y - 5, W = 10, H = 10, Text = tip, Call = call, Grid = g4, Pos = s.Pos });
                 continue;
             }
             placed.Add((bx, by, w, h));
@@ -623,8 +668,8 @@ public sealed class MapRenderer
             g.StrokeRoundRect(bx, by, w, h, 4, border, 1.8, s.PosApprox);
             g.DrawText(snr, bx + (w - sz1.X) / 2, by + 2, 12, fg, true);
             if (st.BubbleCalls) g.DrawText(call, bx + (w - sz2.X) / 2, by + 2 + sz1.Y - 1, 9, fg, false);
-            Hits.Add(new HitArea { X = bx, Y = by, W = w, H = h, Text = tip, Call = call, Grid = g4 });
-            Hits.Add(new HitArea { X = p.X - 5, Y = p.Y - 5, W = 10, H = 10, Text = tip, Call = call, Grid = g4 });
+            Hits.Add(new HitArea { X = bx, Y = by, W = w, H = h, Text = tip, Call = call, Grid = g4, Pos = s.Pos });
+            Hits.Add(new HitArea { X = p.X - 5, Y = p.Y - 5, W = 10, H = 10, Text = tip, Call = call, Grid = g4, Pos = s.Pos });
         }
     }
 
@@ -654,7 +699,7 @@ public sealed class MapRenderer
                 tip += " · " + L.T("doppio clic: chiama la stazione");
                 if (!FindSpot(placed, p, w, h + 8, out var bx, out var by))
                 {
-                    Hits.Add(new HitArea { X = p.X - 6, Y = p.Y - 6, W = 12, H = 12, Text = tip, Call = d.Call, Grid = g4 });
+                    Hits.Add(new HitArea { X = p.X - 6, Y = p.Y - 6, W = 12, H = 12, Text = tip, Call = d.Call, Grid = g4, Pos = d.Pos });
                     continue;
                 }
                 placed.Add((bx, by, w, h + 8));
@@ -679,8 +724,8 @@ public sealed class MapRenderer
                 g.StrokeEllipse(bx + w / 2, ey + h / 2, w / 2, h / 2, ColDecode, 1.8);
                 g.DrawText(snr, bx + (w - sz1.X) / 2, ey + 4, 12, fg, true);
                 if (st.BubbleCalls) g.DrawText(d.Call, bx + (w - sz2.X) / 2, ey + 3 + sz1.Y, 9, fg, false);
-                Hits.Add(new HitArea { X = bx, Y = ey, W = w, H = h, Text = tip, Call = d.Call, Grid = g4 });
-                Hits.Add(new HitArea { X = p.X - 6, Y = p.Y - 6, W = 12, H = 12, Text = tip, Call = d.Call, Grid = g4 });
+                Hits.Add(new HitArea { X = bx, Y = ey, W = w, H = h, Text = tip, Call = d.Call, Grid = g4, Pos = d.Pos });
+                Hits.Add(new HitArea { X = p.X - 6, Y = p.Y - 6, W = 12, H = 12, Text = tip, Call = d.Call, Grid = g4, Pos = d.Pos });
             }
     }
 

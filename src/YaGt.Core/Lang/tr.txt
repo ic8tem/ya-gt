@@ -307,3 +307,6 @@ nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	UDP ile bağl�
 {0}: richiesta di chiamare {1} mandata	{0}: {1} istasyonunu çağırma isteği gönderildi
 invio UDP non riuscito	UDP gönderimi başarısız
 l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP dinleme kapalı: Ayarlar'da açın
+Clic sul fumetto: traiettoria SP e LP	Baloncuğa tıklayın: SP ve LP yolu
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (kısa yol) → {0}: azimut {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (uzun yol) → {0}: azimut {1:0}°, {2:N0} km

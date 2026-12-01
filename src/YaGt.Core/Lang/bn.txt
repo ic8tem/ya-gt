@@ -307,3 +307,6 @@ nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	UDP-তে ক
 {0}: richiesta di chiamare {1} mandata	{0}: {1}-কে কল করার অনুরোধ পাঠানো হয়েছে
 invio UDP non riuscito	UDP পাঠানো ব্যর্থ
 l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP শোনা বন্ধ: সেটিংসে চালু করুন
+Clic sul fumetto: traiettoria SP e LP	বাবলে ক্লিক: SP ও LP পথ
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (ছোট পথ) {0}-এর দিকে: দিগংশ {1:0}°, {2:N0} কিমি
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (লম্বা পথ) {0}-এর দিকে: দিগংশ {1:0}°, {2:N0} কিমি

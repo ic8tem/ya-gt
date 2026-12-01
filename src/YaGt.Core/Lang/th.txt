@@ -307,3 +307,6 @@ nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	ไม่ม�
 {0}: richiesta di chiamare {1} mandata	{0}: ส่งคำขอให้เรียก {1} แล้ว
 invio UDP non riuscito	ส่ง UDP ไม่สำเร็จ
 l'ascolto UDP è spento: accendilo nelle Impostazioni	การฟัง UDP ปิดอยู่: เปิดในการตั้งค่า
+Clic sul fumetto: traiettoria SP e LP	คลิกที่บอลลูน: เส้นทาง SP และ LP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (เส้นทางสั้น) ไปยัง {0}: มุมทิศ {1:0}°, {2:N0} กม.
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (เส้นทางยาว) ไปยัง {0}: มุมทิศ {1:0}°, {2:N0} กม.

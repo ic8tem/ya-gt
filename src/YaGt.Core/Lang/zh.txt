@@ -307,3 +307,6 @@ nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	没有通过 U
 {0}: richiesta di chiamare {1} mandata	{0}：已发送呼叫 {1} 的请求
 invio UDP non riuscito	UDP 发送失败
 l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP 监听已关闭：请在设置中开启
+Clic sul fumetto: traiettoria SP e LP	点击气泡：短程 SP 和长程 LP 路径
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP（短程）至 {0}：方位角 {1:0}°，{2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP（长程）至 {0}：方位角 {1:0}°，{2:N0} km

@@ -307,3 +307,6 @@ nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	nincs UDP-n cs
 {0}: richiesta di chiamare {1} mandata	{0}: elküldve a kérés {1} hívására
 invio UDP non riuscito	az UDP-küldés nem sikerült
 l'ascolto UDP è spento: accendilo nelle Impostazioni	az UDP-figyelés ki van kapcsolva: kapcsold be a Beállításokban
+Clic sul fumetto: traiettoria SP e LP	Kattintás a buborékra: SP és LP útvonal
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (rövid út) ide: {0}: irány {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (hosszú út) ide: {0}: irány {1:0}°, {2:N0} km

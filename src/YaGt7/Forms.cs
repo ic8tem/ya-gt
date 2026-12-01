@@ -79,10 +79,25 @@ public sealed class MapPanel : Control
     {
         base.OnMouseDown(e);
         Focus();
-        if (e.Button == MouseButtons.Left) { _drag = true; _last = e.Location; Capture = true; }
+        if (e.Button == MouseButtons.Left) { _drag = true; _last = e.Location; _down = e.Location; Capture = true; }
     }
 
-    protected override void OnMouseUp(MouseEventArgs e) { base.OnMouseUp(e); _drag = false; Capture = false; }
+    Point _down;
+
+    protected override void OnMouseUp(MouseEventArgs e)
+    {
+        base.OnMouseUp(e);
+        if (_drag && e.Button == MouseButtons.Left && Math.Abs(e.X - _down.X) < 4 && Math.Abs(e.Y - _down.Y) < 4 && State != null && State.ClickPaths)
+        {
+            // clic senza trascinare: sul fumetto sceglie la stazione per la traiettoria SP/LP, fuori la toglie
+            HitArea h = null;
+            for (int i = Renderer.Hits.Count - 1; i >= 0; i--)
+                if (Renderer.Hits[i].Pos.HasValue && Renderer.Hits[i].Contains(e.X, e.Y)) { h = Renderer.Hits[i]; break; }
+            State.SelCall = h?.Call ?? ""; State.SelPos = h?.Pos;
+            Invalidate();
+        }
+        _drag = false; Capture = false;
+    }
 
     protected override void OnMouseMove(MouseEventArgs e)
     {
@@ -276,6 +291,7 @@ public sealed class MainForm : Form
         p.Controls.Add(W.Check("Le mie decodifiche (UDP)", _st.LayerDecodes, v => { _st.LayerDecodes = v; Redraw(); }, _tips, "Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale"));
         p.Controls.Add(W.Check("Nominativo nei fumetti", _st.BubbleCalls, v => { _st.BubbleCalls = v; Redraw(); }));
         p.Controls.Add(W.Check("Percorsi (cerchio massimo)", _st.LayerPaths, v => { _st.LayerPaths = v; Redraw(); }));
+        p.Controls.Add(W.Check("Clic sul fumetto: traiettoria SP e LP", _st.ClickPaths, v => { _st.ClickPaths = v; if (!v) _st.SelPos = null; Redraw(); }));
         p.Controls.Add(W.Check("Griglia Maidenhead", _st.LayerGrid, v => { _st.LayerGrid = v; Redraw(); }));
         p.Controls.Add(W.Check("Greyline (giorno/notte)", _st.LayerGreyline, v => { _st.LayerGreyline = v; Redraw(); }));
         p.Controls.Add(W.Check("Propagazione KC2G", _st.LayerKc2g, v => { _st.LayerKc2g = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.Invalidate(); }, _tips, "prop.kc2g.com: curve della MUF(3000) o della foF2"));

@@ -307,3 +307,6 @@ nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	přes UDP nen�
 {0}: richiesta di chiamare {1} mandata	{0}: požadavek zavolat {1} odeslán
 invio UDP non riuscito	odeslání UDP selhalo
 l'ascolto UDP è spento: accendilo nelle Impostazioni	naslouchání UDP je vypnuté: zapněte ho v Nastavení
+Clic sul fumetto: traiettoria SP e LP	Klik na bublinu: trasa SP a LP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (krátká cesta) k {0}: azimut {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (dlouhá cesta) k {0}: azimut {1:0}°, {2:N0} km

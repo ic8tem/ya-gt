@@ -307,3 +307,6 @@ nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	لا يوجد 
 {0}: richiesta di chiamare {1} mandata	{0}: أُرسل طلب استدعاء {1}
 invio UDP non riuscito	فشل الإرسال عبر UDP
 l'ascolto UDP è spento: accendilo nelle Impostazioni	الاستماع عبر UDP متوقف: فعّله في الإعدادات
+Clic sul fumetto: traiettoria SP e LP	النقر على الفقاعة: مسار SP وLP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (المسار القصير) نحو {0}: السمت {1:0}°، {2:N0} كم
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (المسار الطويل) نحو {0}: السمت {1:0}°، {2:N0} كم

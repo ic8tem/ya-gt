@@ -307,3 +307,6 @@ nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	нет циф�
 {0}: richiesta di chiamare {1} mandata	{0}: запрос на вызов {1} отправлен
 invio UDP non riuscito	отправка UDP не удалась
 l'ascolto UDP è spento: accendilo nelle Impostazioni	приём UDP выключен: включите его в Настройках
+Clic sul fumetto: traiettoria SP e LP	Щелчок по выноске: трасса SP и LP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (короткий путь) к {0}: азимут {1:0}°, {2:N0} км
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (длинный путь) к {0}: азимут {1:0}°, {2:N0} км

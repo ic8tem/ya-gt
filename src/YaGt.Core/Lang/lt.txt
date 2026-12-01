@@ -307,3 +307,6 @@ nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	per UDP neprij
 {0}: richiesta di chiamare {1} mandata	{0}: prašymas kviesti {1} išsiųstas
 invio UDP non riuscito	UDP siuntimas nepavyko
 l'ascolto UDP è spento: accendilo nelle Impostazioni	UDP klausymas išjungtas: įjunkite jį Nustatymuose
+Clic sul fumetto: traiettoria SP e LP	Spustelėkite burbulą: kelias SP ir LP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (trumpas kelias) į {0}: azimutas {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (ilgas kelias) į {0}: azimutas {1:0}°, {2:N0} km

@@ -307,3 +307,6 @@ nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	niciun program
 {0}: richiesta di chiamare {1} mandata	{0}: cererea de a chema {1} trimisă
 invio UDP non riuscito	trimiterea UDP a eșuat
 l'ascolto UDP è spento: accendilo nelle Impostazioni	ascultarea UDP e oprită: pornește-o în Setări
+Clic sul fumetto: traiettoria SP e LP	Clic pe un balon: traiectoria SP și LP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (calea scurtă) spre {0}: azimut {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (calea lungă) spre {0}: azimut {1:0}°, {2:N0} km

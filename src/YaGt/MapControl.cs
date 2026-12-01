@@ -87,13 +87,29 @@ public sealed class MapControl : Control
             return;
         }
         _last = e.GetPosition(this);
+        _down = _last;
         _drag = true;
         e.Pointer.Capture(this);
+    }
+
+    Point _down;
+
+    /// <summary>Clic senza trascinare: sul fumetto sceglie la stazione per la traiettoria SP/LP, fuori la toglie.</summary>
+    void Select(double x, double y)
+    {
+        if (State == null || !State.ClickPaths) return;
+        HitArea h = null;
+        for (int i = Renderer.Hits.Count - 1; i >= 0; i--)
+            if (Renderer.Hits[i].Pos.HasValue && Renderer.Hits[i].Contains(x, y)) { h = Renderer.Hits[i]; break; }
+        State.SelCall = h?.Call ?? ""; State.SelPos = h?.Pos;
+        InvalidateVisual();
     }
 
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
         base.OnPointerReleased(e);
+        var up = e.GetPosition(this);
+        if (_drag && Math.Abs(up.X - _down.X) < 4 && Math.Abs(up.Y - _down.Y) < 4 && e.InitialPressMouseButton == MouseButton.Left) Select(up.X, up.Y);
         _drag = false;
         e.Pointer.Capture(null);
     }

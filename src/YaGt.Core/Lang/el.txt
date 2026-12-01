@@ -307,3 +307,6 @@ nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	κανένα �
 {0}: richiesta di chiamare {1} mandata	{0}: στάλθηκε αίτημα κλήσης του {1}
 invio UDP non riuscito	η αποστολή UDP απέτυχε
 l'ascolto UDP è spento: accendilo nelle Impostazioni	η ακρόαση UDP είναι ανενεργή: ενεργοποίησέ τη στις Ρυθμίσεις
+Clic sul fumetto: traiettoria SP e LP	Κλικ σε συννεφάκι: διαδρομή SP και LP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (σύντομη διαδρομή) προς {0}: αζιμούθιο {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (μακριά διαδρομή) προς {0}: αζιμούθιο {1:0}°, {2:N0} km
