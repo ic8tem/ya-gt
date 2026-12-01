@@ -390,3 +390,5 @@ Yagi 3 el.	八木 3 單元
 Yagi 4 el.	八木 4 單元
 Yagi 5 el.	八木 5 單元
 Yagi 6 el.	八木 6 單元
+Grandezza {0} %	大小 {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	介面與地圖文字的大小，80% 至 150 %。儲存在 YA-GT.ini 中。

@@ -119,6 +119,10 @@ Linguetta accanto alla mappa. Si clicca un fumetto (o si scrive un locatore in a
 - **Esporta per voacapl**: scrive `voacapx.dat` (schede di VOACAP, da mettere in `itshfbc/run` e lanciare con `voacapl ~/itshfbc`) e lo stesso circuito in formato `.voa` di VOACAP per Windows, per confrontare le previsioni.
 - **Limiti**: è la mediana mensile del modello; non prevede Es, scatter, aurora, TEP, il miglioramento in greyline né le tempeste del momento.
 
+## Aspetto
+
+Stile di YA-NEC: carattere **Inter** (incluso nel programma, anche nella versione per Windows 7) a 8 punti; il cursore **Grandezza** in alto porta interfaccia e scritte della mappa dall'80 al 150 % e si salva in `YA-GT.ini`.
+
 ## Aggiornamento automatico
 
 Come YA-NEC, YA-GT controlla ogni 3 minuti se su GitHub c'è una versione nuova; se c'è, scarica il pacchetto portatile della tua piattaforma, ne controlla l'impronta SHA-256 e la firma digitale e lo installa: la versione nuova parte al prossimo avvio. Non vengono mai toccati `YA-GT.ini`, `CALL3.TXT` e la cartella `Dati`; la versione precedente resta in `Dati/aggiornamenti`. Si spegne in *Impostazioni*.
@@ -137,7 +141,7 @@ GNU GPL versione 3 (come LIVETROPOVHF e YA-NEC, da cui riprende codice). Copyrig
 
 ## Riconoscimenti
 
-PSKReporter (Philip Gladstone N1DQ) · Reverse Beacon Network · cluster DM4X · DXMAPS (EA6VQ) · prop.kc2g.com (Andrew Rodland KC2G) · NOAA SWPC (OVATION Prime, SSN, Kp) · DVOACAP (Alex Shovkoplyas VE3NEA, MIT, licenza in `licenses/DVOACAP-MIT.txt`) · VOACAP (NTIA/ITS) e voacapl (Jim Watson M0DNS) · ARRL LoTW · QLog (Ladislav Foldyna OK1MLG) · Log4OM (Daniele Pistollato IW3HMH) · protocollo UDP di WSJT-X (K1JT e WSJT Development Group), JTDX, MSHV (LZ2HV) · CALL3.TXT: WSJT-X Improved (DG2YCB), W7GJ, JTDX, MSHV-IC8TEM, LIVETROPOVHF · G7VRD · cty.dat (AD1C) · Natural Earth · Avalonia UI, MQTTnet, Microsoft.Data.Sqlite. Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM).
+PSKReporter (Philip Gladstone N1DQ) · Reverse Beacon Network · cluster DM4X · DXMAPS (EA6VQ) · prop.kc2g.com (Andrew Rodland KC2G) · NOAA SWPC (OVATION Prime, SSN, Kp) · DVOACAP (Alex Shovkoplyas VE3NEA, MIT, licenza in `licenses/DVOACAP-MIT.txt`) · VOACAP (NTIA/ITS) e voacapl (Jim Watson M0DNS) · ARRL LoTW · QLog (Ladislav Foldyna OK1MLG) · Log4OM (Daniele Pistollato IW3HMH) · protocollo UDP di WSJT-X (K1JT e WSJT Development Group), JTDX, MSHV (LZ2HV) · CALL3.TXT: WSJT-X Improved (DG2YCB), W7GJ, JTDX, MSHV-IC8TEM, LIVETROPOVHF · G7VRD · cty.dat (AD1C) · Natural Earth · carattere Inter (SIL OFL 1.1) · Avalonia UI, MQTTnet, Microsoft.Data.Sqlite. Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM).
 
 ---
 

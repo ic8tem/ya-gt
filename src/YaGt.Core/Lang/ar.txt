@@ -390,3 +390,5 @@ Yagi 3 el.	ياغي 3 عناصر
 Yagi 4 el.	ياغي 4 عناصر
 Yagi 5 el.	ياغي 5 عناصر
 Yagi 6 el.	ياغي 6 عناصر
+Grandezza {0} %	الحجم {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	حجم الواجهة ونصوص الخريطة، من 80 إلى 150 %. يُحفظ في YA-GT.ini.

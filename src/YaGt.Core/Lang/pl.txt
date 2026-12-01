@@ -390,3 +390,5 @@ Yagi 3 el.	Yagi 3 el.
 Yagi 4 el.	Yagi 4 el.
 Yagi 5 el.	Yagi 5 el.
 Yagi 6 el.	Yagi 6 el.
+Grandezza {0} %	Rozmiar {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	Rozmiar interfejsu i napisów na mapie, od 80 do 150 %. Zapisywany w YA-GT.ini.

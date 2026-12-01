@@ -14,8 +14,8 @@ public sealed class AvaloniaCanvas : ICanvas
     readonly DrawingContext _g;
     readonly Stack<IDisposable> _clips = new Stack<IDisposable>();
     static readonly Dictionary<uint, IImmutableSolidColorBrush> Brushes = new Dictionary<uint, IImmutableSolidColorBrush>();
-    static readonly Typeface Regular = new Typeface("Segoe UI, Inter, DejaVu Sans, Arial", FontStyle.Normal, FontWeight.Normal);
-    static readonly Typeface Bold = new Typeface("Segoe UI, Inter, DejaVu Sans, Arial", FontStyle.Normal, FontWeight.Bold);
+    static readonly Typeface Regular = new Typeface(new FontFamily("fonts:Inter#Inter"), FontStyle.Normal, FontWeight.Normal);
+    static readonly Typeface Bold = new Typeface(new FontFamily("fonts:Inter#Inter"), FontStyle.Normal, FontWeight.Bold);
     static readonly ImmutableDashStyle Dash = new ImmutableDashStyle(new double[] { 4, 3 }, 0);
     static WriteableBitmap _bmp;
     static uint[] _bmpSrc;

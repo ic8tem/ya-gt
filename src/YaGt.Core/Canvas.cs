@@ -47,6 +47,9 @@ public sealed class Theme
         };
     }
 
+    /// <summary>Moltiplicatore delle scritte disegnate sulla mappa e nella tabella (versione Windows 7; in Avalonia scala tutta la finestra).</summary>
+    public static double TextScale = 1;
+
     public static uint WithAlpha(uint c, int a) => ((uint)Math.Max(0, Math.Min(255, a)) << 24) | (c & 0x00FFFFFF);
 }
 

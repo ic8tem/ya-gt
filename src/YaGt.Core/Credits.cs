@@ -28,6 +28,7 @@ public static class Credits
         ("G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)", "https://api.g7vrd.co.uk"),
         ("cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC", "https://www.country-files.com"),
         ("Natural Earth: coste e confini (pubblico dominio)", "https://www.naturalearthdata.com"),
+        ("Carattere Inter — Rasmus Andersson e Inter Project Authors (SIL Open Font License 1.1, licenza in licenses/Inter-OFL.txt)", "https://rsms.me/inter/"),
         ("Avalonia UI, MQTTnet, Microsoft.Data.Sqlite / SQLite", "https://avaloniaui.net"),
         ("Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)", ""),
     };

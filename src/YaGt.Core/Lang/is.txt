@@ -390,3 +390,5 @@ Yagi 3 el.	Yagi 3 ein.
 Yagi 4 el.	Yagi 4 ein.
 Yagi 5 el.	Yagi 5 ein.
 Yagi 6 el.	Yagi 6 ein.
+Grandezza {0} %	Stærð {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	Stærð viðmótsins og textanna á kortinu, frá 80 til 150 %. Vistað í YA-GT.ini.

@@ -390,3 +390,5 @@ Yagi 3 el.	ยากิ 3 อิลิเมนต์
 Yagi 4 el.	ยากิ 4 อิลิเมนต์
 Yagi 5 el.	ยากิ 5 อิลิเมนต์
 Yagi 6 el.	ยากิ 6 อิลิเมนต์
+Grandezza {0} %	ขนาด {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	ขนาดของหน้าจอและข้อความบนแผนที่ ตั้งแต่ 80 ถึง 150 % บันทึกไว้ใน YA-GT.ini

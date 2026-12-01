@@ -390,3 +390,5 @@ Yagi 3 el.	야기 3소자
 Yagi 4 el.	야기 4소자
 Yagi 5 el.	야기 5소자
 Yagi 6 el.	야기 6소자
+Grandezza {0} %	크기 {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	화면과 지도 글자의 크기, 80~150 %. YA-GT.ini에 저장됩니다.

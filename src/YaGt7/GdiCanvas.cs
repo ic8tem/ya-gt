@@ -27,11 +27,12 @@ public sealed class GdiCanvas : ICanvas
 
     static Font F(double size, bool bold)
     {
+        size *= Theme.TextScale;
         var key = size.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + (bold ? "b" : "");
         lock (Fonts)
         {
             if (!Fonts.TryGetValue(key, out var f))
-                Fonts[key] = f = new Font("Segoe UI", (float)size, bold ? FontStyle.Bold : FontStyle.Regular, GraphicsUnit.Pixel);
+                Fonts[key] = f = new Font(W.Family, (float)size, bold ? FontStyle.Bold : FontStyle.Regular, GraphicsUnit.Pixel);
             return f;
         }
     }

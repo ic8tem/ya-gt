@@ -17,6 +17,7 @@ public sealed class MainWindow : Window
     readonly DispatcherTimer _tick;
     ComboBox _lotwTag;
     PropView _propView;
+    LayoutTransformControl _scale;
 
     public MainWindow(AppState st)
     {
@@ -60,7 +61,9 @@ public sealed class MainWindow : Window
         tabs.SelectionChanged += (_, _) => { prop.Active = tabs.SelectedIndex == 1; if (prop.Active) st.RequestProp(); };
         _propView = prop;
         root.Children.Add(tabs);
-        Content = root;
+        // grandezza dell'interfaccia (80-150%, Inter a 8 punti al 100%): tutta la finestra in scala, mappa compresa
+        _scale = new LayoutTransformControl { LayoutTransform = new ScaleTransform(st.UiFactor, st.UiFactor), Child = root };
+        Content = _scale;
 
         st.Updated += () => Dispatcher.UIThread.Post(() => { _map.InvalidateVisual(); _status.Text = st.StatusText(); });
         st.ConnectionsChanged += () => Dispatcher.UIThread.Post(() => _conn.Text = st.ConnectionsText());
@@ -92,6 +95,8 @@ public sealed class MainWindow : Window
         Ui.Translate(this);
         StartTour();
     }
+
+    static string L_F(string f, params object[] a) => YaGt.Core.L.F(f, a);
 
     static Control Docked(Control c, Avalonia.Controls.Dock d) { DockPanel.SetDock(c, d); return c; }
 
@@ -133,6 +138,23 @@ public sealed class MainWindow : Window
         bar.Children.Add(Ui.Button("Vista intera", () => _map.ResetView()));
         bar.Children.Add(Ui.Button("Impostazioni", () => new SettingsWindow(_st, () => _map.InvalidateVisual()).ShowDialog(this)));
         bar.Children.Add(Ui.Button("About", () => new AboutWindow().ShowDialog(this)));
+        // grandezza dell'interfaccia 80-150%, come in YA-NEC
+        var gl = L(L_F("Grandezza {0} %", _st.UiScale));
+        gl.Margin = new Thickness(14, 0, 3, 0);
+        var gs = new Slider { Minimum = 80, Maximum = 150, Value = _st.UiScale, Width = 120, SmallChange = 10, LargeChange = 10,
+                              TickFrequency = 10, IsSnapToTickEnabled = true, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(2, -6, 0, -6) };
+        ToolTip.SetTip(gs, "Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.");
+        gs.PropertyChanged += (_, e) =>
+        {
+            if (e.Property != RangeBase.ValueProperty) return;
+            int v = (int)(Math.Round(gs.Value / 10) * 10);
+            if (v == _st.UiScale) return;
+            _st.UiScale = v; _st.SaveSettings();
+            gl.Text = L_F("Grandezza {0} %", v);
+            if (_scale != null) _scale.LayoutTransform = new ScaleTransform(_st.UiFactor, _st.UiFactor);
+        };
+        bar.Children.Add(gl);
+        bar.Children.Add(gs);
         return new Border { Background = Ui.B(Ui.Th.Band), Padding = new Thickness(8, 5), Child = bar };
     }
 

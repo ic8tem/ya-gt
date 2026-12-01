@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Media;
 using Avalonia.Themes.Fluent;
 
 namespace YaGt.Core.Gui;
@@ -14,7 +15,10 @@ public static class Program
         TaskScheduler.UnobservedTaskException += (_, e) => { ErrorLog.Write("attività", e.Exception); e.SetObserved(); };
         try
         {
-            return AppBuilder.Configure<App>().UsePlatformDetect().LogToTrace().StartWithClassicDesktopLifetime(args);
+            // carattere Inter come YA-NEC (pacchetto Avalonia.Fonts.Inter), predefinito per tutte le finestre
+            return AppBuilder.Configure<App>().UsePlatformDetect().WithInterFont()
+                .With(new FontManagerOptions { DefaultFamilyName = "fonts:Inter#Inter" })
+                .LogToTrace().StartWithClassicDesktopLifetime(args);
         }
         catch (Exception ex) { ErrorLog.Fatal(ex); return 1; }
     }

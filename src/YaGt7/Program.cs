@@ -19,6 +19,7 @@ public static class Program
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             var st = new AppState();
+            W.SetFactor(st.UiFactor);
             bool skip = Environment.GetEnvironmentVariable("YAGT_SKIPSTART") == "1" && st.MyCall != "" && Locator.IsValid6(st.MyLoc);
             if (!skip)
                 using (var f = new StartForm(st))
@@ -35,8 +36,54 @@ public static class W
 {
     public static Theme Th = Theme.Get("chiaro");
     public static Color C(uint c) => Color.FromArgb(unchecked((int)c));
-    public static readonly Font Ui = new Font("Segoe UI", 9f);
-    public static readonly Font UiBold = new Font("Segoe UI", 9f, FontStyle.Bold);
+    // ---------------- carattere Inter (come YA-NEC), incluso nel programma, e grandezza dell'interfaccia ----------------
+    static readonly System.Drawing.Text.PrivateFontCollection _pfc = new System.Drawing.Text.PrivateFontCollection();
+    [System.Runtime.InteropServices.DllImport("gdi32.dll")]
+    static extern IntPtr AddFontMemResourceEx(IntPtr pbFont, uint cbFont, IntPtr pdv, ref uint pcFonts);
+
+    /// <summary>Inter (SIL OFL), caricato dalle risorse; se non si carica, Segoe UI.</summary>
+    public static readonly FontFamily Family = LoadInter();
+
+    static FontFamily LoadInter()
+    {
+        try
+        {
+            var asm = typeof(W).Assembly;
+            foreach (var n in new[] { "YaGt.Fonts.Inter-Regular.ttf", "YaGt.Fonts.Inter-Bold.ttf" })
+                using (var st = asm.GetManifestResourceStream(n))
+                {
+                    if (st == null) continue;
+                    var b = new byte[st.Length];
+                    int r = 0; while (r < b.Length) { int k = st.Read(b, r, b.Length - r); if (k <= 0) break; r += k; }
+                    // la memoria resta assegnata per tutta la vita del programma (GDI+ e GDI la leggono da li')
+                    IntPtr p = System.Runtime.InteropServices.Marshal.AllocCoTaskMem(b.Length);
+                    System.Runtime.InteropServices.Marshal.Copy(b, 0, p, b.Length);
+                    _pfc.AddMemoryFont(p, b.Length);
+                    uint cnt = 0;
+                    AddFontMemResourceEx(p, (uint)b.Length, IntPtr.Zero, ref cnt);   // per le scritte dei controlli (GDI)
+                }
+            var f = _pfc.Families.FirstOrDefault(x => x.Name == "Inter");
+            if (f != null) return f;
+        }
+        catch { }
+        return new FontFamily("Segoe UI");
+    }
+
+    /// <summary>Fattore dei caratteri: 8/9 (Inter 8 al posto di Segoe UI 9) per la grandezza scelta (80-150%).</summary>
+    public static double Factor = 8.0 / 9.0;
+
+    /// <summary>Carattere Inter; size e' la grandezza "storica" in Segoe UI, ridotta e scalata da Factor.</summary>
+    public static Font MakeFont(double size, FontStyle style = FontStyle.Regular) => new Font(Family, (float)Math.Max(5, size * Factor), style);
+
+    public static Font Ui { get; private set; } = MakeFont(9);
+    public static Font UiBold { get; private set; } = MakeFont(9, FontStyle.Bold);
+
+    public static void SetFactor(double f)
+    {
+        Factor = f;
+        Ui = MakeFont(9); UiBold = MakeFont(9, FontStyle.Bold);
+        Theme.TextScale = f;
+    }
 
     public static Icon AppIcon()
     {

@@ -390,3 +390,5 @@ Yagi 3 el.	Yagi 3 στοιχ.
 Yagi 4 el.	Yagi 4 στοιχ.
 Yagi 5 el.	Yagi 5 στοιχ.
 Yagi 6 el.	Yagi 6 στοιχ.
+Grandezza {0} %	Μέγεθος {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	Μέγεθος της διεπαφής και των κειμένων του χάρτη, από 80 έως 150 %. Αποθηκεύεται στο YA-GT.ini.

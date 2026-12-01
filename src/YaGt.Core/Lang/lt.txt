@@ -390,3 +390,5 @@ Yagi 3 el.	Yagi 3 el.
 Yagi 4 el.	Yagi 4 el.
 Yagi 5 el.	Yagi 5 el.
 Yagi 6 el.	Yagi 6 el.
+Grandezza {0} %	Dydis {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	Sąsajos ir žemėlapio užrašų dydis, nuo 80 iki 150 %. Išsaugoma YA-GT.ini.

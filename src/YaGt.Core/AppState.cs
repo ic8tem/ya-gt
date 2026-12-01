@@ -185,6 +185,10 @@ public sealed class AppState
     public string LotwTag = "BAND";   // BAND = la banda scelta in alto
     public bool LotwOnlyConfirmed, LotwOnlyEme;
     public bool BubbleCalls = true;
+    /// <summary>Grandezza dell'interfaccia in percento (80-150), come in YA-NEC; carattere Inter a 8 punti al 100%.</summary>
+    public int UiScale = 100;
+    /// <summary>Fattore complessivo: 8/9 (Inter 8 al posto di Segoe UI 9) per la grandezza scelta.</summary>
+    public double UiFactor => 8.0 / 9.0 * UiScale / 100.0;
 
     // --- fonti
     public bool SrcPsk, SrcRbn, SrcDm4x, SrcCl2, Cl2Skimmer, UdpEnabled;
@@ -294,6 +298,7 @@ public sealed class AppState
         Udp2Port = S.GetInt("udp2_port", 2333);
         Updater.Enabled = S.GetBool("auto_update", true);
         Prop.Load(S);
+        UiScale = Math.Max(80, Math.Min(150, S.GetInt("ui_scale", 100)));
     }
 
     public void SaveSettings()
@@ -311,6 +316,7 @@ public sealed class AppState
         S.Set("band", BandFilter); S.SetInt("age_min", AgeMin); S.SetInt("refresh_min", RefreshMin);
         S.Set("proj", Proj == ProjKind.Azimuthal ? "azi" : "merc"); S.Set("theme", ThemeKey); S.Set("qlog_path", QLogPath); S.Set("log_sources", string.Join("|", StationLogs.Lines(LogSources))); S.SetBool("udp_check_start", UdpCheckAtStart); S.Set("udp2_mode", Udp2Mode); S.Set("udp2_host", Udp2Host); S.SetInt("udp2_port", Udp2Port); S.SetBool("auto_update", Updater.Enabled);
         Prop.Save(S);
+        S.SetInt("ui_scale", UiScale);
         S.Save();
     }
 

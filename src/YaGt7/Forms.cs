@@ -153,15 +153,15 @@ public sealed class StartForm : Form
 
         var head = new Panel { Dock = DockStyle.Top, Height = 64, BackColor = W.C(W.Th.Band) };
         head.Controls.Add(new PictureBox { Image = W.Logo(), SizeMode = PictureBoxSizeMode.Zoom, Bounds = new Rectangle(12, 10, 44, 44) });
-        head.Controls.Add(new Label { Text = "YA-GT", Font = new Font("Segoe UI", 15f, FontStyle.Bold), ForeColor = W.C(W.Th.BandFg), AutoSize = true, Location = new Point(64, 8) });
+        head.Controls.Add(new Label { Text = "YA-GT", Font = W.MakeFont(15, FontStyle.Bold), ForeColor = W.C(W.Th.BandFg), AutoSize = true, Location = new Point(64, 8) });
         head.Controls.Add(new Label { Text = "Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM", ForeColor = W.C(W.Th.BandFg), AutoSize = true, Location = new Point(66, 38) });
         Controls.Add(head);
 
         Controls.Add(new Label { Text = "Nominativo", AutoSize = true, Location = new Point(18, 88) });
-        _call = new TextBox { Text = st.MyCall != "" ? st.MyCall : "IC8TEM", Font = new Font("Segoe UI", 12f), Location = new Point(190, 84), Width = 200, CharacterCasing = CharacterCasing.Upper, MaxLength = 16 };
+        _call = new TextBox { Text = st.MyCall != "" ? st.MyCall : "IC8TEM", Font = W.MakeFont(12), Location = new Point(190, 84), Width = 200, CharacterCasing = CharacterCasing.Upper, MaxLength = 16 };
         Controls.Add(_call);
         Controls.Add(new Label { Text = "Locatore (6 caratteri)", AutoSize = true, Location = new Point(18, 128) });
-        _loc = new TextBox { Text = Locator.IsValid6(st.MyLoc) ? st.MyLoc : "JN70cn", Font = new Font("Segoe UI", 12f), Location = new Point(190, 124), Width = 120, MaxLength = 6 };
+        _loc = new TextBox { Text = Locator.IsValid6(st.MyLoc) ? st.MyLoc : "JN70cn", Font = W.MakeFont(12), Location = new Point(190, 124), Width = 120, MaxLength = 6 };
         Controls.Add(_loc);
         Controls.Add(new Label { Text = "Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.", ForeColor = W.C(W.Th.Muted), Location = new Point(18, 162), Size = new Size(420, 34) });
         _err = new Label { ForeColor = Color.Firebrick, Location = new Point(18, 198), Size = new Size(420, 20) };
@@ -197,6 +197,7 @@ public sealed class MainForm : Form
     readonly ToolTip _tips = new ToolTip();
     ComboBox _lotwTag;
     PropPage _prop;
+    FlowLayoutPanel _left;
     List<string> _lotwTags = new List<string>();
 
     public MainForm(AppState st)
@@ -226,7 +227,7 @@ public sealed class MainForm : Form
         row1.Controls.Add(_conn); row1.Controls.Add(_clock);
         bottom.Controls.Add(_status); bottom.Controls.Add(row1); bottom.Controls.Add(_hover);
 
-        var left = new FlowLayoutPanel { Dock = DockStyle.Left, Width = 262, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true, BackColor = W.C(W.Th.Panel), Padding = new Padding(8, 4, 4, 8) };
+        var left = _left = new FlowLayoutPanel { Dock = DockStyle.Left, Width = (int)(262 * W.Factor * 9 / 8), FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true, BackColor = W.C(W.Th.Panel), Padding = new Padding(8, 4, 4, 8) };
         BuildLayers(left);
 
         // al centro due linguette: la mappa e la previsione di propagazione (sperimentale)
@@ -265,11 +266,29 @@ public sealed class MainForm : Form
         if (now.Second == 0) _map.Invalidate();
     }
 
+    /// <summary>Cambia la grandezza di tutte le scritte della finestra (si leggono prima tutte, poi si cambiano: niente doppio ingrandimento).</summary>
+    void Rescale(double oldF, double newF)
+    {
+        var list = new List<(Control c, float size, FontStyle style)>();
+        void Walk(Control c)
+        {
+            if (c.Font.FontFamily.Name == W.Family.Name) list.Add((c, c.Font.SizeInPoints, c.Font.Style));
+            foreach (Control k in c.Controls) Walk(k);
+        }
+        Walk(this);
+        SuspendLayout();
+        foreach (var (c, size, style) in list) c.Font = new Font(W.Family, (float)Math.Max(5, size * newF / oldF), style);
+        if (_left != null) _left.Width = (int)(262 * newF * 9 / 8);
+        ResumeLayout(true);
+        _map.Invalidate();
+        _prop?.Invalidate(true);
+    }
+
     Control BuildToolbar()
     {
         var bar = new FlowLayoutPanel { Dock = DockStyle.Top, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, BackColor = W.C(W.Th.Band), Padding = new Padding(6, 4, 6, 2), WrapContents = true, AutoScroll = false };
         bar.Controls.Add(new PictureBox { Image = W.Logo(), SizeMode = PictureBoxSizeMode.Zoom, Size = new Size(28, 28), Margin = new Padding(2, 2, 4, 2) });
-        bar.Controls.Add(new Label { Text = "YA-GT  " + _st.MyCall + " " + _st.MyLoc, Font = new Font("Segoe UI", 10f, FontStyle.Bold), ForeColor = W.C(W.Th.BandFg), AutoSize = true, Margin = new Padding(2, 8, 14, 2) });
+        bar.Controls.Add(new Label { Text = "YA-GT  " + _st.MyCall + " " + _st.MyLoc, Font = W.MakeFont(10, FontStyle.Bold), ForeColor = W.C(W.Th.BandFg), AutoSize = true, Margin = new Padding(2, 8, 14, 2) });
         Label L(string t) => new Label { Text = t, ForeColor = W.C(W.Th.BandFg), AutoSize = true, Margin = new Padding(3, 8, 2, 2) };
         bar.Controls.Add(L("Proiezione"));
         bar.Controls.Add(W.Combo(new[] { "Mercatore", "Azimutale" }, _st.Proj == ProjKind.Azimuthal ? 1 : 0, i => { _st.Proj = i == 1 ? ProjKind.Azimuthal : ProjKind.Mercator; _st.SaveSettings(); _map.Invalidate(); }, 100));
@@ -284,6 +303,23 @@ public sealed class MainForm : Form
         bar.Controls.Add(W.Button("Vista intera", () => _map.ResetView()));
         bar.Controls.Add(W.Button("Impostazioni", () => { using (var f = new SettingsForm(_st)) f.ShowDialog(this); _map.Invalidate(); }));
         bar.Controls.Add(W.Button("About", () => { using (var f = new AboutForm()) f.ShowDialog(this); }));
+        // grandezza dell'interfaccia 80-150% (carattere Inter, 8 punti al 100%), come in YA-NEC
+        var gl = new Label { Text = YaGt.Core.L.F("Grandezza {0} %", _st.UiScale), ForeColor = W.C(W.Th.BandFg), AutoSize = true, Margin = new Padding(14, 8, 2, 2) };
+        var gs = new TrackBar { Minimum = 8, Maximum = 15, Value = Math.Max(8, Math.Min(15, _st.UiScale / 10)), TickFrequency = 1, SmallChange = 1, LargeChange = 1,
+                                Width = 120, AutoSize = false, Height = 28, BackColor = W.C(W.Th.Band), Margin = new Padding(2, 2, 2, 0) };
+        _tips.SetToolTip(gs, YaGt.Core.L.T("Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini."));
+        gs.ValueChanged += (_, _) =>
+        {
+            int v = gs.Value * 10;
+            if (v == _st.UiScale) return;
+            double old = W.Factor;
+            _st.UiScale = v; _st.SaveSettings();
+            W.SetFactor(_st.UiFactor);
+            gl.Text = YaGt.Core.L.F("Grandezza {0} %", v);
+            Rescale(old, W.Factor);
+        };
+        bar.Controls.Add(gl);
+        bar.Controls.Add(gs);
         return bar;
     }
 
@@ -588,7 +624,7 @@ public sealed class AboutForm : Form
         var p = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true, Padding = new Padding(16, 10, 10, 10) };
         var head = new Panel { Size = new Size(570, 80) };
         head.Controls.Add(new PictureBox { Image = W.Logo(), SizeMode = PictureBoxSizeMode.Zoom, Bounds = new Rectangle(0, 4, 72, 72) });
-        head.Controls.Add(new Label { Text = "YA-GT " + AppState.Version + " (Windows 7)", Font = new Font("Segoe UI", 15f, FontStyle.Bold), AutoSize = true, Location = new Point(84, 4) });
+        head.Controls.Add(new Label { Text = "YA-GT " + AppState.Version + " (Windows 7)", Font = W.MakeFont(15, FontStyle.Bold), AutoSize = true, Location = new Point(84, 4) });
         head.Controls.Add(new Label { Text = "Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli", ForeColor = W.C(W.Th.Muted), AutoSize = true, Location = new Point(86, 36) });
         head.Controls.Add(new Label { Text = "Costantino Cerrotta • IC8TEM", Font = W.UiBold, ForeColor = W.C(W.Th.Accent), AutoSize = true, Location = new Point(86, 56) });
         p.Controls.Add(head);
@@ -640,7 +676,7 @@ public sealed class UdpCheckForm : Form
             Text = L.F("YA-GT ascolta su {0}:{1}", t.ListenHost, t.ListenPort) + (t.Forward ? L.F(" e ritrasmette a {0}:{1}", t.ForwardHost, t.ForwardPort) : L.T(" (rimbalzo UDP spento)")) +
                    ". " + L.T("\"Correggi\" mette questi valori nei programmi chiusi, dopo averne copiato le impostazioni nella cartella Dati\\copie-impostazioni. I programmi aperti vanno chiusi prima: alla chiusura riscrivono le loro impostazioni."),
         };
-        _box = new RichTextBox { Dock = DockStyle.Fill, ReadOnly = true, BorderStyle = BorderStyle.None, BackColor = Color.White, Font = new Font("Segoe UI", 9.5f) };
+        _box = new RichTextBox { Dock = DockStyle.Fill, ReadOnly = true, BorderStyle = BorderStyle.None, BackColor = Color.White, Font = W.MakeFont(9.5) };
         var bar = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = 44, FlowDirection = FlowDirection.RightToLeft, Padding = new Padding(8) };
         var close = new Button { Text = "Chiudi", Size = new Size(90, 28) };
         _fix = new Button { Text = "Correggi", Size = new Size(100, 28), BackColor = W.C(W.Th.Accent), ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
@@ -672,16 +708,16 @@ public sealed class UdpCheckForm : Form
         _box.Clear();
         foreach (var f in r)
         {
-            _box.SelectionFont = new Font("Segoe UI", 10f, FontStyle.Bold);
+            _box.SelectionFont = W.MakeFont(10, FontStyle.Bold);
             _box.SelectionColor = f.Ok ? Color.FromArgb(46, 125, 50) : Color.Firebrick;
             _box.AppendText((f.Ok ? "✔  " : "✘  ") + f.Program + (f.Running ? "  (" + L.T("aperto") + ")" : "") + "\n");
-            _box.SelectionFont = new Font("Segoe UI", 9.5f);
+            _box.SelectionFont = W.MakeFont(9.5);
             _box.SelectionColor = Color.Black;
             _box.AppendText("     " + f.Text + "\n");
-            if (f.File != "") { _box.SelectionColor = Color.Gray; _box.SelectionFont = new Font("Segoe UI", 8.5f); _box.AppendText("     " + f.File + "\n"); }
+            if (f.File != "") { _box.SelectionColor = Color.Gray; _box.SelectionFont = W.MakeFont(8.5); _box.AppendText("     " + f.File + "\n"); }
             _box.AppendText("\n");
         }
-        if (extra != "") { _box.SelectionColor = Color.Black; _box.SelectionFont = new Font("Segoe UI", 9.5f, FontStyle.Bold); _box.AppendText(extra + "\n"); }
+        if (extra != "") { _box.SelectionColor = Color.Black; _box.SelectionFont = W.MakeFont(9.5, FontStyle.Bold); _box.AppendText(extra + "\n"); }
         _fix.Enabled = r.Any(x => x.Fix != null);
     }
 }

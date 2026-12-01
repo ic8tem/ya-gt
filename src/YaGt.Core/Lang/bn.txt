@@ -390,3 +390,5 @@ Yagi 3 el.	ইয়াগি 3 উপাদান
 Yagi 4 el.	ইয়াগি 4 উপাদান
 Yagi 5 el.	ইয়াগি 5 উপাদান
 Yagi 6 el.	ইয়াগি 6 উপাদান
+Grandezza {0} %	আকার {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	ইন্টারফেস ও মানচিত্রের লেখার আকার, 80 থেকে 150 %। YA-GT.ini-তে সংরক্ষিত হয়।

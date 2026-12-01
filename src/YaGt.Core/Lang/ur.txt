@@ -390,3 +390,5 @@ Yagi 3 el.	یاگی 3 عنصر
 Yagi 4 el.	یاگی 4 عنصر
 Yagi 5 el.	یاگی 5 عنصر
 Yagi 6 el.	یاگی 6 عنصر
+Grandezza {0} %	سائز {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	انٹرفیس اور نقشے کی تحریروں کا سائز، 80 سے 150 % تک۔ YA-GT.ini میں محفوظ ہوتا ہے۔

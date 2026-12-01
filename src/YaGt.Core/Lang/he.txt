@@ -390,3 +390,5 @@ Yagi 3 el.	יאגי 3 אלמ'
 Yagi 4 el.	יאגי 4 אלמ'
 Yagi 5 el.	יאגי 5 אלמ'
 Yagi 6 el.	יאגי 6 אלמ'
+Grandezza {0} %	גודל {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	גודל הממשק והכיתובים במפה, מ-80 עד 150 %. נשמר ב-YA-GT.ini.
