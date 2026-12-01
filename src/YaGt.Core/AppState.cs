@@ -298,6 +298,7 @@ public sealed class AppState
         Udp2Port = S.GetInt("udp2_port", 2333);
         Updater.Enabled = S.GetBool("auto_update", true);
         Prop.Load(S);
+        DbCopy.Cleanup();   // via le copie dei database lasciate in Dati dalle versioni precedenti
         UiScale = Math.Max(80, Math.Min(150, S.GetInt("ui_scale", 100)));
     }
 

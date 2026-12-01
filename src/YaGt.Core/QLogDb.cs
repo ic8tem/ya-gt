@@ -32,19 +32,10 @@ public sealed class QLogDb
         if (!File.Exists(path)) { Status = "QLog: database non trovato (" + path + ")"; return; }
         try
         {
-            var dir = Path.Combine(Settings.DataDir, "qlog-copia");
-            Directory.CreateDirectory(dir);
-            var copy = Path.Combine(dir, "qlog.db");
-            foreach (var suf in new[] { "", "-wal", "-shm" })
+            // copia di passaggio (QLog tiene il database aperto): si legge e si cancella subito, in Dati non resta niente
+            var copy = DbCopy.Make(path, "qlog-copia", "qlog.db");
+            try
             {
-                var dst = copy + suf;
-                try { if (File.Exists(dst)) File.Delete(dst); } catch { }
-                var src = path + suf;
-                if (!File.Exists(src)) continue;
-                using (var i = new FileStream(src, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
-                using (var o = new FileStream(dst, FileMode.Create, FileAccess.Write))
-                    i.CopyTo(o);
-            }
             var list = new List<QsoRecord>();
             var cs = new SqliteConnectionStringBuilder { DataSource = copy, Mode = SqliteOpenMode.ReadWrite, Pooling = false }.ToString();
             using (var con = new SqliteConnection(cs))
@@ -86,6 +77,8 @@ public sealed class QLogDb
             Loaded = DateTime.UtcNow;
             Version++;
             Status = $"QLog: {list.Count} QSO";
+            }
+            finally { DbCopy.Remove(copy); }
         }
         catch (Exception ex) { Status = "QLog: " + ex.Message; }
     }

@@ -457,6 +457,8 @@ public static class UdpDoctor
     static void ReadQLogPorts(string db, Target t)
     {
         var copy = DbCopy.Make(db, "qlog-copia", "qlog-verifica.db");
+        try
+        {
         using (var con = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = copy, Mode = SqliteOpenMode.ReadWrite, Pooling = false }.ToString()))
         {
             con.Open();
@@ -473,6 +475,8 @@ public static class UdpDoctor
             t.QLogWsjtPort = Get("network/listener/wsjtx/port", 2237);
             t.QLogAdifPort = Get("network/listener/fldigi/udp/port", 9876);
         }
+        }
+        finally { DbCopy.Remove(copy); }
     }
 
     static Finding CheckWsjt(string app, string file, Target t, string sendHost)
@@ -610,6 +614,8 @@ public static class UdpDoctor
     {
         var copy = DbCopy.Make(db, "qlog-copia", "qlog-verifica.db");
         int port = 2237;
+        try
+        {
         using (var con = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = copy, Mode = SqliteOpenMode.ReadWrite, Pooling = false }.ToString()))
         {
             con.Open();
@@ -620,6 +626,8 @@ public static class UdpDoctor
                 if (v != null && v != DBNull.Value) int.TryParse(Convert.ToString(v, CultureInfo.InvariantCulture), out port);
             }
         }
+        }
+        finally { DbCopy.Remove(copy); }
         var f = new Finding { Program = "QLog", File = db, Running = Running("qlog") };
         var problems = new List<string>();
         if (!t.Forward) problems.Add(L.T("in YA-GT il rimbalzo UDP è spento: accendilo nelle Impostazioni, altrimenti a QLog non arriva nulla"));

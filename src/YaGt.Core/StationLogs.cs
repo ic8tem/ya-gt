@@ -124,19 +124,24 @@ public sealed class StationLogs
             case "access":
             {
                 var copy = DbCopy.Make(path, "log-copie", Safe(path));
-                ReadDb(s, () => AccessOpen(copy), Path.GetFileName(path));
+                try { ReadDb(s, () => AccessOpen(copy), Path.GetFileName(path)); }
+                finally { DbCopy.Remove(copy); }
                 s.Stamp = stamp;
                 return;
             }
             default:
             {
                 var copy = DbCopy.Make(path, "log-copie", Safe(path));
-                ReadDb(s, () =>
+                try
                 {
-                    var c = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = copy, Mode = SqliteOpenMode.ReadWrite, Pooling = false }.ToString());
-                    c.Open();
-                    return c;
-                }, Path.GetFileName(path));
+                    ReadDb(s, () =>
+                    {
+                        var c = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = copy, Mode = SqliteOpenMode.ReadWrite, Pooling = false }.ToString());
+                        c.Open();
+                        return c;
+                    }, Path.GetFileName(path));
+                }
+                finally { DbCopy.Remove(copy); }
                 s.Stamp = stamp;
                 return;
             }
@@ -596,8 +601,33 @@ public sealed class StationLogs
 }
 
 /// <summary>Copia di un database di un altro programma (con -wal, -shm e -journal) nella cartella Dati: l'originale non si tocca.</summary>
+/// <summary>
+/// Copia di passaggio di un database che un altro programma (QLog, Log4OM...) tiene aperto: si legge la copia e la si cancella
+/// subito (Remove); nella cartella Dati non resta niente. All'avvio Cleanup toglie le copie lasciate da versioni precedenti.
+/// </summary>
 public static class DbCopy
 {
+    public static readonly string[] Folders = { "qlog-copia", "log-copie" };
+
+    public static void Remove(string copy)
+    {
+        if (string.IsNullOrEmpty(copy)) return;
+        foreach (var suf in new[] { "", "-wal", "-shm", "-journal" })
+            try { if (File.Exists(copy + suf)) File.Delete(copy + suf); } catch { }
+        try
+        {
+            var dir = Path.GetDirectoryName(copy);
+            if (dir != null && Directory.Exists(dir) && !Directory.EnumerateFileSystemEntries(dir).Any()) Directory.Delete(dir);
+        }
+        catch { }
+    }
+
+    public static void Cleanup()
+    {
+        foreach (var f in Folders)
+            try { var d = Path.Combine(Settings.DataDir, f); if (Directory.Exists(d)) Directory.Delete(d, true); } catch { }
+    }
+
     public static string Make(string path, string folder, string name)
     {
         var dir = Path.Combine(Settings.DataDir, folder);
