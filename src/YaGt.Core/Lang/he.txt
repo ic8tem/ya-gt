@@ -368,3 +368,25 @@ Rumore	רעש
 Manuale	ידני
 Isotropa	איזוטרופית
 Ricalcola	חשב מחדש
+⚠ terreno non disponibile ({0})	⚠ פני השטח אינם זמינים ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} בגובה {1:0} מ' מעל פני השטח האמיתיים (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	פני השטח לכיוון התחנה: בסיס {0:0} מ' מעל פני הים, אופק {1:0.0}°   ·   אונה ראשונה: {2}
+ · mia antenna {0} dBi a quell'angolo	 · האנטנה שלי {0} dBi בזווית זו
+mare (nessuna mattonella)	ים (אין אריח)
+Terreno reale (HFTA, Copernicus GLO-30)	פני שטח אמיתיים (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	זוויות יציאה מהמיקום האמיתי: חישוב פני השטח של YA-NEC (בסגנון HFTA) על פרופיל Copernicus GLO-30 לכיוון התחנה; מחליף את קובץ VOACAP
+altezza sul suolo (m)	גובה מעל הקרקע (מ')
+locatore preciso dell'antenna	לוקייטור מדויק של האנטנה
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	לוקייטור בן 8 או 10 תווים (למשל JN70CN83CL): פרופיל פני השטח מתחיל כאן; ריק = הלוקייטור של התחנה
+Esporta per voacapl…	ייצוא עבור voacapl…
+Prima scegli una stazione o scrivi un locatore.	בחר תחילה תחנה או הקלד לוקייטור.
+Esporta il file d'ingresso per voacapl / VOACAP	ייצוא קובץ הקלט עבור voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	נשמרו {0} (voacapl: לתוך itshfbc/run, ואז voacapl ~/itshfbc) ו-{1} (VOACAP ל-Windows).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	העתק את קובץ האנטנה אל itshfbc/antennas/user/{0}.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	פני השטח האמיתיים אינם עוברים ל-VOACAP: שם האנטנה איזוטרופית.
+Dipolo	דיפול
+Yagi 2 el.	יאגי 2 אלמ'
+Yagi 3 el.	יאגי 3 אלמ'
+Yagi 4 el.	יאגי 4 אלמ'
+Yagi 5 el.	יאגי 5 אלמ'
+Yagi 6 el.	יאגי 6 אלמ'

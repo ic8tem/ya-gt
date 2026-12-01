@@ -7,6 +7,7 @@ using YaGt.Core.Prop;
 
 namespace YaGt.Core;
 
+
 /// <summary>Parametri della previsione (si salvano nelle impostazioni).</summary>
 public sealed class PropSettings
 {
@@ -30,6 +31,11 @@ public sealed class PropSettings
     public bool AntRotating = true;
     public double AntBearing;
     public bool Nowcast = true;
+    /// <summary>La mia antenna sul terreno vero (calcolo alla HFTA di YA-NEC su Copernicus GLO-30) al posto di isotropa o file VOACAP.</summary>
+    public bool Terrain;
+    public int TerrainAnt = 2;           // indice di TerrainGain.AntNames (Yagi 3 el.)
+    public double TerrainHeight = 10;    // m sul suolo
+    public string TerrainLoc = "";       // locatore preciso dell'antenna (vuoto = quello della stazione)
 
     public void Load(Settings s)
     {
@@ -46,6 +52,10 @@ public sealed class PropSettings
         AntRotating = s.GetBool("prop_ant_rot", true);
         AntBearing = s.GetDouble("prop_ant_bearing", 0);
         Nowcast = s.GetBool("prop_nowcast", true);
+        Terrain = s.GetBool("prop_terrain", false);
+        TerrainAnt = Math.Max(0, Math.Min(TerrainGain.AntNames.Length - 1, s.GetInt("prop_terrain_ant", 2)));
+        TerrainHeight = Math.Max(1, s.GetDouble("prop_terrain_h", 10));
+        TerrainLoc = s.Get("prop_terrain_loc", "");
     }
 
     public void Save(Settings s)
@@ -55,6 +65,8 @@ public sealed class PropSettings
         s.SetBool("prop_lp", LongPath); s.Set("prop_ssn_mode", SsnMode); s.SetDouble("prop_ssn", SsnManual);
         s.Set("prop_ant", AntFile); s.SetBool("prop_ant_rot", AntRotating); s.SetDouble("prop_ant_bearing", AntBearing);
         s.SetBool("prop_nowcast", Nowcast);
+        s.SetBool("prop_terrain", Terrain); s.SetInt("prop_terrain_ant", TerrainAnt); s.SetDouble("prop_terrain_h", TerrainHeight);
+        s.Set("prop_terrain_loc", TerrainLoc);
     }
 
     public PropSettings Clone() => (PropSettings)MemberwiseClone();
@@ -196,7 +208,7 @@ public sealed class SpaceWeather
 
 public sealed class PropCell
 {
-    public double Rel, Snr, Snr10, Snr90, MufDay, Elev, Corr;
+    public double Rel, Snr, Snr10, Snr90, MufDay, Elev, Corr, MyGain;
     public string ModeName = "";
     public bool Valid;
 }
@@ -224,6 +236,9 @@ public sealed class PropTable
     public double? Kp;
     public double DistKm, Az;
     public string AntName = "";
+    /// <summary>Terreno vero: orizzonte e primo lobo verso la stazione, per banda (NaN se non calcolato).</summary>
+    public double[] TerrainHorizon, TerrainLobeEl, TerrainLobeGain;
+    public double TerrainBase = double.NaN;
     public PropSettings Set;
     public readonly PropCell[,] Cells = new PropCell[24, BandMHz.Length];
     public readonly double[] Muf = new double[24];
@@ -269,7 +284,30 @@ public static class PropForecast
         catch (Exception ex) { err = ex.Message; _antKey = ""; _ant = null; return null; }
     }
 
-    static VoacapEngine Engine(PropSettings s, double ssn, int month, VoaAntennaFile ant, bool myAntOnTx)
+    static readonly Dictionary<string, TerrainAntenna> _terr = new Dictionary<string, TerrainAntenna>();
+
+    /// <summary>Posizione dell'antenna per il terreno: il locatore preciso se c'e', altrimenti quello della stazione.</summary>
+    public static LatLon TerrainPos(PropSettings s, LatLon home) =>
+        Locator.TryToLatLon((s.TerrainLoc ?? "").Trim(), out var p) ? p : home;
+
+    /// <summary>Antenna sul terreno vero; le mattonelle Copernicus devono essere gia' caricate (Glo30.PrepareAsync).</summary>
+    public static TerrainAntenna Terrain(PropSettings s, LatLon home, double stepDeg = 2)
+    {
+        var pos = TerrainPos(s, home);
+        string key = pos + "|" + s.TerrainAnt + "|" + s.TerrainHeight.ToString(CultureInfo.InvariantCulture) + "|" + stepDeg.ToString(CultureInfo.InvariantCulture);
+        lock (_terr)
+        {
+            if (!_terr.TryGetValue(key, out var a))
+            {
+                if (_terr.Count > 6) _terr.Clear();
+                a = new TerrainAntenna(az => TerrainProfile.Sample(pos, az, 5000, 20), s.TerrainAnt, s.TerrainHeight, stepDeg);
+                _terr[key] = a;
+            }
+            return a;
+        }
+    }
+
+    static VoacapEngine Engine(PropSettings s, double ssn, int month, IVoaAntenna ant, bool myAntOnTx)
     {
         var e = new VoacapEngine();
         e.Pm.Ssn = Math.Max(0, Math.Min(300, ssn));
@@ -287,8 +325,9 @@ public static class PropForecast
         return e;
     }
 
-    static PropCell Cell(VoacapEngine e, Prediction p) => new PropCell
+    static PropCell Cell(VoacapEngine e, Prediction p, bool myTx) => new PropCell
     {
+        MyGain = myTx ? p.Sig.TxGain_dB : p.Sig.RxGain_dB,
         Valid = p.Sig.Snr10 > 0 || p.Sig.Reliability > 0,
         Rel = p.Sig.Reliability,
         Snr = p.Sig.Snr_dB - Bw2500,
@@ -319,8 +358,32 @@ public static class PropForecast
         t.DistKm = Geo.DistKm(home, other);
         t.Az = Geo.Azimuth(home, other);
         if (s.LongPath) { t.DistKm = 2 * Math.PI * Geo.EarthKm - t.DistKm; t.Az = (t.Az + 180) % 360; }
-        var ant = Antenna(s, out var antErr);
-        t.AntName = ant != null ? ant.Description : antErr != "" ? "⚠ " + antErr : "";
+        IVoaAntenna ant;
+        if (s.Terrain)
+        {
+            var ta = Terrain(s, home);
+            ant = ta;
+            var tp = TerrainPos(s, home);
+            double az = Geo.Azimuth(tp, other);
+            if (s.LongPath) az = (az + 180) % 360;
+            int nb = PropTable.BandMHz.Length;
+            t.TerrainHorizon = new double[nb]; t.TerrainLobeEl = new double[nb]; t.TerrainLobeGain = new double[nb];
+            for (int b = 0; b < nb; b++)
+            {
+                var r = ta.Pattern(PropTable.BandMHz[b], az);
+                t.TerrainHorizon[b] = r?.Horizon ?? double.NaN;
+                t.TerrainLobeEl[b] = r?.FirstLobeEl ?? double.NaN;
+                t.TerrainLobeGain[b] = r?.FirstLobeGain ?? double.NaN;
+            }
+            t.TerrainBase = TerrainProfile.Sample(tp, az, 100, 20).BaseHeight;
+            t.AntName = L.F("{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)", L.T(TerrainGain.AntNames[s.TerrainAnt]), s.TerrainHeight);
+        }
+        else
+        {
+            var vf = Antenna(s, out var antErr);
+            ant = vf;
+            t.AntName = vf != null ? vf.Description : antErr != "" ? "⚠ " + antErr : "";
+        }
         var e = Engine(s, ssn, t.Month, ant, !s.Reverse);
         e.Pm.LongPath = s.LongPath;
         for (int h = 0; h < 24; h++)
@@ -331,13 +394,13 @@ public static class PropForecast
             var fr = PropTable.BandMHz.Concat(new[] { 0.0 }).ToArray();
             e.Freqs = fr;
             e.Predict();
-            for (int b = 0; b < PropTable.BandMHz.Length; b++) t.Cells[h, b] = Cell(e, e.Results[b]);
+            for (int b = 0; b < PropTable.BandMHz.Length; b++) t.Cells[h, b] = Cell(e, e.Results[b], !s.Reverse);
             t.Muf[h] = e.MufCalc.Muf;
             t.MaxMagLat[h] = e.ControlPoints.Max(c => Math.Abs(c.MagLat)) * V.DinR;
         }
         if (s.Nowcast && spots != null)
         {
-            t.Checks = Nowcast(home, s, ssn, nowUtc, spots, ant);
+            t.Checks = Nowcast(home, s, ssn, nowUtc, spots, s.Terrain ? Terrain(s, home, 10) : ant);
             int nowH = nowUtc.Hour;
             for (int h = 0; h < 24; h++)
             {
@@ -368,7 +431,7 @@ public static class PropForecast
     /// Peso degli spot: e^(-età/30 min); ogni differenza è limitata a ±20 dB. La correzione è la media pesata ridotta verso
     /// zero (come se ci fossero altri 3 spot in accordo col modello) e limitata a ±10 dB.
     /// </summary>
-    public static Dictionary<string, BandCheck> Nowcast(LatLon home, PropSettings s, double ssn, DateTime nowUtc, IEnumerable<SpotItem> spots, VoaAntennaFile ant)
+    public static Dictionary<string, BandCheck> Nowcast(LatLon home, PropSettings s, double ssn, DateTime nowUtc, IEnumerable<SpotItem> spots, IVoaAntenna ant)
     {
         var res = PropTable.BandNames.ToDictionary(b => b, b => new BandCheck { Band = b });
         var list = spots.Where(x => x.HasPos && !x.PosApprox && (nowUtc - x.Time).TotalMinutes <= 60 && res.ContainsKey(x.Band))
@@ -397,7 +460,7 @@ public static class PropForecast
                 e.RxLoc = GeoPoint.FromDeg(b.Lat, b.Lon);
                 e.UtcTime = Math.Round(hour) / 24.0;
                 e.Freqs = new[] { PropTable.BandMHz[bi] };
-                try { e.Predict(); cell = Cell(e, e.Results[0]); } catch { cell = null; }
+                try { e.Predict(); cell = Cell(e, e.Results[0], iTx); } catch { cell = null; }
                 cache[key] = cell;
             }
             if (cell == null) continue;
@@ -416,5 +479,124 @@ public static class PropForecast
                 bc.Corr = Math.Max(-10, Math.Min(10, sumWD[bc.Band] / (w + 3)));
             }
         return res;
+    }
+}
+
+/// <summary>
+/// File d'ingresso di VOACAP (voacapx.dat) con gli stessi dati della tabella, per far girare la stessa previsione in voacapl
+/// (Linux) o in VOACAP per Windows e confrontarla. Schede a colonne fisse come in VOACAP (vedi l'intestazione di voacapx.out).
+/// </summary>
+public static class VoacapDeck
+{
+    static readonly CultureInfo Ci = CultureInfo.InvariantCulture;
+
+    /// <summary>Campo Fortran fw.d (con il punto anche quando d = 0, come "145.").</summary>
+    static string F(double v, int w, int dec)
+    {
+        var s = dec == 0 ? Math.Round(v).ToString("0", Ci) + "." : v.ToString("0." + new string('0', dec), Ci);
+        if (s.Length > w && dec > 0) s = v.ToString("0." + new string('0', Math.Max(0, dec - 1)), Ci);
+        if (s.Length > w) s = Math.Round(v).ToString("0", Ci) + ".";
+        return s.Length >= w ? s.Substring(0, w) : s.PadLeft(w);
+    }
+
+    static string I(int v, int w) => v.ToString(Ci).PadLeft(w);
+    static string Card(string name) => name.PadRight(10);
+    static string Lab(string s) { s = (s ?? "").Replace("[", "").Replace("]", ""); return (s.Length > 20 ? s.Substring(0, 20) : s).PadRight(20); }
+
+    /// <summary>
+    /// Nome del file d'antenna come lo vuole la scheda ANTENNA di voacapl (cartella itshfbc/antennas, "/" e minuscole,
+    /// come nelle prove di voacapl): "default/isotrope" oppure "user/nome" (al massimo 21 caratteri).
+    /// </summary>
+    public static string AntennaRef(PropSettings s) =>
+        string.IsNullOrWhiteSpace(s.AntFile) ? "default/isotrope" : "user/" + AntFileName(s);
+
+    /// <summary>Nome con cui copiare il file d'antenna nella cartella antennas/user (senza spazi, minuscolo, max 16).</summary>
+    public static string AntFileName(PropSettings s) =>
+        Trunc(Path.GetFileName(s.AntFile).Replace(" ", "").ToLowerInvariant(), 16);
+
+    static string Trunc(string s, int n) => s.Length > n ? s.Substring(0, n) : s;
+
+    // CIRCUIT: (f5.2,a1, f9.2,a1) per il trasmettitore, (f9.2,a1, f9.2,a1) per il ricevitore
+    static string Circuit(LatLon p, int latW) =>
+        F(Math.Abs(p.Lat), latW, 2) + (p.Lat >= 0 ? "N" : "S") + F(Math.Abs(p.Lon), 9, 2) + (p.Lon >= 0 ? "E" : "W");
+
+    public static string Build(PropTable t, string myCall)
+    {
+        var s = t.Set;
+        var sb = new System.Text.StringBuilder();
+        void Line(string l) => sb.Append(l).Append("\r\n");
+        string me = string.IsNullOrEmpty(myCall) ? "YA-GT" : myCall;
+        string other = t.Call == "" ? Locator.FromLatLon(t.To.Lat, t.To.Lon) : t.Call;
+        string txLab = t.Reverse ? other : me, rxLab = t.Reverse ? me : other;
+        Line(Card("COMMENT") + "YA-GT " + DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm", Ci) + " UTC, SSN " + t.Ssn.ToString("0", Ci) + " (" + t.SsnSource + ")");
+        Line(Card("LINEMAX") + I(55, 5) + "       number of lines-per-page");
+        Line(Card("COEFFS") + "CCIR");
+        Line(Card("TIME") + I(1, 5) + I(24, 5) + I(1, 5) + I(1, 5));
+        Line(Card("MONTH") + I(t.Computed.Year, 5) + F(t.Month, 5, 2));
+        Line(Card("SUNSPOT") + F(Math.Round(t.Ssn), 5, 0));
+        Line(Card("LABEL") + Lab(txLab) + Lab(rxLab));
+        Line(Card("CIRCUIT") + Circuit(t.From, 5) + Circuit(t.To, 9) + "  " + (t.LongPath ? "L" : "S") + I(0, 6));
+        Line(Card("SYSTEM") + F(1, 5, 0) + F(PropSettings.NoiseValues[s.Noise], 5, 1) + F(s.MinAngleDeg, 5, 2) + F(90, 5, 0) +
+             F(s.ReqSnr + PropForecast.Bw2500, 5, 1) + F(3, 5, 2) + F(0.1, 5, 2));
+        Line(Card("FPROB") + F(1, 5, 2) + F(1, 5, 2) + F(1, 5, 2) + F(0, 5, 2));
+        double kw = s.PowerW / 1000.0;
+        string ant = AntennaRef(s);
+        string txAnt = t.Reverse ? "default/isotrope" : ant, rxAnt = t.Reverse ? ant : "default/isotrope";
+        double beam = s.AntRotating ? t.Az : s.AntBearing;
+        double txBeam = t.Reverse ? 0 : beam, rxBeam = t.Reverse ? beam : 0;
+        Line(Card("ANTENNA") + I(1, 5) + I(1, 5) + I(2, 5) + I(30, 5) + F(0, 10, 3) + "[" + txAnt.PadRight(21) + "]" + F(txBeam, 5, 1) + F(kw, 10, 4));
+        Line(Card("ANTENNA") + I(2, 5) + I(2, 5) + I(2, 5) + I(30, 5) + F(0, 10, 3) + "[" + rxAnt.PadRight(21) + "]" + F(rxBeam, 5, 1) + F(0, 10, 4));
+        var fr = new System.Text.StringBuilder();
+        foreach (var f in PropTable.BandMHz) fr.Append(F(f, 5, 2));
+        fr.Append(F(0, 5, 2));
+        Line(Card("FREQUENCY") + fr);
+        Line(Card("METHOD") + I(30, 5) + I(0, 5));
+        Line("EXECUTE");
+        Line("QUIT");
+        return sb.ToString();
+    }
+
+    /// <summary>
+    /// Lo stesso circuito nel formato ".voa" da punto a punto di VOACAP per Windows (come lo scrive 4nec2 per MAKEVOA):
+    /// frequenze in kHz, antenne "CARTELLA\FILE" con la cartella su 8 caratteri.
+    /// </summary>
+    public static string BuildVoa(PropTable t, string myCall)
+    {
+        var s = t.Set;
+        var sb = new System.Text.StringBuilder();
+        void Line(string l) => sb.Append(l).Append("\r\n");
+        string me = string.IsNullOrEmpty(myCall) ? "YA-GT" : myCall;
+        string other = t.Call == "" ? Locator.FromLatLon(t.To.Lat, t.To.Lon) : t.Call;
+        string txLab = t.Reverse ? other : me, rxLab = t.Reverse ? me : other;
+        string Pos(LatLon p) => F(Math.Abs(p.Lat), 5, 2) + (p.Lat >= 0 ? "N" : "S") + F(Math.Abs(p.Lon), 9, 2) + (p.Lon >= 0 ? "E" : "W");
+        string AntW(bool mine)
+        {
+            if (!mine || string.IsNullOrWhiteSpace(s.AntFile)) return "DEFAULT \\ISOTROPE";
+            var n = Path.GetFileName(s.AntFile).Replace(" ", "").ToUpperInvariant();
+            return "USER    \\" + Trunc(n, 12);
+        }
+        Line("Method   :   30=Short/Long smoothing                             ");
+        var months = new System.Text.StringBuilder(I(t.Computed.Year, 5) + "=" + I(t.Month, 5));
+        for (int i = 1; i < 12; i++) months.Append(I(0, 5));
+        Line("Months   :" + months);
+        var ssns = new System.Text.StringBuilder("      " + I((int)Math.Round(t.Ssn), 5));
+        for (int i = 1; i < 12; i++) ssns.Append(I(0, 5));
+        Line("Ssns     :" + ssns);
+        Line("Hours    :" + I(1, 5) + I(24, 5) + I(1, 5) + " U=UT at Transmitter   ");
+        Line("Transmit : " + Pos(t.From) + "   " + Lab(txLab));
+        Line("Receive  : " + Pos(t.To) + "   " + Lab(rxLab) + " " + (t.LongPath ? "Long " : "Short"));
+        var fr = new System.Text.StringBuilder();
+        foreach (var f in PropTable.BandMHz) fr.Append(I((int)Math.Round(f * 1000), 6));
+        fr.Append(I(0, 6));
+        Line("Freqs    :" + fr);
+        Line("System   :" + I((int)Math.Round(PropSettings.NoiseValues[s.Noise]), 5) + F(s.MinAngleDeg, 10, 3) + I(90, 5) +
+             I((int)Math.Round(s.ReqSnr + PropForecast.Bw2500), 5) + F(3, 10, 3) + F(0.1, 10, 3));
+        Line("Fprob    : 1.00 1.00 1.00 0.00");
+        double beam = s.AntRotating ? t.Az : s.AntBearing;
+        Line("Rec Ants :" + AntW(t.Reverse).PadRight(21) + F(0, 10, 2) + F(t.Reverse ? beam : 0, 10, 2));
+        Line("Numants  :" + I(1, 5));
+        Line("Xmtr Ants: 1=" + I(2, 3) + I(30, 3) + F(0, 7, 3) + " " + AntW(!t.Reverse).PadRight(21) + F(t.Reverse ? 0 : beam, 7, 1) +
+             F(s.PowerW / 1000.0, 10, 5));
+        return sb.ToString();
     }
 }

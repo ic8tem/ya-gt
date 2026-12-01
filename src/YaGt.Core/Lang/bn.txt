@@ -368,3 +368,25 @@ Rumore	নয়েজ
 Manuale	ম্যানুয়াল
 Isotropa	আইসোট্রপিক
 Ricalcola	আবার গণনা
+⚠ terreno non disponibile ({0})	⚠ ভূখণ্ড পাওয়া যাচ্ছে না ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} প্রকৃত ভূখণ্ডের {1:0} মি উপরে (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	স্টেশনের দিকে ভূখণ্ড: ভিত্তি {0:0} মি সমুদ্রপৃষ্ঠ থেকে, দিগন্ত {1:0.0}°   ·   প্রথম লোব: {2}
+ · mia antenna {0} dBi a quell'angolo	 · আমার অ্যান্টেনা সেই কোণে {0} dBi
+mare (nessuna mattonella)	সমুদ্র (কোনো টাইল নেই)
+Terreno reale (HFTA, Copernicus GLO-30)	প্রকৃত ভূখণ্ড (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	প্রকৃত অবস্থান থেকে প্রস্থান কোণ: YA-NEC-এর ভূখণ্ড গণনা (HFTA-র মতো) স্টেশনের দিকে Copernicus GLO-30 প্রোফাইলে; VOACAP ফাইলের জায়গা নেয়
+altezza sul suolo (m)	মাটি থেকে উচ্চতা (মি)
+locatore preciso dell'antenna	অ্যান্টেনার সঠিক লোকেটর
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	8 বা 10 অক্ষরের লোকেটর (যেমন JN70CN83CL): ভূখণ্ড প্রোফাইল এখান থেকে শুরু; ফাঁকা = স্টেশনের লোকেটর
+Esporta per voacapl…	voacapl-এর জন্য রপ্তানি…
+Prima scegli una stazione o scrivi un locatore.	প্রথমে একটি স্টেশন বাছুন বা একটি লোকেটর লিখুন।
+Esporta il file d'ingresso per voacapl / VOACAP	voacapl / VOACAP-এর জন্য ইনপুট ফাইল রপ্তানি
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	সংরক্ষিত {0} (voacapl: itshfbc/run-এ, তারপর voacapl ~/itshfbc) এবং {1} (Windows-এর জন্য VOACAP)।
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	অ্যান্টেনা ফাইলটি itshfbc/antennas/user/{0}-এ কপি করুন।
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	প্রকৃত ভূখণ্ড VOACAP-এ যায় না: সেখানে অ্যান্টেনা আইসোট্রপিক।
+Dipolo	ডাইপোল
+Yagi 2 el.	ইয়াগি 2 উপাদান
+Yagi 3 el.	ইয়াগি 3 উপাদান
+Yagi 4 el.	ইয়াগি 4 উপাদান
+Yagi 5 el.	ইয়াগি 5 উপাদান
+Yagi 6 el.	ইয়াগি 6 উপাদান

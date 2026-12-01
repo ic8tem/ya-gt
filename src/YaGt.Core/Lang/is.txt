@@ -368,3 +368,25 @@ Rumore	Suð
 Manuale	Handvirkt
 Isotropa	Jafnátta
 Ricalcola	Endurreikna
+⚠ terreno non disponibile ({0})	⚠ landslag ekki tiltækt ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} í {1:0} m yfir raunverulegu landslagi (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	Landslag í átt að stöðinni: grunnur {0:0} m y.s., sjóndeildarhringur {1:0.0}°   ·   fyrsti geisli: {2}
+ · mia antenna {0} dBi a quell'angolo	 · loftnetið mitt {0} dBi við það horn
+mare (nessuna mattonella)	sjór (engin flís)
+Terreno reale (HFTA, Copernicus GLO-30)	Raunverulegt landslag (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	Útgeislunarhorn frá raunverulegri staðsetningu: landslagsútreikningur YA-NEC (eins og HFTA) á Copernicus GLO-30-sniðinu í átt að stöðinni; kemur í stað VOACAP-skrárinnar
+altezza sul suolo (m)	hæð yfir jörðu (m)
+locatore preciso dell'antenna	nákvæmur staðsetningarkóði loftnetsins
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	Staðsetningarkóði með 8 eða 10 stöfum (t.d. JN70CN83CL): landslagssniðið byrjar hér; autt = kóði stöðvarinnar
+Esporta per voacapl…	Flytja út fyrir voacapl…
+Prima scegli una stazione o scrivi un locatore.	Veldu fyrst stöð eða skrifaðu staðsetningarkóða.
+Esporta il file d'ingresso per voacapl / VOACAP	Flytja út inntaksskrá fyrir voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	Vistað {0} (voacapl: í itshfbc/run, síðan voacapl ~/itshfbc) og {1} (VOACAP fyrir Windows).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	Afritaðu loftnetsskrána í itshfbc/antennas/user/{0}.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	Raunverulega landslagið fer ekki til VOACAP: þar er loftnetið jafnátta.
+Dipolo	Tvípóll
+Yagi 2 el.	Yagi 2 ein.
+Yagi 3 el.	Yagi 3 ein.
+Yagi 4 el.	Yagi 4 ein.
+Yagi 5 el.	Yagi 5 ein.
+Yagi 6 el.	Yagi 6 ein.

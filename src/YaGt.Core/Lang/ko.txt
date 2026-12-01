@@ -368,3 +368,25 @@ Rumore	잡음
 Manuale	수동
 Isotropa	등방성
 Ricalcola	다시 계산
+⚠ terreno non disponibile ({0})	⚠ 지형을 사용할 수 없음 ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0}, 실제 지형 위 {1:0} m (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	상대국 방향 지형: 기준 해발 {0:0} m, 수평선 {1:0.0}°   ·   첫 로브: {2}
+ · mia antenna {0} dBi a quell'angolo	 · 내 안테나는 그 각도에서 {0} dBi
+mare (nessuna mattonella)	바다 (타일 없음)
+Terreno reale (HFTA, Copernicus GLO-30)	실제 지형 (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	실제 위치에서의 발사각: YA-NEC의 지형 계산(HFTA 방식)을 상대국 방향 Copernicus GLO-30 단면에 적용; VOACAP 파일을 대신함
+altezza sul suolo (m)	지상고 (m)
+locatore preciso dell'antenna	안테나의 정확한 로케이터
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	8자 또는 10자 로케이터(예: JN70CN83CL): 지형 단면이 여기서 시작; 비우면 = 국의 로케이터
+Esporta per voacapl…	voacapl용 내보내기…
+Prima scegli una stazione o scrivi un locatore.	먼저 국을 선택하거나 로케이터를 입력하세요.
+Esporta il file d'ingresso per voacapl / VOACAP	voacapl / VOACAP용 입력 파일 내보내기
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	{0} 저장됨 (voacapl: itshfbc/run에 넣고 voacapl ~/itshfbc 실행) 및 {1} (Windows용 VOACAP).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	안테나 파일을 itshfbc/antennas/user/{0}에 복사하세요.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	실제 지형은 VOACAP으로 넘어가지 않습니다: 그곳에서 안테나는 등방성입니다.
+Dipolo	다이폴
+Yagi 2 el.	야기 2소자
+Yagi 3 el.	야기 3소자
+Yagi 4 el.	야기 4소자
+Yagi 5 el.	야기 5소자
+Yagi 6 el.	야기 6소자

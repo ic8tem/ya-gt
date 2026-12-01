@@ -368,3 +368,25 @@ Rumore	สัญญาณรบกวน
 Manuale	ด้วยตนเอง
 Isotropa	ไอโซทรอปิก
 Ricalcola	คำนวณใหม่
+⚠ terreno non disponibile ({0})	⚠ ไม่มีข้อมูลภูมิประเทศ ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} สูง {1:0} ม. เหนือภูมิประเทศจริง (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	ภูมิประเทศไปทางสถานี: ฐาน {0:0} ม. จากระดับทะเล, ขอบฟ้า {1:0.0}°   ·   กลีบแรก: {2}
+ · mia antenna {0} dBi a quell'angolo	 · สายอากาศของฉัน {0} dBi ที่มุมนั้น
+mare (nessuna mattonella)	ทะเล (ไม่มีแผ่นข้อมูล)
+Terreno reale (HFTA, Copernicus GLO-30)	ภูมิประเทศจริง (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	มุมออกจากตำแหน่งจริง: การคำนวณภูมิประเทศของ YA-NEC (แบบ HFTA) บนโปรไฟล์ Copernicus GLO-30 ไปทางสถานี; ใช้แทนไฟล์ VOACAP
+altezza sul suolo (m)	ความสูงจากพื้น (ม.)
+locatore preciso dell'antenna	โลเคเตอร์ที่แม่นยำของสายอากาศ
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	โลเคเตอร์ 8 หรือ 10 ตัวอักษร (เช่น JN70CN83CL): โปรไฟล์ภูมิประเทศเริ่มที่นี่; ว่าง = โลเคเตอร์ของสถานี
+Esporta per voacapl…	ส่งออกสำหรับ voacapl…
+Prima scegli una stazione o scrivi un locatore.	เลือกสถานีหรือพิมพ์โลเคเตอร์ก่อน
+Esporta il file d'ingresso per voacapl / VOACAP	ส่งออกไฟล์อินพุตสำหรับ voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	บันทึก {0} แล้ว (voacapl: ไว้ใน itshfbc/run แล้วรัน voacapl ~/itshfbc) และ {1} (VOACAP สำหรับ Windows)
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	คัดลอกไฟล์สายอากาศไปที่ itshfbc/antennas/user/{0}
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	ภูมิประเทศจริงไม่ถูกส่งไปยัง VOACAP: ที่นั่นสายอากาศเป็นไอโซทรอปิก
+Dipolo	ไดโพล
+Yagi 2 el.	ยากิ 2 อิลิเมนต์
+Yagi 3 el.	ยากิ 3 อิลิเมนต์
+Yagi 4 el.	ยากิ 4 อิลิเมนต์
+Yagi 5 el.	ยากิ 5 อิลิเมนต์
+Yagi 6 el.	ยากิ 6 อิลิเมนต์

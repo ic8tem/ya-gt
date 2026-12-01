@@ -777,6 +777,15 @@ public sealed class PropPage : Panel
         bar.Controls.Add(W.Label("direzione fissa (°)"));
         bar.Controls.Add(Box(F(p.AntBearing, "0"), 40, v => { p.AntBearing = ((Num(v, p.AntBearing) % 360) + 360) % 360; Changed(); }));
         bar.Controls.Add(W.Button("Ricalcola", () => { st.RequestProp(true); _table.Invalidate(); }, true));
+        bar.SetFlowBreak(bar.Controls[bar.Controls.Count - 1], true);
+        bar.Controls.Add(W.Check("Terreno reale (HFTA, Copernicus GLO-30)", p.Terrain, v => { p.Terrain = v; Changed(); }, _tips,
+            "Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP"));
+        bar.Controls.Add(W.Combo(YaGt.Core.Prop.TerrainGain.AntNames, p.TerrainAnt, i => { p.TerrainAnt = i; Changed(); }, 95));
+        bar.Controls.Add(W.Label("altezza sul suolo (m)"));
+        bar.Controls.Add(Box(F(p.TerrainHeight, "0.#"), 40, v => { p.TerrainHeight = Math.Max(1, Math.Min(200, Num(v, p.TerrainHeight))); Changed(); }));
+        bar.Controls.Add(W.Label("locatore preciso dell'antenna"));
+        bar.Controls.Add(Box(p.TerrainLoc, 95, v => { p.TerrainLoc = (v ?? "").Trim(); Changed(); }, "Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione"));
+        bar.Controls.Add(W.Button("Esporta per voacapl…", Export));
 
         Controls.Add(_table);
         Controls.Add(bar);
@@ -793,6 +802,28 @@ public sealed class PropPage : Panel
     {
         var f = _st.Prop.AntFile;
         return string.IsNullOrWhiteSpace(f) ? L.T("isotropa (0 dBi)") : Path.GetFileName(f);
+    }
+
+    void Export()
+    {
+        var t = _st.PropResult;
+        if (t == null || t.Error != "") { MessageBox.Show(this, L.T("Prima scegli una stazione o scrivi un locatore."), "YA-GT"); return; }
+        using (var d = new SaveFileDialog { Title = L.T("Esporta il file d'ingresso per voacapl / VOACAP"), FileName = "voacapx.dat", Filter = "VOACAP (*.dat)|*.dat|*.*|*.*" })
+        {
+            if (d.ShowDialog(this) != DialogResult.OK) return;
+            try
+            {
+                File.WriteAllText(d.FileName, VoacapDeck.Build(t, _st.MyCall));
+                var voa = Path.ChangeExtension(d.FileName, ".voa");
+                File.WriteAllText(voa, VoacapDeck.BuildVoa(t, _st.MyCall));
+                string msg = L.F("Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).", Path.GetFileName(d.FileName), Path.GetFileName(voa));
+                if (!string.IsNullOrWhiteSpace(_st.Prop.AntFile) && !_st.Prop.Terrain)
+                    msg += " " + L.F("Copia il file d'antenna in itshfbc/antennas/user/{0}.", VoacapDeck.AntFileName(_st.Prop));
+                if (_st.Prop.Terrain) msg += " " + L.T("Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.");
+                MessageBox.Show(this, msg, "YA-GT");
+            }
+            catch (Exception ex) { MessageBox.Show(this, ex.Message, "YA-GT"); }
+        }
     }
 
     void PickAntenna()

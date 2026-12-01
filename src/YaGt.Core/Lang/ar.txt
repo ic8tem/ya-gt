@@ -368,3 +368,25 @@ Rumore	الضوضاء
 Manuale	يدوي
 Isotropa	متناحية
 Ricalcola	إعادة الحساب
+⚠ terreno non disponibile ({0})	⚠ التضاريس غير متاحة ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} على ارتفاع {1:0} م فوق التضاريس الحقيقية (HFTA، Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	التضاريس نحو المحطة: القاعدة {0:0} م فوق سطح البحر، الأفق {1:0.0}°   ·   الفص الأول: {2}
+ · mia antenna {0} dBi a quell'angolo	 · هوائيي {0} dBi عند تلك الزاوية
+mare (nessuna mattonella)	بحر (لا توجد بلاطة)
+Terreno reale (HFTA, Copernicus GLO-30)	التضاريس الحقيقية (HFTA، Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	زوايا الانطلاق من الموقع الحقيقي: حساب التضاريس في YA-NEC (على طريقة HFTA) على مقطع Copernicus GLO-30 نحو المحطة؛ يحل محل ملف VOACAP
+altezza sul suolo (m)	الارتفاع فوق الأرض (م)
+locatore preciso dell'antenna	محدد الموقع الدقيق للهوائي
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	محدد موقع من 8 أو 10 محارف (مثل JN70CN83CL): يبدأ مقطع التضاريس من هنا؛ فارغ = محدد موقع المحطة
+Esporta per voacapl…	تصدير لـ voacapl…
+Prima scegli una stazione o scrivi un locatore.	اختر محطة أولًا أو اكتب محدد موقع.
+Esporta il file d'ingresso per voacapl / VOACAP	تصدير ملف الإدخال لـ voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	تم حفظ {0} (voacapl: في itshfbc/run ثم voacapl ~/itshfbc) و{1} (VOACAP لنظام Windows).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	انسخ ملف الهوائي إلى itshfbc/antennas/user/{0}.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	التضاريس الحقيقية لا تنتقل إلى VOACAP: هناك يكون الهوائي متناحيًا.
+Dipolo	ثنائي القطب
+Yagi 2 el.	ياغي 2 عناصر
+Yagi 3 el.	ياغي 3 عناصر
+Yagi 4 el.	ياغي 4 عناصر
+Yagi 5 el.	ياغي 5 عناصر
+Yagi 6 el.	ياغي 6 عناصر

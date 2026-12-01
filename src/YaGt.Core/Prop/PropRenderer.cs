@@ -28,7 +28,12 @@ public sealed class PropRenderer
         return rel < 0.5 ? Mix(lo, mid, (rel - 0.1) / 0.4) : Mix(mid, hi, (rel - 0.5) / 0.4);
     }
 
-    static string Sgn(double v) => (v >= 0 ? "+" : "") + Math.Round(v).ToString("0", Ci);
+    static string Sgn(double v)
+    {
+        double r = Math.Round(v);
+        if (r == 0) r = 0;   // niente "-0"
+        return (r >= 0 ? "+" : "") + r.ToString("0", Ci);
+    }
 
     public void Render(ICanvas g, PropTable t, bool busy, Theme th, double w, double h, DateTime nowUtc)
     {
@@ -57,6 +62,15 @@ public sealed class PropRenderer
         g.DrawText(L.F("Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}",
             t.Month, t.Ssn, t.SsnSource, kp, s.PowerW, PropSettings.Modes[s.Mode], Sgn(s.ReqSnr), L.T(PropSettings.NoiseNames[s.Noise]), ant), x0, y, 11, th.Muted);
         y += 18;
+        if (t.TerrainHorizon != null)
+        {
+            var parts = new List<string>();
+            foreach (int b in new[] { 1, 3, 5, 7, 9 })
+                if (!double.IsNaN(t.TerrainLobeEl[b]))
+                    parts.Add(PropTable.BandNames[b] + " " + t.TerrainLobeEl[b].ToString("0.#", Ci) + "° " + Sgn(t.TerrainLobeGain[b]) + " dBi");
+            g.DrawText(L.F("Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}", t.TerrainBase, t.TerrainHorizon[5], string.Join("  ·  ", parts)), x0, y, 11, th.Text);
+            y += 16;
+        }
         bool polar = t.Kp.HasValue && t.Kp.Value >= 5 && t.MaxMagLat.Max() >= 55;
         if (polar)
         {
@@ -66,6 +80,7 @@ public sealed class PropRenderer
 
         int nb = PropTable.BandMHz.Length;
         double footer = 3 * 16 + 4 * 15 + 10;
+        if (t.TerrainHorizon != null) footer += 4;
         double rowH = Math.Max(13, Math.Min(22, (h - y - footer - 20) / 24.0));
         double hourW = 44, mufW = 50, bestW = 64;
         double colW = Math.Max(40, Math.Min(84, (w - x0 * 2 - hourW - mufW - bestW) / nb));
@@ -109,6 +124,7 @@ public sealed class PropRenderer
                 if (Math.Abs(c.Corr) >= 1) g.FillEllipse(cx + colW - 5, ry + 4, 2, 2, c.Corr > 0 ? 0xFF1F6FD1 : 0xFFC0392B);
                 string tip = L.F("{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°",
                     hr, PropTable.BandNames[b], c.Rel * 100, Sgn(c.Snr), Sgn(c.Snr - c.Snr10), Sgn(c.Snr + c.Snr90), c.MufDay, c.ModeName, c.Elev);
+                if (Math.Abs(c.MyGain) >= 0.05) tip += L.F(" · mia antenna {0} dBi a quell'angolo", (c.MyGain >= 0 ? "+" : "") + c.MyGain.ToString("0.0", Ci));
                 if (Math.Abs(c.Corr) >= 0.5) tip += L.F(" · corretto di {0} dB con gli spot dell'ultima ora", Sgn(c.Corr));
                 Hits.Add(new HitArea { X = cx, Y = ry, W = colW, H = rowH, Text = tip });
             }

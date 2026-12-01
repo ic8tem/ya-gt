@@ -368,3 +368,25 @@ Rumore	Шум
 Manuale	Вручную
 Isotropa	Изотропная
 Ricalcola	Пересчитать
+⚠ terreno non disponibile ({0})	⚠ рельеф недоступен ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} на {1:0} м над реальным рельефом (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	Рельеф в сторону станции: основание {0:0} м над у. м., горизонт {1:0.0}°   ·   первый лепесток: {2}
+ · mia antenna {0} dBi a quell'angolo	 · моя антенна {0} дБи под этим углом
+mare (nessuna mattonella)	море (нет плитки)
+Terreno reale (HFTA, Copernicus GLO-30)	Реальный рельеф (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	Углы излучения из реального места: расчёт рельефа из YA-NEC (как в HFTA) по профилю Copernicus GLO-30 в сторону станции; заменяет файл VOACAP
+altezza sul suolo (m)	высота над землёй (м)
+locatore preciso dell'antenna	точный локатор антенны
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	Локатор из 8 или 10 знаков (например JN70CN83CL): профиль рельефа начинается здесь; пусто = локатор станции
+Esporta per voacapl…	Экспорт для voacapl…
+Prima scegli una stazione o scrivi un locatore.	Сначала выберите станцию или введите локатор.
+Esporta il file d'ingresso per voacapl / VOACAP	Экспорт входного файла для voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	Сохранены {0} (voacapl: в itshfbc/run, затем voacapl ~/itshfbc) и {1} (VOACAP для Windows).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	Скопируйте файл антенны в itshfbc/antennas/user/{0}.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	Реальный рельеф в VOACAP не передаётся: там антенна изотропная.
+Dipolo	Диполь
+Yagi 2 el.	Яги 2 эл.
+Yagi 3 el.	Яги 3 эл.
+Yagi 4 el.	Яги 4 эл.
+Yagi 5 el.	Яги 5 эл.
+Yagi 6 el.	Яги 6 эл.

@@ -368,3 +368,25 @@ Rumore	噪声
 Manuale	手动
 Isotropa	各向同性
 Ricalcola	重新计算
+⚠ terreno non disponibile ({0})	⚠ 地形不可用（{0}）
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0}，离真实地面 {1:0} 米（HFTA，Copernicus GLO-30）
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	朝向该电台的地形：基点海拔 {0:0} 米，地平线 {1:0.0}°   ·   第一波瓣：{2}
+ · mia antenna {0} dBi a quell'angolo	 · 我的天线在该角度 {0} dBi
+mare (nessuna mattonella)	海面（无瓦片）
+Terreno reale (HFTA, Copernicus GLO-30)	真实地形（HFTA，Copernicus GLO-30）
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	按真实位置计算出射角：YA-NEC 的地形计算（类似 HFTA），基于朝向该电台的 Copernicus GLO-30 剖面；取代 VOACAP 文件
+altezza sul suolo (m)	离地高度 (米)
+locatore preciso dell'antenna	天线的精确网格定位
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	8 或 10 位网格定位（如 JN70CN83CL）：地形剖面从此处开始；留空 = 电台的网格定位
+Esporta per voacapl…	导出给 voacapl…
+Prima scegli una stazione o scrivi un locatore.	请先选择电台或输入网格定位。
+Esporta il file d'ingresso per voacapl / VOACAP	导出 voacapl / VOACAP 的输入文件
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	已保存 {0}（voacapl：放入 itshfbc/run，然后运行 voacapl ~/itshfbc）和 {1}（Windows 版 VOACAP）。
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	将天线文件复制到 itshfbc/antennas/user/{0}。
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	真实地形不会传给 VOACAP：在那里天线为各向同性。
+Dipolo	偶极子
+Yagi 2 el.	八木 2 单元
+Yagi 3 el.	八木 3 单元
+Yagi 4 el.	八木 4 单元
+Yagi 5 el.	八木 5 单元
+Yagi 6 el.	八木 6 单元

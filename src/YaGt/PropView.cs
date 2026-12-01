@@ -98,8 +98,8 @@ public sealed class PropView : DockPanel
         var bar2 = new WrapPanel { Orientation = Orientation.Horizontal };
         bar2.Children.Add(Lb("Mia antenna"));
         _ant = Ui.Label(AntText(), 12, false, Ui.Th.Muted);
-        _ant.TextWrapping = TextWrapping.NoWrap;
-        _ant.MaxWidth = 360;
+        _ant.TextWrapping = TextWrapping.Wrap;
+        _ant.MaxWidth = 520;
         bar2.Children.Add(_ant);
         bar2.Children.Add(Ui.Button("File VOACAP…", async () => await PickAntenna()));
         bar2.Children.Add(Ui.Button("Isotropa", () => { p.AntFile = ""; _ant.Text = AntText(); Changed(); }));
@@ -107,12 +107,24 @@ public sealed class PropView : DockPanel
         bar2.Children.Add(Lb("direzione fissa (°)"));
         _bearing = Box(p.AntBearing.ToString("0", CultureInfo.InvariantCulture), 46, v => { p.AntBearing = ((Num(v, p.AntBearing) % 360) + 360) % 360; Changed(); });
         bar2.Children.Add(_bearing);
+        var bar3 = new WrapPanel { Orientation = Orientation.Horizontal };
+        bar3.Children.Add(Ui.Check("Terreno reale (HFTA, Copernicus GLO-30)", p.Terrain, v => { p.Terrain = v; Changed(); },
+            "Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP"));
+        bar3.Children.Add(Ui.Combo(YaGt.Core.Prop.TerrainGain.AntNames, p.TerrainAnt, i => { p.TerrainAnt = i; Changed(); }, 110));
+        bar3.Children.Add(Lb("altezza sul suolo (m)"));
+        bar3.Children.Add(Box(p.TerrainHeight.ToString("0.#", CultureInfo.InvariantCulture), 46, v => { p.TerrainHeight = Math.Max(1, Math.Min(200, Num(v, p.TerrainHeight))); Changed(); }));
+        bar3.Children.Add(Lb("locatore preciso dell'antenna"));
+        var tl = Box(p.TerrainLoc, 110, v => { p.TerrainLoc = (v ?? "").Trim(); Changed(); });
+        tl.Watermark = st.MyLoc;
+        ToolTip.SetTip(tl, "Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione");
+        bar3.Children.Add(tl);
+        bar3.Children.Add(Ui.Button("Esporta per voacapl…", async () => await Export()));
         bar2.Children.Add(Ui.Button("Ricalcola", () => { st.RequestProp(true); _table.InvalidateVisual(); }, true));
 
         var top = new Border
         {
             Background = Ui.B(Ui.Th.Bar), BorderBrush = Ui.B(Ui.Th.Line), BorderThickness = new Thickness(0, 0, 0, 1), Padding = new Thickness(6, 3),
-            Child = new StackPanel { Children = { bar, bar2 } }
+            Child = new StackPanel { Children = { bar, bar2, bar3 } }
         };
         SetDock(top, Avalonia.Controls.Dock.Top);
         Children.Add(top);
@@ -122,6 +134,31 @@ public sealed class PropView : DockPanel
         _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
         _timer.Tick += (_, _) => { if (Active) { st.RequestProp(); _table.InvalidateVisual(); } };
         _timer.Start();
+    }
+
+    async Task Export()
+    {
+        var t = _st.PropResult;
+        var top = TopLevel.GetTopLevel(this);
+        if (top == null) return;
+        if (t == null || t.Error != "") { ToolTip.SetTip(_table, L.T("Prima scegli una stazione o scrivi un locatore.")); ToolTip.SetIsOpen(_table, true); return; }
+        var f = await top.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        {
+            Title = L.T("Esporta il file d'ingresso per voacapl / VOACAP"), SuggestedFileName = "voacapx.dat", DefaultExtension = "dat",
+        });
+        var path = f?.TryGetLocalPath();
+        if (path == null) return;
+        try
+        {
+            File.WriteAllText(path, VoacapDeck.Build(t, _st.MyCall));
+            File.WriteAllText(Path.ChangeExtension(path, ".voa"), VoacapDeck.BuildVoa(t, _st.MyCall));
+            string msg = L.F("Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).", Path.GetFileName(path), Path.GetFileName(Path.ChangeExtension(path, ".voa")));
+            if (!string.IsNullOrWhiteSpace(_st.Prop.AntFile) && !_st.Prop.Terrain)
+                msg += " " + L.F("Copia il file d'antenna in itshfbc/antennas/user/{0}.", VoacapDeck.AntFileName(_st.Prop));
+            if (_st.Prop.Terrain) msg += " " + L.T("Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.");
+            _ant.Text = msg;
+        }
+        catch (Exception ex) { _ant.Text = "⚠ " + ex.Message; }
     }
 
     public void SetTheme(Theme th) { _table.Th = th; _table.InvalidateVisual(); }

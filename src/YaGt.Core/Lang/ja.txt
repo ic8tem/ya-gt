@@ -368,3 +368,25 @@ Rumore	雑音
 Manuale	手動
 Isotropa	等方性
 Ricalcola	再計算
+⚠ terreno non disponibile ({0})	⚠ 地形を利用できません（{0}）
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0}、実地形から {1:0} m（HFTA、Copernicus GLO-30）
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	相手局方向の地形：基点の標高 {0:0} m、水平線 {1:0.0}°   ·   第1ローブ：{2}
+ · mia antenna {0} dBi a quell'angolo	 · 自分のアンテナはその角度で {0} dBi
+mare (nessuna mattonella)	海（タイルなし）
+Terreno reale (HFTA, Copernicus GLO-30)	実地形（HFTA、Copernicus GLO-30）
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	実際の位置からの打ち上げ角：YA-NEC の地形計算（HFTA 方式）を相手局方向の Copernicus GLO-30 断面で実施。VOACAP ファイルの代わりに使用
+altezza sul suolo (m)	地上高 (m)
+locatore preciso dell'antenna	アンテナの正確なロケーター
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	8 桁または 10 桁のロケーター（例 JN70CN83CL）：地形断面はここから始まります。空欄＝局のロケーター
+Esporta per voacapl…	voacapl 用にエクスポート…
+Prima scegli una stazione o scrivi un locatore.	先に局を選ぶか、ロケーターを入力してください。
+Esporta il file d'ingresso per voacapl / VOACAP	voacapl / VOACAP 用の入力ファイルをエクスポート
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	{0} を保存しました（voacapl：itshfbc/run に置いて voacapl ~/itshfbc を実行）と {1}（Windows 版 VOACAP）。
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	アンテナファイルを itshfbc/antennas/user/{0} にコピーしてください。
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	実地形は VOACAP には渡りません：そちらではアンテナは等方性です。
+Dipolo	ダイポール
+Yagi 2 el.	八木 2 エレ
+Yagi 3 el.	八木 3 エレ
+Yagi 4 el.	八木 4 エレ
+Yagi 5 el.	八木 5 エレ
+Yagi 6 el.	八木 6 エレ

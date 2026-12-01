@@ -13,6 +13,8 @@ public static class Credits
         ("NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale", "https://www.swpc.noaa.gov"),
         ("DVOACAP — Alex Shovkoplyas VE3NEA (MIT): motore VOACAP portato in C# per la linguetta Propagazione", "https://github.com/VE3NEA/DVOACAP"),
         ("VOACAP (NTIA/ITS, Voice of America; pubblico dominio) e voacapl di Jim Watson M0DNS: formato dei file d'antenna", "https://github.com/jawatson/voacapl"),
+        ("Terreno reale: calcolo alla HFTA (R. D. Straw N6BV, ARRL Antenna Book) ripreso da YA-NEC (IC8TEM)", "https://github.com/ic8tem/YA-NEC"),
+        ("Copernicus DEM GLO-30: © DLR e.V. 2010-2014 e © Airbus Defence and Space GmbH 2014-2018, forniti nell'ambito di COPERNICUS dall'Unione Europea e dall'ESA (AWS Open Data)", "https://registry.opendata.aws/copernicus-dem/"),
         ("Indici solari: eSSN di prop.kc2g.com; SSN previsto e Kp planetario del NOAA SWPC", "https://prop.kc2g.com"),
         ("ARRL Logbook of The World (LoTW): report ADIF delle conferme", "https://lotw.arrl.org"),
         ("QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db", "https://github.com/foldynl/QLog"),

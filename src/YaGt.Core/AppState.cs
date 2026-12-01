@@ -1,3 +1,4 @@
+using YaGt.Core.Prop;
 using System.Globalization;
 
 namespace YaGt.Core;
@@ -98,7 +99,7 @@ public sealed class AppState
         }
         var s = Prop.Clone();
         string key = string.Join("|", pos.ToString(), call, s.Mode, s.ReqSnr, s.PowerW, s.Noise, s.MinAngleDeg, s.Reverse, s.LongPath, s.SsnMode, s.SsnManual,
-                                 s.AntFile, s.AntRotating, s.AntBearing, s.Nowcast, MyLoc);
+                                 s.AntFile, s.AntRotating, s.AntBearing, s.Nowcast, MyLoc, s.Terrain, s.TerrainAnt, s.TerrainHeight, s.TerrainLoc);
         bool stale = PropResult == null || (DateTime.UtcNow - PropResult.Computed).TotalMinutes >= 10 || PropResult.Computed.Hour != DateTime.UtcNow.Hour;
         if (!force && key == _propKey && !stale) return;
         if (PropBusy) { _propAgain = true; return; }
@@ -114,8 +115,21 @@ public sealed class AppState
                 double ssn; string src;
                 if (s.SsnMode != "manual" && SpaceWx.Ssn.HasValue) { ssn = SpaceWx.Ssn.Value; src = SpaceWx.SsnSource; }
                 else { ssn = s.SsnManual; src = s.SsnMode == "manual" ? L.T("manuale") : L.T("manuale, indici in rete non raggiungibili"); }
+                string terrErr = "";
+                if (s.Terrain)
+                {
+                    // mattonelle Copernicus GLO-30 intorno all'antenna (5 km di profilo), scaricate al primo uso in Dati/dem
+                    try
+                    {
+                        Glo30.Folder = Settings.DataDir;
+                        await Glo30.PrepareAsync(Http, PropForecast.TerrainPos(s, Home), 6, CancellationToken.None);
+                    }
+                    catch (Exception ex) { s.Terrain = false; terrErr = ex.Message; }
+                }
                 var now = DateTime.UtcNow;
-                PropResult = PropForecast.Compute(Home, pos, call, s, ssn, src, SpaceWx.Kp, now, Spots.Snapshot(now, 60));
+                var res = PropForecast.Compute(Home, pos, call, s, ssn, src, SpaceWx.Kp, now, Spots.Snapshot(now, 60));
+                if (terrErr != "") res.AntName = L.F("⚠ terreno non disponibile ({0})", terrErr) + (res.AntName != "" ? " · " + res.AntName : "");
+                PropResult = res;
             }
             catch (Exception ex)
             {

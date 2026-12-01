@@ -368,3 +368,25 @@ Rumore	Θόρυβος
 Manuale	Χειροκίνητα
 Isotropa	Ισοτροπική
 Ricalcola	Επανυπολογισμός
+⚠ terreno non disponibile ({0})	⚠ το ανάγλυφο δεν είναι διαθέσιμο ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} σε {1:0} m πάνω από το πραγματικό ανάγλυφο (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	Ανάγλυφο προς τον σταθμό: βάση {0:0} m υψόμετρο, ορίζοντας {1:0.0}°   ·   πρώτος λοβός: {2}
+ · mia antenna {0} dBi a quell'angolo	 · η κεραία μου {0} dBi σε αυτή τη γωνία
+mare (nessuna mattonella)	θάλασσα (χωρίς πλακίδιο)
+Terreno reale (HFTA, Copernicus GLO-30)	Πραγματικό ανάγλυφο (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	Γωνίες αναχώρησης από την πραγματική θέση: ο υπολογισμός εδάφους του YA-NEC (όπως το HFTA) στο προφίλ Copernicus GLO-30 προς τον σταθμό· αντικαθιστά το αρχείο VOACAP
+altezza sul suolo (m)	ύψος πάνω από το έδαφος (m)
+locatore preciso dell'antenna	ακριβής λοκάτορας της κεραίας
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	Λοκάτορας 8 ή 10 χαρακτήρων (π.χ. JN70CN83CL): εδώ ξεκινά το προφίλ του εδάφους· κενό = ο λοκάτορας του σταθμού
+Esporta per voacapl…	Εξαγωγή για voacapl…
+Prima scegli una stazione o scrivi un locatore.	Πρώτα διάλεξε σταθμό ή γράψε λοκάτορα.
+Esporta il file d'ingresso per voacapl / VOACAP	Εξαγωγή αρχείου εισόδου για voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	Αποθηκεύτηκαν {0} (voacapl: στο itshfbc/run, μετά voacapl ~/itshfbc) και {1} (VOACAP για Windows).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	Αντίγραψε το αρχείο κεραίας στο itshfbc/antennas/user/{0}.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	Το πραγματικό ανάγλυφο δεν περνά στο VOACAP: εκεί η κεραία είναι ισοτροπική.
+Dipolo	Δίπολο
+Yagi 2 el.	Yagi 2 στοιχ.
+Yagi 3 el.	Yagi 3 στοιχ.
+Yagi 4 el.	Yagi 4 στοιχ.
+Yagi 5 el.	Yagi 5 στοιχ.
+Yagi 6 el.	Yagi 6 στοιχ.

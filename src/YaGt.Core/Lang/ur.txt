@@ -368,3 +368,25 @@ Rumore	شور
 Manuale	دستی
 Isotropa	ہمہ سمتی
 Ricalcola	دوبارہ حساب
+⚠ terreno non disponibile ({0})	⚠ زمینی خدوخال دستیاب نہیں ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} حقیقی زمین سے {1:0} میٹر اوپر (HFTA، Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	اسٹیشن کی طرف زمین: بنیاد {0:0} میٹر سطح سمندر سے، افق {1:0.0}°   ·   پہلا لوب: {2}
+ · mia antenna {0} dBi a quell'angolo	 · میرا اینٹینا اس زاویے پر {0} dBi
+mare (nessuna mattonella)	سمندر (کوئی ٹائل نہیں)
+Terreno reale (HFTA, Copernicus GLO-30)	حقیقی زمین (HFTA، Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	حقیقی مقام سے روانگی کے زاویے: YA-NEC کا زمینی حساب (HFTA کی طرح) اسٹیشن کی طرف Copernicus GLO-30 پروفائل پر؛ VOACAP فائل کی جگہ لیتا ہے
+altezza sul suolo (m)	زمین سے اونچائی (میٹر)
+locatore preciso dell'antenna	اینٹینا کا درست لوکیٹر
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	8 یا 10 حروف کا لوکیٹر (مثلاً JN70CN83CL): زمینی پروفائل یہاں سے شروع ہوتا ہے؛ خالی = اسٹیشن کا لوکیٹر
+Esporta per voacapl…	voacapl کے لیے برآمد…
+Prima scegli una stazione o scrivi un locatore.	پہلے کوئی اسٹیشن چنیں یا لوکیٹر لکھیں۔
+Esporta il file d'ingresso per voacapl / VOACAP	voacapl / VOACAP کے لیے ان پٹ فائل برآمد کریں
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	محفوظ کیے گئے {0} (voacapl: itshfbc/run میں، پھر voacapl ~/itshfbc) اور {1} (Windows کے لیے VOACAP)۔
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	اینٹینا فائل کو itshfbc/antennas/user/{0} میں کاپی کریں۔
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	حقیقی زمین VOACAP میں نہیں جاتی: وہاں اینٹینا ہمہ سمتی ہے۔
+Dipolo	ڈائی پول
+Yagi 2 el.	یاگی 2 عنصر
+Yagi 3 el.	یاگی 3 عنصر
+Yagi 4 el.	یاگی 4 عنصر
+Yagi 5 el.	یاگی 5 عنصر
+Yagi 6 el.	یاگی 6 عنصر

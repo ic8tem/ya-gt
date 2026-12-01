@@ -368,3 +368,25 @@ Rumore	Шум
 Manuale	Вручну
 Isotropa	Ізотропна
 Ricalcola	Перерахувати
+⚠ terreno non disponibile ({0})	⚠ рельєф недоступний ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} на {1:0} м над реальним рельєфом (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	Рельєф у бік станції: основа {0:0} м над р. м., горизонт {1:0.0}°   ·   перша пелюстка: {2}
+ · mia antenna {0} dBi a quell'angolo	 · моя антена {0} дБі під цим кутом
+mare (nessuna mattonella)	море (немає плитки)
+Terreno reale (HFTA, Copernicus GLO-30)	Реальний рельєф (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	Кути випромінювання з реального місця: розрахунок рельєфу з YA-NEC (як у HFTA) за профілем Copernicus GLO-30 у бік станції; замінює файл VOACAP
+altezza sul suolo (m)	висота над землею (м)
+locatore preciso dell'antenna	точний локатор антени
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	Локатор із 8 або 10 знаків (наприклад JN70CN83CL): профіль рельєфу починається тут; порожньо = локатор станції
+Esporta per voacapl…	Експорт для voacapl…
+Prima scegli una stazione o scrivi un locatore.	Спершу виберіть станцію або введіть локатор.
+Esporta il file d'ingresso per voacapl / VOACAP	Експорт вхідного файлу для voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	Збережено {0} (voacapl: в itshfbc/run, потім voacapl ~/itshfbc) і {1} (VOACAP для Windows).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	Скопіюйте файл антени в itshfbc/antennas/user/{0}.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	Реальний рельєф у VOACAP не передається: там антена ізотропна.
+Dipolo	Диполь
+Yagi 2 el.	Яґі 2 ел.
+Yagi 3 el.	Яґі 3 ел.
+Yagi 4 el.	Яґі 4 ел.
+Yagi 5 el.	Яґі 5 ел.
+Yagi 6 el.	Яґі 6 ел.

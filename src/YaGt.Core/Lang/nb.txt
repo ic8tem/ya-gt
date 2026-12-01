@@ -368,3 +368,25 @@ Rumore	Støy
 Manuale	Manuell
 Isotropa	Isotrop
 Ricalcola	Beregn på nytt
+⚠ terreno non disponibile ({0})	⚠ terreng ikke tilgjengelig ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} på {1:0} m over virkelig terreng (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	Terreng mot stasjonen: base {0:0} m o.h., horisont {1:0.0}°   ·   første lobe: {2}
+ · mia antenna {0} dBi a quell'angolo	 · min antenne {0} dBi ved den vinkelen
+mare (nessuna mattonella)	hav (ingen flis)
+Terreno reale (HFTA, Copernicus GLO-30)	Virkelig terreng (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	Utstrålingsvinkler fra den virkelige plasseringen: terrengberegningen til YA-NEC (som HFTA) på Copernicus GLO-30-profilen mot stasjonen; erstatter VOACAP-filen
+altezza sul suolo (m)	høyde over bakken (m)
+locatore preciso dell'antenna	antennens nøyaktige lokator
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	Lokator med 8 eller 10 tegn (f.eks. JN70CN83CL): terrengprofilen starter her; tom = stasjonens lokator
+Esporta per voacapl…	Eksporter for voacapl…
+Prima scegli una stazione o scrivi un locatore.	Velg først en stasjon eller skriv en lokator.
+Esporta il file d'ingresso per voacapl / VOACAP	Eksporter inndatafilen for voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	Lagret {0} (voacapl: i itshfbc/run, deretter voacapl ~/itshfbc) og {1} (VOACAP for Windows).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	Kopier antennefilen til itshfbc/antennas/user/{0}.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	Det virkelige terrenget går ikke over til VOACAP: der er antennen isotrop.
+Dipolo	Dipol
+Yagi 2 el.	Yagi 2 el.
+Yagi 3 el.	Yagi 3 el.
+Yagi 4 el.	Yagi 4 el.
+Yagi 5 el.	Yagi 5 el.
+Yagi 6 el.	Yagi 6 el.

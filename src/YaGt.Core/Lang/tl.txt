@@ -368,3 +368,25 @@ Rumore	Ingay
 Manuale	Manwal
 Isotropa	Isotropic
 Ricalcola	Kalkulahin muli
+⚠ terreno non disponibile ({0})	⚠ hindi available ang lupain ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} sa {1:0} m sa ibabaw ng tunay na lupain (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	Lupain patungo sa istasyon: base {0:0} m mula sa dagat, horizon {1:0.0}°   ·   unang lobe: {2}
+ · mia antenna {0} dBi a quell'angolo	 · aking antena {0} dBi sa anggulong iyon
+mare (nessuna mattonella)	dagat (walang tile)
+Terreno reale (HFTA, Copernicus GLO-30)	Tunay na lupain (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	Mga anggulo ng paglabas mula sa tunay na lokasyon: ang kalkulasyon ng lupain ng YA-NEC (tulad ng HFTA) sa profile ng Copernicus GLO-30 patungo sa istasyon; pinapalitan ang VOACAP file
+altezza sul suolo (m)	taas mula sa lupa (m)
+locatore preciso dell'antenna	eksaktong locator ng antena
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	Locator na 8 o 10 karakter (hal. JN70CN83CL): dito nagsisimula ang profile ng lupain; walang laman = locator ng istasyon
+Esporta per voacapl…	I-export para sa voacapl…
+Prima scegli una stazione o scrivi un locatore.	Pumili muna ng istasyon o mag-type ng locator.
+Esporta il file d'ingresso per voacapl / VOACAP	I-export ang input file para sa voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	Na-save ang {0} (voacapl: sa itshfbc/run, saka voacapl ~/itshfbc) at {1} (VOACAP para sa Windows).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	Kopyahin ang antenna file sa itshfbc/antennas/user/{0}.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	Hindi napupunta sa VOACAP ang tunay na lupain: doon isotropic ang antena.
+Dipolo	Dipole
+Yagi 2 el.	Yagi 2 el.
+Yagi 3 el.	Yagi 3 el.
+Yagi 4 el.	Yagi 4 el.
+Yagi 5 el.	Yagi 5 el.
+Yagi 6 el.	Yagi 6 el.

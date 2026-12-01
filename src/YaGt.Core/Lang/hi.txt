@@ -368,3 +368,25 @@ Rumore	शोर
 Manuale	मैनुअल
 Isotropa	समदैशिक
 Ricalcola	फिर से गणना
+⚠ terreno non disponibile ({0})	⚠ भूभाग उपलब्ध नहीं ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} वास्तविक भूभाग से {1:0} मी ऊपर (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	स्टेशन की ओर भूभाग: आधार {0:0} मी समुद्र तल से, क्षितिज {1:0.0}°   ·   पहला लोब: {2}
+ · mia antenna {0} dBi a quell'angolo	 · मेरा एंटीना उस कोण पर {0} dBi
+mare (nessuna mattonella)	समुद्र (कोई टाइल नहीं)
+Terreno reale (HFTA, Copernicus GLO-30)	वास्तविक भूभाग (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	वास्तविक स्थान से प्रस्थान कोण: YA-NEC की भूभाग गणना (HFTA जैसी) स्टेशन की ओर Copernicus GLO-30 प्रोफ़ाइल पर; VOACAP फ़ाइल की जगह लेती है
+altezza sul suolo (m)	ज़मीन से ऊँचाई (मी)
+locatore preciso dell'antenna	एंटीना का सटीक लोकेटर
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	8 या 10 अक्षरों का लोकेटर (जैसे JN70CN83CL): भूभाग प्रोफ़ाइल यहीं से शुरू होती है; खाली = स्टेशन का लोकेटर
+Esporta per voacapl…	voacapl के लिए निर्यात…
+Prima scegli una stazione o scrivi un locatore.	पहले कोई स्टेशन चुनें या लोकेटर लिखें।
+Esporta il file d'ingresso per voacapl / VOACAP	voacapl / VOACAP के लिए इनपुट फ़ाइल निर्यात करें
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	सहेजे गए {0} (voacapl: itshfbc/run में, फिर voacapl ~/itshfbc) और {1} (Windows के लिए VOACAP)।
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	एंटीना फ़ाइल को itshfbc/antennas/user/{0} में कॉपी करें।
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	वास्तविक भूभाग VOACAP में नहीं जाता: वहाँ एंटीना समदैशिक है।
+Dipolo	द्विध्रुव
+Yagi 2 el.	यागी 2 तत्व
+Yagi 3 el.	यागी 3 तत्व
+Yagi 4 el.	यागी 4 तत्व
+Yagi 5 el.	यागी 5 तत्व
+Yagi 6 el.	यागी 6 तत्व
