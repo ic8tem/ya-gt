@@ -41,8 +41,9 @@ public sealed class MainWindow : Window
         DockPanel.SetDock(top, Avalonia.Controls.Dock.Top); root.Children.Add(top);
         var bottom = new Border
         {
-            Background = Ui.B(Ui.Th.Bar), BorderBrush = Ui.B(Ui.Th.Line), BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(8, 3),
-            Child = new StackPanel { Children = { new DockPanel { Children = { Docked(_clock, Avalonia.Controls.Dock.Right), _conn } }, _status, _hover } }
+            Background = Ui.B(Ui.Th.Bar), BorderBrush = Ui.B(Ui.Th.Line), BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(8, 3, 8, 10),
+            // la riga del mouse (locatore, coordinate, distanza) sta in cima alla barra: non finisce sotto il bordo della finestra
+            Child = new StackPanel { Children = { _hover, new DockPanel { Children = { Docked(_clock, Avalonia.Controls.Dock.Right), _conn } }, _status } }
         };
         DockPanel.SetDock(bottom, Avalonia.Controls.Dock.Bottom); root.Children.Add(bottom);
         var left = new Border

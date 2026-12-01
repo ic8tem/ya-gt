@@ -220,10 +220,11 @@ public sealed class MainForm : Form
         _map.HoverChanged += t => _hover.Text = t;
         _map.CallRequested += t => { _hover.Text = t; try { _tips.Show(t, _map, 20, 20, 4000); } catch { } };
 
-        var bottom = new Panel { Dock = DockStyle.Bottom, Height = 60, BackColor = W.C(W.Th.Bar), Padding = new Padding(8, 3, 8, 3) };
+        // la riga del mouse (locatore, coordinate, distanza) sta in cima alla barra, con margine sotto: non finisce sotto il bordo
+        var bottom = new Panel { Dock = DockStyle.Bottom, Height = 70, BackColor = W.C(W.Th.Bar), Padding = new Padding(8, 3, 8, 10) };
         var row1 = new Panel { Dock = DockStyle.Top, Height = 18 };
         row1.Controls.Add(_conn); row1.Controls.Add(_clock);
-        bottom.Controls.Add(_hover); bottom.Controls.Add(_status); bottom.Controls.Add(row1);
+        bottom.Controls.Add(_status); bottom.Controls.Add(row1); bottom.Controls.Add(_hover);
 
         var left = new FlowLayoutPanel { Dock = DockStyle.Left, Width = 262, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true, BackColor = W.C(W.Th.Panel), Padding = new Padding(8, 4, 4, 8) };
         BuildLayers(left);
