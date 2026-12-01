@@ -1,0 +1,19 @@
+  Determining projects to restore...
+D:\a\ya-gt\ya-gt\src\YaGt\YaGt.csproj : warning NU1902: Package 'MySqlConnector' 2.4.0 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-473q-m89c-ghf8
+  Restored D:\a\ya-gt\ya-gt\src\YaGt\YaGt.csproj (in 19.03 sec).
+D:\a\ya-gt\ya-gt\src\YaGt\YaGt.csproj : warning NU1902: Package 'MySqlConnector' 2.4.0 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-473q-m89c-ghf8
+D:\a\ya-gt\ya-gt\src\YaGt\MainWindow.cs(110,36): error CS1010: Newline in constant [D:\a\ya-gt\ya-gt\src\YaGt\YaGt.csproj]
+D:\a\ya-gt\ya-gt\src\YaGt\MainWindow.cs(110,116): error CS1003: Syntax error, ',' expected [D:\a\ya-gt\ya-gt\src\YaGt\YaGt.csproj]
+D:\a\ya-gt\ya-gt\src\YaGt\MainWindow.cs(111,8): error CS1003: Syntax error, ',' expected [D:\a\ya-gt\ya-gt\src\YaGt\YaGt.csproj]
+D:\a\ya-gt\ya-gt\src\YaGt\MainWindow.cs(111,14): error CS1003: Syntax error, ',' expected [D:\a\ya-gt\ya-gt\src\YaGt\YaGt.csproj]
+D:\a\ya-gt\ya-gt\src\YaGt\MainWindow.cs(111,16): error CS1003: Syntax error, ',' expected [D:\a\ya-gt\ya-gt\src\YaGt\YaGt.csproj]
+D:\a\ya-gt\ya-gt\src\YaGt\MainWindow.cs(111,19): error CS1003: Syntax error, ',' expected [D:\a\ya-gt\ya-gt\src\YaGt\YaGt.csproj]
+D:\a\ya-gt\ya-gt\src\YaGt\MainWindow.cs(111,28): error CS1003: Syntax error, ',' expected [D:\a\ya-gt\ya-gt\src\YaGt\YaGt.csproj]
+D:\a\ya-gt\ya-gt\src\YaGt\MainWindow.cs(111,49): error CS1003: Syntax error, ':' expected [D:\a\ya-gt\ya-gt\src\YaGt\YaGt.csproj]
+D:\a\ya-gt\ya-gt\src\YaGt\MainWindow.cs(111,51): error CS1003: Syntax error, ',' expected [D:\a\ya-gt\ya-gt\src\YaGt\YaGt.csproj]
+D:\a\ya-gt\ya-gt\src\YaGt\MainWindow.cs(111,56): error CS1003: Syntax error, ',' expected [D:\a\ya-gt\ya-gt\src\YaGt\YaGt.csproj]
+D:\a\ya-gt\ya-gt\src\YaGt\MainWindow.cs(111,64): error CS1001: Identifier expected [D:\a\ya-gt\ya-gt\src\YaGt\YaGt.csproj]
+D:\a\ya-gt\ya-gt\src\YaGt\MainWindow.cs(111,64): error CS1003: Syntax error, ',' expected [D:\a\ya-gt\ya-gt\src\YaGt\YaGt.csproj]
+D:\a\ya-gt\ya-gt\src\YaGt\MainWindow.cs(111,64): error CS1010: Newline in constant [D:\a\ya-gt\ya-gt\src\YaGt\YaGt.csproj]
+D:\a\ya-gt\ya-gt\src\YaGt\MainWindow.cs(111,75): error CS1003: Syntax error, ',' expected [D:\a\ya-gt\ya-gt\src\YaGt\YaGt.csproj]
+D:\a\ya-gt\ya-gt\src\YaGt\MainWindow.cs(112,49): error CS1026: ) expected [D:\a\ya-gt\ya-gt\src\YaGt\YaGt.csproj]
