@@ -107,8 +107,7 @@ public sealed class MainWindow : Window
             }, true);
             var no = Ui.Button("Più tardi", () => w.Close());
             var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { no, yes } };
-            var msg = Ui.Label(L.F("È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).
-Chiudo YA-GT e la installo adesso? Impostazioni e dati restano.", v), 13);
+            var msg = Ui.Label(L.F("È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.", v), 13);
             msg.TextWrapping = TextWrapping.Wrap;
             w.Content = new StackPanel { Margin = new Thickness(16), Spacing = 12, Children = { msg, row } };
             Ui.Translate(w);
