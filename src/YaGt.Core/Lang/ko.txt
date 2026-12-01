@@ -392,3 +392,10 @@ Yagi 5 el.	야기 5소자
 Yagi 6 el.	야기 6소자
 Grandezza {0} %	크기 {0} %
 Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	화면과 지도 글자의 크기, 80~150 %. YA-GT.ini에 저장됩니다.
+versione {0} scaricata e controllata (firma valida): pronta da installare	버전 {0} 다운로드 및 확인 완료 (서명 유효): 설치 준비됨
+il setup scaricato è cambiato: scartato	다운로드한 설치 파일이 바뀌었습니다: 폐기함
+installazione avviata: {0}	설치 시작: {0}
+il setup non è partito: {0}	설치 파일이 시작되지 않았습니다: {0}
+Installa adesso	지금 설치
+Più tardi	나중에
+È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	YA-GT 버전 {0} 준비 완료 (설치 파일을 다운로드하고 서명으로 확인함).\nYA-GT를 닫고 지금 설치할까요? 설정과 데이터는 유지됩니다.

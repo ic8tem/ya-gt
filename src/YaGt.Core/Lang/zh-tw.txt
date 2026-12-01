@@ -392,3 +392,10 @@ Yagi 5 el.	八木 5 單元
 Yagi 6 el.	八木 6 單元
 Grandezza {0} %	大小 {0} %
 Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	介面與地圖文字的大小，80% 至 150 %。儲存在 YA-GT.ini 中。
+versione {0} scaricata e controllata (firma valida): pronta da installare	版本 {0} 已下載並驗證（簽章有效）：可以安裝
+il setup scaricato è cambiato: scartato	下載的安裝程式已變更：已捨棄
+installazione avviata: {0}	已開始安裝：{0}
+il setup non è partito: {0}	安裝程式未能啟動：{0}
+Installa adesso	立即安裝
+Più tardi	稍後
+È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	YA-GT {0} 版已就緒（安裝程式已下載並經簽章驗證）。\n現在關閉 YA-GT 並安裝嗎？設定和資料會保留。

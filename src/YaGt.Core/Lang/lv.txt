@@ -392,3 +392,10 @@ Yagi 5 el.	Yagi 5 el.
 Yagi 6 el.	Yagi 6 el.
 Grandezza {0} %	Izmērs {0} %
 Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	Saskarnes un kartes tekstu izmērs, no 80 līdz 150 %. Tiek saglabāts YA-GT.ini.
+versione {0} scaricata e controllata (firma valida): pronta da installare	versija {0} lejupielādēta un pārbaudīta (derīgs paraksts): gatava instalēšanai
+il setup scaricato è cambiato: scartato	lejupielādētais instalētājs ir mainījies: atmests
+installazione avviata: {0}	instalēšana sākta: {0}
+il setup non è partito: {0}	instalētājs nepalaidās: {0}
+Installa adesso	Instalēt tagad
+Più tardi	Vēlāk
+È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	YA-GT versija {0} ir gatava (instalētājs lejupielādēts un pārbaudīts ar parakstu).\nAizvērt YA-GT un instalēt tagad? Iestatījumi un dati saglabājas.

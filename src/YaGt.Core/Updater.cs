@@ -17,6 +17,9 @@ namespace YaGt.Core;
 ///  - un file in uso non si sovrascrive ma si rinomina: il vecchio diventa "*.old", il nuovo prende il suo posto; la versione nuova parte al
 ///    prossimo avvio, che cancella i .old. Copia della versione precedente in Dati/aggiornamenti/precedente-x.y.z;
 ///  - non si toccano YA-GT.ini, CALL3.TXT (con le correzioni dal web dell'utente) e la cartella Dati;
+///  - dalla 1.2.1 su Windows (richiesta di IC8TEM del 01/12/2026: Avira bloccava come "ScoreExeDrop" il programma che si riscrive da
+///    solo) si scarica invece il setup (-setup.exe) con impronta e firma, si chiede se installare e lo si avvia in modo silenzioso
+///    nella stessa cartella; il setup chiude YA-GT, lo aggiorna e lo riapre. Su Linux resta la sostituzione dei file;
 ///  - spento nelle prove automatiche e quando la cartella del programma non è scrivibile.
 /// </summary>
 public static class Updater
@@ -33,6 +36,8 @@ public static class Updater
     /// <summary>Versione nuova installata: entra in funzione al prossimo avvio.</summary>
     public static event Action<string> Ready;
     public static bool Enabled = true;
+    /// <summary>Windows: setup della versione nuova scaricato e controllato (versione, percorso): l'interfaccia chiede se installarlo.</summary>
+    public static event Action<string, string> SetupReady;
 
     static Timer _timer;
     static Mutex _single;
@@ -55,6 +60,14 @@ public static class Updater
         try
         {
             foreach (var f in Directory.GetFiles(Settings.AppDir, "*.old", SearchOption.AllDirectories)) try { File.Delete(f); } catch { }
+            // setup gia' installati (versione non piu' nuova di questa): via
+            if (Directory.Exists(UpdDir))
+                foreach (var f in Directory.GetFiles(UpdDir, "YA-GT-*-setup.exe*"))
+                {
+                    var m = System.Text.RegularExpressions.Regex.Match(Path.GetFileName(f), @"YA-GT-(\d+\.\d+\.\d+)-");
+                    var cur = Ver(AppState.Version);
+                    if (m.Success && cur != null && Ver(m.Groups[1].Value) <= cur) try { File.Delete(f); } catch { }
+                }
             var done = Path.Combine(UpdDir, "applicato.txt");
             if (File.Exists(done)) { msg = File.ReadAllText(done).Trim(); File.Delete(done); }
         }
@@ -96,10 +109,10 @@ public static class Updater
         var p = "YA-GT-" + v.ToString(3) + "-";
         bool x86 = RuntimeInformation.ProcessArchitecture == Architecture.X86;
 #if NETFRAMEWORK
-        return p + (x86 ? "windows7-x86-portatile.zip" : "windows7-x64-portatile.zip");
+        return p + (x86 ? "windows7-x86-setup.exe" : "windows7-x64-setup.exe");
 #else
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            return RuntimeInformation.ProcessArchitecture == Architecture.X64 ? p + "windows-x64-portatile.zip" : null;
+            return RuntimeInformation.ProcessArchitecture == Architecture.X64 ? p + "windows-x64-setup.exe" : null;
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
         {
             if (RuntimeInformation.ProcessArchitecture == Architecture.X64) return p + "linux-x64.tar.gz";
@@ -182,6 +195,13 @@ public static class Updater
                 { Set(L.F("versione {0}: mancano impronta o firma del pacchetto, non si installa", latest.ToString(3))); return; }
                 Directory.CreateDirectory(UpdDir);
                 var pkg = Path.Combine(UpdDir, name);
+                bool setup = name.EndsWith("-setup.exe", StringComparison.OrdinalIgnoreCase);
+                if (setup && File.Exists(pkg) && File.Exists(pkg + ".ok"))
+                {
+                    // gia' scaricato e controllato in questa o in una sessione precedente: si richiede solo se installarlo
+                    Announce(latest.ToString(3), pkg);
+                    return;
+                }
                 Set(L.F("scarico la versione {0} ({1})", latest.ToString(3), name));
                 byte[] data;
                 using (var cts = new CancellationTokenSource(TimeSpan.FromMinutes(10)))
@@ -208,11 +228,46 @@ public static class Updater
                 var sig = await Compat.ReadString((await http.GetAsync(urlSig)).EnsureSuccessStatusCode().Content, CancellationToken.None);
                 if (!SignatureValid(data, sig)) { Set(L.F("versione {0}: FIRMA NON VALIDA, pacchetto scartato", latest.ToString(3))); return; }
                 File.WriteAllBytes(pkg, data);
+                if (setup)
+                {
+                    File.WriteAllText(pkg + ".ok", actual);
+                    Set(L.F("versione {0} scaricata e controllata (firma valida): pronta da installare", latest.ToString(3)));
+                    Announce(latest.ToString(3), pkg);
+                    return;
+                }
                 Install(pkg, current.ToString(3), latest.ToString(3));
             }
         }
         catch (Exception ex) { Set(L.F("controllo non riuscito: {0} (riprovo fra {1} minuti)", ex.Message, IntervalMinutes)); }
         finally { Interlocked.Exchange(ref _busy, 0); }
+    }
+
+    static void Announce(string ver, string pkg)
+    {
+        if (_announced == ver) return;
+        _announced = ver;
+        try { SetupReady?.Invoke(ver, pkg); } catch { }
+    }
+
+    /// <summary>
+    /// Avvia il setup gia' controllato, silenzioso e nella cartella del programma (dati e impostazioni restano); prima ricontrolla
+    /// l'impronta del file. Dopo la chiamata l'interfaccia chiude YA-GT: il setup lo riapre a fine installazione.
+    /// </summary>
+    public static bool RunSetup(string pkg)
+    {
+        try
+        {
+            string expected = File.ReadAllText(pkg + ".ok").Trim();
+            string actual;
+            using (var sha = SHA256.Create()) actual = Hex(sha.ComputeHash(File.ReadAllBytes(pkg)));
+            if (actual != expected) { Set(L.T("il setup scaricato è cambiato: scartato")); try { File.Delete(pkg); File.Delete(pkg + ".ok"); } catch { } return false; }
+            string dir = Settings.AppDir.TrimEnd('\\', '/');
+            var psi = new ProcessStartInfo(pkg, "/SILENT /SUPPRESSMSGBOXES /NORESTART /NOCANCEL /DIR=\"" + dir + "\"") { UseShellExecute = true };
+            Process.Start(psi);
+            Set(L.F("installazione avviata: {0}", Path.GetFileName(pkg)));
+            return true;
+        }
+        catch (Exception ex) { Set(L.F("il setup non è partito: {0}", ex.Message)); return false; }
     }
 
     static bool DoNotTouch(string rel)

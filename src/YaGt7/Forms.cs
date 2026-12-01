@@ -255,6 +255,20 @@ public sealed class MainForm : Form
             if (!string.IsNullOrEmpty(st.UpdateMessage)) _hover.Text = "YA-GT " + st.UpdateMessage;
         };
         st.UdpProblems += r => { try { BeginInvoke((Action)(() => { using (var f = new UdpCheckForm(st, r)) f.ShowDialog(this); })); } catch { } };
+        // Windows: setup della versione nuova scaricato e controllato con la firma: si chiede se installarlo subito
+        Updater.SetupReady += (v, pkg) =>
+        {
+            try
+            {
+                BeginInvoke((Action)(() =>
+                {
+                    if (MessageBox.Show(this, L.F("È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.", v),
+                            L.T("YA-GT — aggiornamento"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes && Updater.RunSetup(pkg))
+                        Close();
+                }));
+            }
+            catch { }
+        };
         Updater.Ready += v => { try { BeginInvoke((Action)(() => MessageBox.Show(this, L.F("È stata installata la versione {0} di YA-GT.\nEntra in funzione al prossimo avvio del programma.", v), L.T("YA-GT — aggiornamento"), MessageBoxButtons.OK, MessageBoxIcon.Information))); } catch { } };
     }
 

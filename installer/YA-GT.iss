@@ -42,6 +42,9 @@ UninstallDisplayIcon={app}\YA-GT.exe
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
+; YA-GT si chiude da solo prima di lanciare il setup; se fosse ancora aperto, il setup lo chiude e lo riapre
+CloseApplications=force
+RestartApplications=no
 
 [Languages]
 Name: "italian"; MessagesFile: "compiler:Languages\Italian.isl"
@@ -53,6 +56,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [InstallDelete]
 ; librerie della versione precedente (anche se era per un altro Windows): si rimettono da capo; dati e impostazioni restano
 Type: files; Name: "{app}\*.dll"
+; dati VOACAP messi per errore in una DLL satellite dalla 1.2.0
+Type: filesandordirs; Name: "{app}\bin"
 
 [Files]
 ; programma: aggiornati a ogni installazione
@@ -66,6 +71,8 @@ Name: "{userdesktop}\YA-GT"; Filename: "{app}\YA-GT.exe"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\YA-GT.exe"; Description: "{cm:LaunchProgram,YA-GT}"; Flags: nowait postinstall skipifsilent
+; aggiornamento automatico (setup lanciato da YA-GT in modo silenzioso): a fine installazione si riapre il programma
+Filename: "{app}\YA-GT.exe"; Flags: nowait; Check: WizardSilent
 
 #if Flavor == "windows7"
 [Code]

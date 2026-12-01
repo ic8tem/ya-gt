@@ -125,7 +125,7 @@ Stile di YA-NEC: carattere **Inter** (incluso nel programma, anche nella version
 
 ## Aggiornamento automatico
 
-Come YA-NEC, YA-GT controlla ogni 3 minuti se su GitHub c'è una versione nuova; se c'è, scarica il pacchetto portatile della tua piattaforma, ne controlla l'impronta SHA-256 e la firma digitale e lo installa: la versione nuova parte al prossimo avvio. Non vengono mai toccati `YA-GT.ini`, `CALL3.TXT` e la cartella `Dati`; la versione precedente resta in `Dati/aggiornamenti`. Si spegne in *Impostazioni*.
+Come YA-NEC, YA-GT controlla ogni 3 minuti se su GitHub c'è una versione nuova; se c'è, scarica il pacchetto della tua piattaforma e ne controlla l'impronta SHA-256 e la firma digitale. Su Windows è il setup: YA-GT chiede se installarlo, si chiude, il setup gira in silenzio nella stessa cartella e riapre YA-GT (dalla 1.2.1; il programma non sostituisce più da sé il proprio eseguibile, cosa che alcuni antivirus come Avira bloccavano). Su Linux è il pacchetto portatile, che si installa da sé e parte al prossimo avvio. Non vengono mai toccati `YA-GT.ini`, `CALL3.TXT` e la cartella `Dati`; la versione precedente resta in `Dati/aggiornamenti`. Si spegne in *Impostazioni*.
 
 ## Installazione
 

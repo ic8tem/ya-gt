@@ -392,3 +392,10 @@ Yagi 5 el.	Yagi 5 el.
 Yagi 6 el.	Yagi 6 el.
 Grandezza {0} %	Laki {0} %
 Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	Laki ng interface at ng mga teksto sa mapa, mula 80 hanggang 150 %. Naka-save sa YA-GT.ini.
+versione {0} scaricata e controllata (firma valida): pronta da installare	na-download at nasuri ang bersyon {0} (wastong pirma): handa nang i-install
+il setup scaricato è cambiato: scartato	nagbago ang na-download na setup: itinapon
+installazione avviata: {0}	nagsimula ang pag-install: {0}
+il setup non è partito: {0}	hindi tumakbo ang setup: {0}
+Installa adesso	I-install ngayon
+Più tardi	Mamaya
+È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	Handa na ang bersyon {0} ng YA-GT (na-download ang setup at nasuri gamit ang pirma).\nIsara ang YA-GT at i-install ngayon? Mananatili ang mga setting at data.

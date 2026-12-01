@@ -392,3 +392,10 @@ Yagi 5 el.	ยากิ 5 อิลิเมนต์
 Yagi 6 el.	ยากิ 6 อิลิเมนต์
 Grandezza {0} %	ขนาด {0} %
 Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	ขนาดของหน้าจอและข้อความบนแผนที่ ตั้งแต่ 80 ถึง 150 % บันทึกไว้ใน YA-GT.ini
+versione {0} scaricata e controllata (firma valida): pronta da installare	ดาวน์โหลดและตรวจสอบเวอร์ชัน {0} แล้ว (ลายเซ็นถูกต้อง): พร้อมติดตั้ง
+il setup scaricato è cambiato: scartato	ไฟล์ติดตั้งที่ดาวน์โหลดเปลี่ยนไป: ทิ้งแล้ว
+installazione avviata: {0}	เริ่มการติดตั้ง: {0}
+il setup non è partito: {0}	ไฟล์ติดตั้งไม่เริ่มทำงาน: {0}
+Installa adesso	ติดตั้งเดี๋ยวนี้
+Più tardi	ภายหลัง
+È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	YA-GT เวอร์ชัน {0} พร้อมแล้ว (ดาวน์โหลดไฟล์ติดตั้งและตรวจสอบด้วยลายเซ็นแล้ว)\nปิด YA-GT และติดตั้งเดี๋ยวนี้หรือไม่? การตั้งค่าและข้อมูลยังคงอยู่

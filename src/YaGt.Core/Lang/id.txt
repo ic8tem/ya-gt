@@ -392,3 +392,10 @@ Yagi 5 el.	Yagi 5 el.
 Yagi 6 el.	Yagi 6 el.
 Grandezza {0} %	Ukuran {0} %
 Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	Ukuran antarmuka dan teks peta, dari 80 sampai 150 %. Disimpan di YA-GT.ini.
+versione {0} scaricata e controllata (firma valida): pronta da installare	versi {0} diunduh dan diperiksa (tanda tangan sah): siap dipasang
+il setup scaricato è cambiato: scartato	berkas setup yang diunduh berubah: dibuang
+installazione avviata: {0}	pemasangan dimulai: {0}
+il setup non è partito: {0}	berkas setup tidak berjalan: {0}
+Installa adesso	Pasang sekarang
+Più tardi	Nanti
+È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	YA-GT versi {0} siap (setup diunduh dan diperiksa dengan tanda tangan).\nTutup YA-GT dan pasang sekarang? Pengaturan dan data tetap ada.

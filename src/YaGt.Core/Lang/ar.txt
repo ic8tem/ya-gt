@@ -392,3 +392,10 @@ Yagi 5 el.	ياغي 5 عناصر
 Yagi 6 el.	ياغي 6 عناصر
 Grandezza {0} %	الحجم {0} %
 Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	حجم الواجهة ونصوص الخريطة، من 80 إلى 150 %. يُحفظ في YA-GT.ini.
+versione {0} scaricata e controllata (firma valida): pronta da installare	تم تنزيل الإصدار {0} والتحقق منه (توقيع صالح): جاهز للتثبيت
+il setup scaricato è cambiato: scartato	برنامج الإعداد الذي تم تنزيله تغيّر: تم تجاهله
+installazione avviata: {0}	بدأ التثبيت: {0}
+il setup non è partito: {0}	لم يبدأ برنامج الإعداد: {0}
+Installa adesso	ثبّت الآن
+Più tardi	لاحقًا
+È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	الإصدار {0} من YA-GT جاهز (تم تنزيل برنامج الإعداد والتحقق منه بالتوقيع).\nهل أغلق YA-GT وأثبّته الآن؟ تبقى الإعدادات والبيانات.

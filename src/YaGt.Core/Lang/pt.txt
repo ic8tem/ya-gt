@@ -392,3 +392,10 @@ Yagi 5 el.	Yagi 5 el.
 Yagi 6 el.	Yagi 6 el.
 Grandezza {0} %	Tamanho {0} %
 Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	Tamanho da interface e dos textos do mapa, de 80 a 150 %. Guardado em YA-GT.ini.
+versione {0} scaricata e controllata (firma valida): pronta da installare	versão {0} transferida e verificada (assinatura válida): pronta a instalar
+il setup scaricato è cambiato: scartato	o instalador transferido mudou: descartado
+installazione avviata: {0}	instalação iniciada: {0}
+il setup non è partito: {0}	o instalador não arrancou: {0}
+Installa adesso	Instalar agora
+Più tardi	Mais tarde
+È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	A versão {0} do YA-GT está pronta (instalador transferido e verificado com a assinatura).\nFechar o YA-GT e instalá-la agora? Definições e dados mantêm-se.

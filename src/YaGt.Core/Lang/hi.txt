@@ -392,3 +392,10 @@ Yagi 5 el.	यागी 5 तत्व
 Yagi 6 el.	यागी 6 तत्व
 Grandezza {0} %	आकार {0} %
 Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	इंटरफ़ेस और मानचित्र के लेखों का आकार, 80 से 150 % तक। YA-GT.ini में सहेजा जाता है।
+versione {0} scaricata e controllata (firma valida): pronta da installare	संस्करण {0} डाउनलोड और जाँचा गया (मान्य हस्ताक्षर): इंस्टॉल के लिए तैयार
+il setup scaricato è cambiato: scartato	डाउनलोड किया गया सेटअप बदल गया है: रद्द
+installazione avviata: {0}	इंस्टॉलेशन शुरू: {0}
+il setup non è partito: {0}	सेटअप शुरू नहीं हुआ: {0}
+Installa adesso	अभी इंस्टॉल करें
+Più tardi	बाद में
+È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	YA-GT का संस्करण {0} तैयार है (सेटअप डाउनलोड और हस्ताक्षर से जाँचा गया)।\nYA-GT बंद करके अभी इंस्टॉल करूँ? सेटिंग्स और डेटा बने रहते हैं।

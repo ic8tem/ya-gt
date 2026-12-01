@@ -92,6 +92,28 @@ public sealed class MainWindow : Window
             };
             w.ShowDialog(this);
         });
+        // Windows: setup della versione nuova scaricato e controllato con la firma: si chiede se installarlo subito
+        Updater.SetupReady += (v, pkg) => Dispatcher.UIThread.Post(() =>
+        {
+            var w = new Window
+            {
+                Title = L.T("YA-GT — aggiornamento"), Width = 460, Height = 190, CanResize = false, Icon = Ui.WindowIcon(),
+                WindowStartupLocation = WindowStartupLocation.CenterOwner, Background = Ui.B(Ui.Th.Page),
+            };
+            var yes = Ui.Button("Installa adesso", () =>
+            {
+                w.Close();
+                if (Updater.RunSetup(pkg)) Close();
+            }, true);
+            var no = Ui.Button("Più tardi", () => w.Close());
+            var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { no, yes } };
+            var msg = Ui.Label(L.F("È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).
+Chiudo YA-GT e la installo adesso? Impostazioni e dati restano.", v), 13);
+            msg.TextWrapping = TextWrapping.Wrap;
+            w.Content = new StackPanel { Margin = new Thickness(16), Spacing = 12, Children = { msg, row } };
+            Ui.Translate(w);
+            w.ShowDialog(this);
+        });
         Ui.Translate(this);
         StartTour();
     }
