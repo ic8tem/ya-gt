@@ -28,6 +28,7 @@ public sealed class App : Application
 {
     public override void Initialize()
     {
+        Name = "YA-GT";   // nome nel menu dell'applicazione sul Mac
         Styles.Add(new FluentTheme());
         RequestedThemeVariant = Avalonia.Styling.ThemeVariant.Light;
     }
