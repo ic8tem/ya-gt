@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.ic8tem.YA_GT</id>
+  <name>YA-GT</name>
+  <summary>Spot map of a callsign with VOACAP propagation</summary>
+  <summary xml:lang="it">Mappa degli spot di un nominativo con la propagazione VOACAP</summary>
+  <developer id="io.github.ic8tem">
+    <name>Costantino Cerrotta IC8TEM</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <description>
+    <p>Layered map of who hears you and who you hear (PSKReporter, Reverse Beacon Network, DX clusters), with greyline,
+    KC2G MUF maps, NOAA aurora, LoTW confirmed grids, your QLog log and the decodes of WSJT-X, JTDX or MSHV over UDP.
+    The Propagation tab forecasts the path to any station with a C# port of DVOACAP, ready-made antennas and the real terrain.</p>
+    <p xml:lang="it">Mappa a livelli di chi ti ascolta e di chi ascolti (PSKReporter, Reverse Beacon Network, DX cluster), con
+    greyline, mappe MUF di KC2G, aurora NOAA, quadrati confermati su LoTW, il log di QLog e le decodifiche di WSJT-X, JTDX o
+    MSHV via UDP. La linguetta Propagazione prevede il percorso verso qualunque stazione con il port in C# di DVOACAP,
+    antenne pronte e il terreno vero.</p>
+  </description>
+  <launchable type="desktop-id">io.github.ic8tem.YA_GT.desktop</launchable>
+  <url type="homepage">https://github.com/ic8tem/ya-gt</url>
+  <url type="bugtracker">https://github.com/ic8tem/ya-gt/issues</url>
+  <url type="donation">https://ko-fi.com/ic8tem</url>
+  <categories><category>HamRadio</category><category>Network</category></categories>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@VER@" date="@DATE@"/>
+  </releases>
+</component>

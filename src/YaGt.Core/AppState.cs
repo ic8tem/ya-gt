@@ -340,7 +340,7 @@ public sealed class AppState
         {
             try
             {
-                var dirs = new[] { Settings.AppDir, Settings.DataDir, Directory.GetCurrentDirectory() };
+                var dirs = new[] { Settings.HomeDir, Settings.AppDir, Settings.DataDir, Directory.GetCurrentDirectory() }.Distinct().ToArray();
                 CallDb.Load(dirs.Select(d => Path.Combine(d, "CALL3.TXT")));
                 Cty.Load(dirs.Select(d => Path.Combine(d, "cty.dat")).FirstOrDefault(File.Exists) ?? "");
                 G7Lookup.Found = (c, l) => CallDb.Learn(c, l);

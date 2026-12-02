@@ -24,18 +24,70 @@ public sealed class Settings
         }
     }
 
+    /// <summary>YA-GT gira nel Flatpak (programma in /app, sola lettura).</summary>
+    public static bool Flatpak => !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("FLATPAK_ID"));
+
+    static string _home;
+
+    /// <summary>
+    /// Cartella di YA-GT.ini, CALL3.TXT aggiornato e Dati: accanto al programma; sul Mac accanto a YA-GT.app (di solito ~/YA-GT);
+    /// nel Flatpak la cartella dati dell'applicazione (~/.var/app/io.github.ic8tem.YA_GT/data/YA-GT). Mai AppData.
+    /// </summary>
+    public static string HomeDir
+    {
+        get
+        {
+            if (_home != null) return _home;
+            string d = AppDir;
+            try
+            {
+                string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+                if (Flatpak)
+                {
+                    var xdg = Environment.GetEnvironmentVariable("XDG_DATA_HOME");
+                    if (string.IsNullOrEmpty(xdg)) xdg = Path.Combine(home, ".local", "share");
+                    d = Path.Combine(xdg, "YA-GT");
+                }
+                else if (System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(System.Runtime.InteropServices.OSPlatform.OSX))
+                {
+                    var di = new DirectoryInfo(AppDir);
+                    if (di.Name == "MacOS" && di.Parent != null && di.Parent.Name == "Contents" && di.Parent.Parent != null &&
+                        di.Parent.Parent.Name.EndsWith(".app", StringComparison.OrdinalIgnoreCase) && di.Parent.Parent.Parent != null)
+                    {
+                        d = di.Parent.Parent.Parent.FullName;
+                        if (!CanWrite(d)) d = Path.Combine(home, "YA-GT");
+                    }
+                }
+                Directory.CreateDirectory(d);
+            }
+            catch { d = AppDir; }
+            return _home = d;
+        }
+    }
+
+    static bool CanWrite(string dir)
+    {
+        try
+        {
+            var t = Path.Combine(dir, ".prova_scrittura_" + System.Diagnostics.Process.GetCurrentProcess().Id);
+            File.WriteAllText(t, ""); File.Delete(t);
+            return true;
+        }
+        catch { return false; }
+    }
+
     /// <summary>Cartella "Dati" accanto al programma (report LoTW, copie dei dati scaricati).</summary>
     public static string DataDir
     {
         get
         {
-            var d = Path.Combine(AppDir, "Dati");
+            var d = Path.Combine(HomeDir, "Dati");
             try { Directory.CreateDirectory(d); } catch { }
             return d;
         }
     }
 
-    public Settings() : this(AppDir) { }
+    public Settings() : this(HomeDir) { }
 
     public Settings(string dir)
     {
@@ -88,7 +140,7 @@ public static class ErrorLog
 {
     public static void Fatal(Exception ex)
     {
-        try { File.AppendAllText(Path.Combine(Settings.AppDir, "errore-avvio.txt"), DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "  " + ex + "\r\n\r\n"); } catch { }
+        try { File.AppendAllText(Path.Combine(Settings.HomeDir, "errore-avvio.txt"), DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "  " + ex + "\r\n\r\n"); } catch { }
     }
 
     public static void Write(string what, Exception ex)

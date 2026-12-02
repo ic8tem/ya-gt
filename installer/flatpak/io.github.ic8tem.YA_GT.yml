@@ -1,0 +1,27 @@
+# YA-GT come Flatpak (pacchetto .flatpak nella Release). Il programma compilato (linux-x64, autosufficiente)
+# viene messo in build/YA-GT dalla compilazione su GitHub prima di flatpak-builder.
+app-id: io.github.ic8tem.YA_GT
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+command: ya-gt
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=x11
+  - --device=dri
+  # QLog e gli altri log della stazione stanno nella cartella personale
+  - --filesystem=home
+modules:
+  - name: ya-gt
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/lib/ya-gt && cp -R YA-GT/. /app/lib/ya-gt/
+      - chmod +x /app/lib/ya-gt/YA-GT
+      - install -Dm755 ya-gt.sh /app/bin/ya-gt
+      - install -Dm644 io.github.ic8tem.YA_GT.desktop /app/share/applications/io.github.ic8tem.YA_GT.desktop
+      - install -Dm644 ya-gt-256.png /app/share/icons/hicolor/256x256/apps/io.github.ic8tem.YA_GT.png
+      - install -Dm644 io.github.ic8tem.YA_GT.metainfo.xml /app/share/metainfo/io.github.ic8tem.YA_GT.metainfo.xml
+    sources:
+      - type: dir
+        path: build

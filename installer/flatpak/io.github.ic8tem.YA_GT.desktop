@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=YA-GT
+Comment=Map of who hears you and who you hear (PSKReporter, RBN, DX cluster), LoTW, VOACAP propagation
+Comment[it]=Mappa di chi ti ascolta e di chi ascolti (PSKReporter, RBN, DX cluster), LoTW, propagazione VOACAP
+Exec=ya-gt
+Icon=io.github.ic8tem.YA_GT
+Terminal=false
+Categories=HamRadio;Network;Utility;

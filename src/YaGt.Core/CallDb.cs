@@ -36,7 +36,8 @@ public sealed class CallDb
     public string PathUsed { get; private set; } = "";
     public string Error { get; private set; } = "";
     /// <summary>Dove si scrive: il CALL3.TXT caricato o, se non c'era, quello accanto al programma.</summary>
-    public string TargetPath => PathUsed != "" ? PathUsed : Path.Combine(Settings.AppDir, "CALL3.TXT");
+    public string TargetPath => PathUsed != "" && (Settings.HomeDir == Settings.AppDir || !PathUsed.StartsWith(Settings.AppDir, StringComparison.Ordinal))
+        ? PathUsed : Path.Combine(Settings.HomeDir, "CALL3.TXT");
 
     public int Count { get { lock (_lock) return _map.Count + _manual.Count + _cluster.Count; } }
     public int ManualCount { get { lock (_lock) return _manual.Count; } }

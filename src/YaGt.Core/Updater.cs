@@ -92,7 +92,7 @@ public static class Updater
     {
         if (InTest) { Set(L.T("spento durante le prove automatiche")); return; }
         if (!Enabled) { Set(L.T("spento nelle Impostazioni")); return; }
-        if (!Writable()) { Set(L.T("spento: la cartella del programma non è scrivibile (aggiornare a mano)")); return; }
+        if (PackageName(new Version(9, 9, 9)) != null && !Writable()) { Set(L.T("spento: la cartella del programma non è scrivibile (aggiornare a mano)")); return; }
         try
         {
             _single = new Mutex(true, "YA-GT-aggiornamento", out bool first);
@@ -113,7 +113,7 @@ public static class Updater
 #else
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
             return RuntimeInformation.ProcessArchitecture == Architecture.X64 ? p + "windows-x64-setup.exe" : null;
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+        if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux) && !Settings.Flatpak)
         {
             if (RuntimeInformation.ProcessArchitecture == Architecture.X64) return p + "linux-x64.tar.gz";
             if (RuntimeInformation.ProcessArchitecture == Architecture.Arm64) return p + "linux-arm64.tar.gz";
