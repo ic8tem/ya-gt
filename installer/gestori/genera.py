@@ -12,15 +12,15 @@ zipw = 'YA-GT-%s-windows-x64-portatile.zip' % ver
 desc = ('Layered map of who hears you and who you hear (PSKReporter, RBN, DX clusters), greyline, KC2G MUF, NOAA aurora, '
         'LoTW grids, QLog and UDP decodes, with a VOACAP propagation tab. By Costantino Cerrotta IC8TEM.')
 # --- winget (manifest 1.6, tre file); YA-GT per Windows 7 resta fuori: winget non esiste su Windows 7
-w = os.path.join(out, 'winget', 'manifests', 'i', 'IC8TEM', 'YA-GT', ver); os.makedirs(w, exist_ok=True)
-open(os.path.join(w, 'IC8TEM.YA-GT.yaml'), 'w').write(
-    'PackageIdentifier: IC8TEM.YA-GT\nPackageVersion: %s\nDefaultLocale: en-US\nManifestType: version\nManifestVersion: 1.6.0\n' % ver)
-open(os.path.join(w, 'IC8TEM.YA-GT.installer.yaml'), 'w').write(
-    'PackageIdentifier: IC8TEM.YA-GT\nPackageVersion: %s\nInstallerType: inno\nScope: user\nInstallModes:\n  - interactive\n  - silent\n'
+w = os.path.join(out, 'winget', 'manifests', 'i', 'ic8tem', 'YA-GT', ver); os.makedirs(w, exist_ok=True)
+open(os.path.join(w, 'ic8tem.YA-GT.yaml'), 'w').write(
+    'PackageIdentifier: ic8tem.YA-GT\nPackageVersion: %s\nDefaultLocale: en-US\nManifestType: version\nManifestVersion: 1.6.0\n' % ver)
+open(os.path.join(w, 'ic8tem.YA-GT.installer.yaml'), 'w').write(
+    'PackageIdentifier: ic8tem.YA-GT\nPackageVersion: %s\nInstallerType: inno\nScope: user\nInstallModes:\n  - interactive\n  - silent\n'
     'UpgradeBehavior: install\nMinimumOSVersion: 10.0.0.0\nInstallers:\n  - Architecture: x64\n    InstallerUrl: %s%s\n    InstallerSha256: %s\n'
     'ManifestType: installer\nManifestVersion: 1.6.0\n' % (ver, R, setup, sha(setup)))
-open(os.path.join(w, 'IC8TEM.YA-GT.locale.en-US.yaml'), 'w').write(
-    'PackageIdentifier: IC8TEM.YA-GT\nPackageVersion: %s\nPackageLocale: en-US\nPublisher: Costantino Cerrotta IC8TEM\n'
+open(os.path.join(w, 'ic8tem.YA-GT.locale.en-US.yaml'), 'w').write(
+    'PackageIdentifier: ic8tem.YA-GT\nPackageVersion: %s\nPackageLocale: en-US\nPublisher: ic8tem\nAuthor: Costantino Cerrotta IC8TEM\n'
     'PublisherUrl: https://github.com/ic8tem\nPackageName: YA-GT\nPackageUrl: https://github.com/ic8tem/ya-gt\nLicense: GPL-3.0\n'
     'LicenseUrl: https://github.com/ic8tem/ya-gt/blob/main/LICENSE\nShortDescription: Spot map of a callsign with VOACAP propagation\n'
     'Description: %s\nTags:\n  - ham-radio\n  - pskreporter\n  - ft8\n  - propagation\n  - voacap\nManifestType: defaultLocale\nManifestVersion: 1.6.0\n' % (ver, desc))
