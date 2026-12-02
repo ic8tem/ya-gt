@@ -1,0 +1,46 @@
+# Tabelle dei guadagni delle antenne di VOACAP (itshfbc/antennas di voacapl): si calcolano con le routine d'antenna di voacapl
+# stesso e finiscono nel ramo dati-antenne-voacap (file voacap-antenne.gz da mettere in src/YaGt.Core/Assets).
+name: Antenne di VOACAP
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths: [ 'tools/antenne-voacap/**', '.github/workflows/antenne-voacap.yml' ]
+
+permissions:
+  contents: write
+
+jobs:
+  tabelle:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: voacapl
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq gfortran autoconf automake > /dev/null
+          git clone --depth 1 https://github.com/jawatson/voacapl.git $RUNNER_TEMP/voacapl
+          cd $RUNNER_TEMP/voacapl
+          ./configure > /dev/null
+          make -j4 > make.log 2>&1 || { tail -40 make.log; exit 1; }
+      - name: Programma "tabella"
+        run: |
+          V=$RUNNER_TEMP/voacapl/src
+          OBJ=$(ls $V/voacapw/*.o | grep -v '/voacapw.o$')
+          gfortran -O1 -w -fno-sign-zero -I $V/modules -I $V/voacapw tools/antenne-voacap/tabella.f90 $OBJ \
+            $V/hfmufesw/libhfmufesw.a $V/voa_lib/libvoa.a $V/wp10dwin/libwp10dwin.a $V/modules/libmodules.a -o $RUNNER_TEMP/tabella
+      - name: Tabelle
+        run: |
+          R=$RUNNER_TEMP/itshfbc
+          cp -r $RUNNER_TEMP/voacapl/itshfbc $R
+          mkdir -p $R/run
+          python3 tools/antenne-voacap/genera.py $R $RUNNER_TEMP/tabella $RUNNER_TEMP/voacap-antenne.gz | tee $RUNNER_TEMP/elenco.txt
+      - name: Ramo dati-antenne-voacap
+        run: |
+          git config user.name "IC8TEM"; git config user.email "ic8tem@users.noreply.github.com"
+          git checkout --orphan dati-antenne-voacap
+          git rm -rf --cached . > /dev/null
+          mkdir -p out && cp $RUNNER_TEMP/voacap-antenne.gz $RUNNER_TEMP/elenco.txt out/
+          git add -f out
+          git commit -m "tabelle delle antenne di VOACAP ($GITHUB_SHA)"
+          git push -f origin dati-antenne-voacap
