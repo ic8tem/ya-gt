@@ -16,19 +16,12 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: voacapl
+      - name: voacapl e programma "tabella"
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq gfortran autoconf automake > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq gfortran > /dev/null
           git clone --depth 1 https://github.com/jawatson/voacapl.git $RUNNER_TEMP/voacapl
-          cd $RUNNER_TEMP/voacapl
-          ./configure > /dev/null
-          make -j4 > make.log 2>&1 || { tail -40 make.log; exit 1; }
-      - name: Programma "tabella"
-        run: |
-          V=$RUNNER_TEMP/voacapl/src
-          OBJ=$(ls $V/voacapw/*.o | grep -v '/voacapw.o$')
-          gfortran -O1 -w -fno-sign-zero -I $V/modules -I $V/voacapw tools/antenne-voacap/tabella.f90 $OBJ \
-            $V/hfmufesw/libhfmufesw.a $V/voa_lib/libvoa.a $V/wp10dwin/libwp10dwin.a $V/modules/libmodules.a -o $RUNNER_TEMP/tabella
+          python3 tools/antenne-voacap/compila.py $RUNNER_TEMP/voacapl/src tools/antenne-voacap/tabella.f90 $RUNNER_TEMP/b
+          cp $RUNNER_TEMP/b/tabella $RUNNER_TEMP/tabella
       - name: Tabelle
         run: |
           R=$RUNNER_TEMP/itshfbc
