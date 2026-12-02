@@ -21,6 +21,8 @@ public sealed class PskMqtt
     public bool Wanted { get; private set; }
     public string LastError = "";
     public long Reports;
+    /// <summary>Ora (UTC) dell'ultimo dato ricevuto e dell'ultimo collegamento riuscito.</summary>
+    public DateTime LastData, LastConnect;
 
     public event Action StateChanged;
     public event Action<SpotItem> Spot;
@@ -57,6 +59,14 @@ public sealed class PskMqtt
         StateChanged?.Invoke();
     }
 
+    /// <summary>Pulsante Riconnetti: chiude e riapre il collegamento subito.</summary>
+    public void Reconnect()
+    {
+        if (!Wanted) return;
+        Disconnect();
+        Connect();
+    }
+
     async Task Run(CancellationToken ct)
     {
         var factory = new MqttFactory();
@@ -78,7 +88,7 @@ public sealed class PskMqtt
                     .WithClientId("YA-GT-" + Guid.NewGuid().ToString("N").Substring(0, 8))
                     .WithCleanSession();
                 await client.ConnectAsync(ob.Build(), ct);
-                Connected = true; LastError = "";
+                Connected = true; LastError = ""; LastConnect = DateTime.UtcNow;
                 StateChanged?.Invoke();
                 foreach (var t in new[] { $"pskr/filter/v2/+/+/{T(MyCall)}/#", $"pskr/filter/v2/+/+/+/{T(MyCall)}/#" })
                     await client.SubscribeAsync(factory.CreateSubscribeOptionsBuilder().WithTopicFilter(f => f.WithTopic(t)).Build(), ct);
@@ -92,7 +102,7 @@ public sealed class PskMqtt
             StateChanged?.Invoke();
             try { client.Dispose(); } catch { }
             if (ct.IsCancellationRequested || !Wanted) return;
-            try { await Task.Delay(15000, ct); } catch { return; }
+            try { await Task.Delay(5000, ct); } catch { return; }   // base comune IC8TEM (V5): riconnessione ogni 5 s
         }
     }
 
@@ -143,6 +153,7 @@ public sealed class PskMqtt
         else if (s.Rx == me || ClusterParser.SkimmerBase(s.Rx) == me) s.Dir = SpotDir.IHeard;
         else return;
         Interlocked.Increment(ref Reports);
+        LastData = DateTime.UtcNow;
         Spot?.Invoke(s);
     }
 

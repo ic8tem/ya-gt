@@ -430,3 +430,21 @@ Mare	Laut
 Suolo buono	Tanah baik
 Suolo medio	Tanah sedang
 Suolo scarso	Tanah buruk
+ultimo dato {0}	data terakhir {0}
+Copertura VOACAP: calcolo in corso…	Cakupan VOACAP: sedang dihitung…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	Cakupan VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR prakiraan di tempat yang mencapai {5} dB
+antenna di VOACAP	antena VOACAP
+antenna di VOACAP non scelta	antena VOACAP belum dipilih
+Previsti aperti	Diprakirakan terbuka
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	Model menyatakan terbuka {0} dari {1} spot ({2:0}%); galat mutlak rata-rata {3:0.0} dB. Setiap jam angkanya masuk ke Dati/verifica-previsione.csv.
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	versi pengembangan: pemeriksaan otomatis mati (bisa diperiksa manual)
+controllo non riuscito: {0}	pemeriksaan gagal: {0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub tidak menjawab ({0}): coba lagi pukul {1}
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Membuka lagi seketika sambungan ke PSKReporter, RBN dan klaster (mereka juga mencoba sendiri setiap 5 detik)
+Copertura VOACAP (banda in alto, ora attuale)	Cakupan VOACAP (band di atas, jam sekarang)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR prakiraan VOACAP dari stasiun saya ke seluruh dunia (atau ke saya, jika di tab Propagasi saya yang menerima), dengan pengaturan tab Propagasi: mode, daya, antena, derau. Warna seperti gelembung; tanpa warna di tempat SNR yang diperlukan tidak tercapai. Band: yang dipilih di atas (20 m jika semua).
+Antenne di VOACAP…	Antena VOACAP…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Antena yang menyertai VOACAP (folder default dan samples di itshfbc/antennas): tirai CCIR, rombik, log-periodik, vertikal, dipol, Yagi… dihitung dengan rutin voacapl untuk setiap MHz dari 2 sampai 30
+scegli l'antenna di VOACAP	pilih antena VOACAP
+Antenna di VOACAP	Antena VOACAP
+Riconnetti	Sambung ulang

@@ -135,7 +135,7 @@ public sealed class MapRenderer
         }
 
         // --- 2. raster: notte (greyline) e aurora
-        if (st.LayerGreyline || st.LayerAurora && st.Aurora.Valid) DrawRaster(g, st, th, f.Utc);
+        if (st.LayerGreyline || st.LayerAurora && st.Aurora.Valid || st.LayerCoverage && st.Coverage != null) DrawRaster(g, st, th, f.Utc);
 
         // --- 3. KC2G
         if (st.LayerKc2g) DrawKc2g(g, st, th, offs);
@@ -252,13 +252,16 @@ public sealed class MapRenderer
         const int step = 3;
         int w = Math.Max(1, (int)Math.Ceiling(Proj.Width / step)), h = Math.Max(1, (int)Math.Ceiling(Proj.Height / step));
         var key = string.Join("|", Proj.Kind, Proj.Home.Lat, Proj.Home.Lon, Proj.ViewCx.ToString("R", CultureInfo.InvariantCulture), Proj.ViewCy.ToString("R", CultureInfo.InvariantCulture),
-            Proj.Scale.ToString("R", CultureInfo.InvariantCulture), w, h, st.LayerGreyline, st.LayerAurora, st.Aurora.Version, st.AuroraAlpha, utc.ToString("yyyyMMddHHmm"), th.Key);
+            Proj.Scale.ToString("R", CultureInfo.InvariantCulture), w, h, st.LayerGreyline, st.LayerAurora, st.Aurora.Version, st.AuroraAlpha, utc.ToString("yyyyMMddHHmm"), th.Key,
+            st.LayerCoverage, st.Coverage?.Version ?? 0, st.CoverageAlpha);
         if (key != _rasterKey || _raster == null)
         {
             var sub = Sun.Subsolar(utc);
             var px = new uint[w * h];
             uint night = th.Night & 0x00FFFFFF;
             double aMax = st.AuroraAlpha / 100.0;
+            var cov = st.LayerCoverage ? st.Coverage : null;
+            double cMax = st.CoverageAlpha / 100.0;
             Parallel.For(0, h, y =>
             {
                 for (int x = 0; x < w; x++)
@@ -266,13 +269,28 @@ public sealed class MapRenderer
                     Proj.ToWorld(x * step + step / 2.0, y * step + step / 2.0, out var wx, out var wy);
                     if (!Proj.Inverse(wx, wy, out var lat, out var lon)) continue;
                     double a = 0; uint col = night; double r = 0, gg = 0, b = 0;
+                    if (cov != null)
+                    {
+                        // copertura VOACAP: colore dell'SNR previsto (come i fumetti) dove si arriva al SNR richiesto
+                        var (snr, rel) = cov.At(lat, lon);
+                        if (!double.IsNaN(snr) && !double.IsNaN(rel) && rel >= 0.1 && snr >= cov.ReqSnr - 3)
+                        {
+                            uint cc = SnrColor(snr);
+                            r = (cc >> 16) & 255; gg = (cc >> 8) & 255; b = cc & 255;
+                            a = cMax * Math.Min(1.0, 0.25 + 0.75 * rel);
+                        }
+                    }
                     if (st.LayerGreyline)
                     {
                         double el = Sun.Elevation(sub, lat, lon);
                         if (el < 0.0)
                         {
-                            a = 0.16 + 0.30 * Math.Min(1.0, -el / 18.0);
-                            r = (night >> 16) & 255; gg = (night >> 8) & 255; b = night & 255;
+                            // la notte sopra la copertura
+                            double na = 0.16 + 0.30 * Math.Min(1.0, -el / 18.0);
+                            double nr = (night >> 16) & 255, ng = (night >> 8) & 255, nb = night & 255;
+                            double ta = na + a * (1 - na);
+                            if (ta > 0) { r = (nr * na + r * a * (1 - na)) / ta; gg = (ng * na + gg * a * (1 - na)) / ta; b = (nb * na + b * a * (1 - na)) / ta; }
+                            a = ta;
                         }
                     }
                     if (st.LayerAurora && st.Aurora.Valid)
@@ -731,6 +749,10 @@ public sealed class MapRenderer
 
     // ------------------------------------------------------------------ legenda
 
+    /// <summary>Colore dell'SNR come nei fumetti e nella legenda.</summary>
+    public static uint SnrColor(double snr) =>
+        snr >= 0 ? 0xFFD62839 : snr >= -6 ? 0xFFF08A3C : snr >= -12 ? 0xFFE8D24A : snr >= -17 ? 0xFF5BC07A : snr >= -21 ? 0xFF27A08A : 0xFF3B82C4;
+
     void DrawLegend(ICanvas g, AppState st, Theme th, double width, double height)
     {
         var items = new List<(uint col, string txt)>
@@ -738,10 +760,20 @@ public sealed class MapRenderer
             (0xFFD62839, "≥ 0"), (0xFFF08A3C, "-1…-6"), (0xFFE8D24A, "-7…-12"), (0xFF5BC07A, "-13…-17"), (0xFF27A08A, "-18…-21"), (0xFF3B82C4, "< -21"),
         };
         double x = 10, y = height - 10;
-        double boxH = 16 + 16 + 18 + (st.LayerLotw ? 16 : 0);
+        var cv = st.LayerCoverage ? st.Coverage : null;
+        double boxH = 16 + 16 + 18 + (st.LayerLotw ? 16 : 0) + (st.LayerCoverage ? 16 : 0);
         double boxW = 8;
         foreach (var it in items) boxW += 14 + g.MeasureText(it.txt, 10, false).X + 8;
         boxW = Math.Max(boxW, 330);
+        string covText = "";
+        if (st.LayerCoverage)
+        {
+            covText = cv == null ? L.T("Copertura VOACAP: calcolo in corso…")
+                : L.F("Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB", cv.Band, cv.Hour, cv.Mode, cv.PowerW, cv.Ssn,
+                      (cv.ReqSnr >= 0 ? "+" : "") + cv.ReqSnr.ToString("0", CultureInfo.InvariantCulture))
+                  + (st.CoverageBusy ? " · " + L.T("aggiornamento…") : "");
+            boxW = Math.Max(boxW, g.MeasureText(covText, 10, false).X + 14);
+        }
         y -= boxH;
         g.FillRoundRect(x, y, boxW, boxH, 5, 0xE6FFFFFF);
         g.StrokeRoundRect(x, y, boxW, boxH, 5, 0xFFC3CBD5, 1);
@@ -772,6 +804,11 @@ public sealed class MapRenderer
             void Sq(uint col, string t) { t = L.T(t); g.FillRect(cx, ly + 1, 12, 10, col | 0x60000000); g.DrawText(t, cx + 16, ly - 1, 10, 0xFF111827, false); cx += 16 + g.MeasureText(t, 10, false).X + 10; }
             Sq(LotwLog.ColWorked, "lavorato"); Sq(LotwLog.ColLotw, "LoTW"); Sq(LotwLog.ColQsl, "QSL");
             if (st.Current.SquaresGrey) Sq(LotwLog.ColAllHf, "tutte 80-10 m");
+        }
+        if (st.LayerCoverage)
+        {
+            ly += 16;
+            g.DrawText(covText, x + 6, ly - 1, 10, 0xFF111827, false);
         }
     }
 }

@@ -21,6 +21,10 @@ namespace YaGt.Core;
 ///    solo) si scarica invece il setup (-setup.exe) con impronta e firma, si chiede se installare e lo si avvia in modo silenzioso
 ///    nella stessa cartella; il setup chiude YA-GT, lo aggiorna e lo riapre. Su Linux resta la sostituzione dei file;
 ///  - spento nelle prove automatiche e quando la cartella del programma non è scrivibile.
+/// Base comune IC8TEM (V2, idee di VU2CPL): se GitHub non risponde il controllo automatico tace e riprova dopo un'ora; le versioni si
+/// confrontano anche con rc, beta e numero di collaudo (1.0.3 < 1.0.10; rc1 < rc2 < finale; collaudo < finale); le compilazioni di
+/// sviluppo (fatte a mano, senza CI_BUILD) non controllano da sole; l'avviso del controllo automatico non ruba la tastiera e Invio
+/// vale "Più tardi"; un controllo fatto a mano lo porta davanti.
 /// </summary>
 public static class Updater
 {
@@ -37,7 +41,9 @@ public static class Updater
     public static event Action<string> Ready;
     public static bool Enabled = true;
     /// <summary>Windows: setup della versione nuova scaricato e controllato (versione, percorso): l'interfaccia chiede se installarlo.</summary>
-    public static event Action<string, string> SetupReady;
+    public static event Action<string, string, bool> SetupReady;
+    /// <summary>Fino a quando il controllo automatico tace dopo che GitHub non ha risposto.</summary>
+    static DateTime _quietUntil = DateTime.MinValue;
 
     static Timer _timer;
     static Mutex _single;
@@ -92,6 +98,10 @@ public static class Updater
     {
         if (InTest) { Set(L.T("spento durante le prove automatiche")); return; }
         if (!Enabled) { Set(L.T("spento nelle Impostazioni")); return; }
+#if !CI_BUILD
+        Set(L.T("compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)"));
+        return;
+#endif
         if (PackageName(new Version(9, 9, 9)) != null && !Writable()) { Set(L.T("spento: la cartella del programma non è scrivibile (aggiornare a mano)")); return; }
         try
         {
@@ -120,6 +130,33 @@ public static class Updater
         }
         return null;
 #endif
+    }
+
+    /// <summary>
+    /// Confronto di versioni: numeri (1.0.3 &lt; 1.0.10), poi la parte dopo il trattino: alpha &lt; beta &lt; rc &lt; collaudo &lt; finale,
+    /// e a parità di parola il numero (rc1 &lt; rc2). Esempi: 1.4.0-rc1, 1.4.0-beta.2, 1.4.0-collaudo.812, v1.4.0.
+    /// </summary>
+    public static int CompareVersions(string a, string b)
+    {
+        (Version v, int kind, int num) P(string x)
+        {
+            x = (x ?? "").Trim().TrimStart('v', 'V');
+            int i = x.IndexOfAny(new[] { '-', '+' });
+            string core = i > 0 ? x.Substring(0, i) : x, pre = i > 0 ? x.Substring(i + 1).ToLowerInvariant() : "";
+            Version.TryParse(core, out var v);
+            if (v == null) v = new Version(0, 0);
+            if (pre == "") return (v, 9, 0);
+            var m = System.Text.RegularExpressions.Regex.Match(pre, @"^([a-z]*)[.\-_]?(\d*)");
+            string w = m.Groups[1].Value;
+            int k = w.StartsWith("alpha") ? 1 : w.StartsWith("beta") ? 2 : w.StartsWith("rc") ? 3 : w.StartsWith("collaudo") || w.StartsWith("build") || w == "" ? 4 : 0;
+            int.TryParse(m.Groups[2].Value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int n);
+            return (v, k, n);
+        }
+        var pa = P(a); var pb = P(b);
+        int c = pa.v.CompareTo(pb.v);
+        if (c != 0) return c;
+        if (pa.kind != pb.kind) return pa.kind.CompareTo(pb.kind);
+        return pa.num.CompareTo(pb.num);
     }
 
     static Version Ver(string s)
@@ -153,6 +190,7 @@ public static class Updater
     public static async Task CheckAsync(bool manual)
     {
         if (InTest || (!Enabled && !manual)) return;
+        if (!manual && DateTime.UtcNow < _quietUntil) return;
         if (Interlocked.Exchange(ref _busy, 1) == 1) return;
         try
         {
@@ -187,7 +225,7 @@ public static class Updater
                 }
                 Version latest = Ver(tag), current = Ver(AppState.Version);
                 if (latest == null || current == null) { Set(L.F("versione pubblicata non leggibile: {0}", tag)); return; }
-                if (latest <= current) { Set(manual ? L.F("hai già l'ultima versione ({0})", latest.ToString(3)) : L.F("aggiornato: l'ultima versione è la {0} ({1})", latest.ToString(3), DateTime.Now.ToString("HH:mm"))); return; }
+                if (CompareVersions(tag, AppState.FullVersion) <= 0) { Set(manual ? L.F("hai già l'ultima versione ({0})", latest.ToString(3)) : L.F("aggiornato: l'ultima versione è la {0} ({1})", latest.ToString(3), DateTime.Now.ToString("HH:mm"))); return; }
                 var name = PackageName(latest);
                 if (name == null) { Set(L.F("versione {0} disponibile su {1}", latest.ToString(3), "github.com/" + Repo + "/releases")); return; }
                 if (!assets.TryGetValue(name, out var urlPkg)) { Set(L.F("versione {0} pubblicata, ma senza il pacchetto {1}", latest.ToString(3), name)); return; }
@@ -199,7 +237,7 @@ public static class Updater
                 if (setup && File.Exists(pkg) && File.Exists(pkg + ".ok"))
                 {
                     // gia' scaricato e controllato in questa o in una sessione precedente: si richiede solo se installarlo
-                    Announce(latest.ToString(3), pkg);
+                    Announce(latest.ToString(3), pkg, manual);
                     return;
                 }
                 Set(L.F("scarico la versione {0} ({1})", latest.ToString(3), name));
@@ -232,21 +270,30 @@ public static class Updater
                 {
                     File.WriteAllText(pkg + ".ok", actual);
                     Set(L.F("versione {0} scaricata e controllata (firma valida): pronta da installare", latest.ToString(3)));
-                    Announce(latest.ToString(3), pkg);
+                    Announce(latest.ToString(3), pkg, manual);
                     return;
                 }
                 Install(pkg, current.ToString(3), latest.ToString(3));
             }
         }
-        catch (Exception ex) { Set(L.F("controllo non riuscito: {0} (riprovo fra {1} minuti)", ex.Message, IntervalMinutes)); }
+        catch (Exception ex)
+        {
+            if (manual) Set(L.F("controllo non riuscito: {0}", ex.Message));
+            else
+            {
+                // GitHub non risponde (o la rete è giù): niente avvisi, si riprova fra un'ora
+                _quietUntil = DateTime.UtcNow.AddHours(1);
+                Set(L.F("GitHub non risponde ({0}): riprovo alle {1}", ex.Message, DateTime.Now.AddHours(1).ToString("HH:mm", CultureInfo.InvariantCulture)));
+            }
+        }
         finally { Interlocked.Exchange(ref _busy, 0); }
     }
 
-    static void Announce(string ver, string pkg)
+    static void Announce(string ver, string pkg, bool manual)
     {
-        if (_announced == ver) return;
+        if (_announced == ver && !manual) return;
         _announced = ver;
-        try { SetupReady?.Invoke(ver, pkg); } catch { }
+        try { SetupReady?.Invoke(ver, pkg, manual); } catch { }
     }
 
     /// <summary>

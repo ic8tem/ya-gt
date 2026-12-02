@@ -31,5 +31,6 @@ public static class Credits
         ("Carattere Inter — Rasmus Andersson e Inter Project Authors (SIL Open Font License 1.1, licenza in licenses/Inter-OFL.txt)", "https://rsms.me/inter/"),
         ("Avalonia UI, MQTTnet, Microsoft.Data.Sqlite / SQLite", "https://avaloniaui.net"),
         ("Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)", ""),
+        ("Idee della base comune dei programmi IC8TEM (impostazioni che non perdono chiavi, controllo degli aggiornamenti, errori di rete nella barra, riconnessione, schermi piccoli) da JTDX-VU e MSHV per macOS di Manoj Kumar R VU2CPL (GPLv3): sono idee, il codice è scritto da capo", "https://github.com/vu2cpl"),
     };
 }

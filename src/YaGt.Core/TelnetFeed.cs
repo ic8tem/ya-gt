@@ -18,6 +18,8 @@ public sealed class TelnetFeed
 
     public int Lines;
     public string LastError = "";
+    /// <summary>Ora (UTC) dell'ultima riga ricevuta e dell'ultimo collegamento riuscito.</summary>
+    public DateTime LastData, LastConnect;
     bool NodeDown;
     public bool Connected { get; private set; }
     public bool Wanted { get; private set; }
@@ -96,12 +98,12 @@ public sealed class TelnetFeed
                 Log?.Invoke("— " + ex.Message + " —");
                 StateChanged?.Invoke();
                 if (!Reconnect) { Wanted = false; StateChanged?.Invoke(); return; }
-                try { await Task.Delay(15000, ct); } catch { return; }
+                try { await Task.Delay(5000, ct); } catch { return; }   // base comune IC8TEM (V5): riconnessione ogni 5 s
                 continue;
             }
 
             var stream = client.GetStream();
-            lock (_lock) { _client = client; _stream = stream; Connected = true; LastError = ""; }
+            lock (_lock) { _client = client; _stream = stream; Connected = true; LastError = ""; LastConnect = DateTime.UtcNow; }
             StateChanged?.Invoke();
 
             bool loginSent = false, passSent = false;
@@ -172,13 +174,23 @@ public sealed class TelnetFeed
 
             try { client.Close(); } catch { }
             lock (_lock) { _client = null; _stream = null; Connected = false; }
-            if (NodeDown) { LastError = "nodo del cluster fermo: il server risponde ma non raggiunge il programma del cluster" + (Reconnect ? $" (ritento alle {DateTime.Now.AddSeconds(10):HH:mm:ss})" : ""); NodeDown = false; }
+            if (NodeDown) { LastError = "nodo del cluster fermo: il server risponde ma non raggiunge il programma del cluster" + (Reconnect ? $" (ritento alle {DateTime.Now.AddSeconds(5):HH:mm:ss})" : ""); NodeDown = false; }
             StateChanged?.Invoke();
             if (ct.IsCancellationRequested || !Wanted) return;
             Log?.Invoke("— connessione chiusa —");
             if (!Reconnect) { Wanted = false; StateChanged?.Invoke(); return; }
-            try { await Task.Delay(10000, ct); } catch { return; }
+            try { await Task.Delay(5000, ct); } catch { return; }
         }
+    }
+
+    /// <summary>Pulsante Riconnetti: chiude e riapre il collegamento subito.</summary>
+    public void Restart()
+    {
+        if (!Wanted) return;
+        string login;
+        lock (_lock) login = _activeLogin;
+        Disconnect();
+        Connect(login);
     }
 
     static byte[] StripTelnet(byte[] b, int n)
@@ -200,6 +212,7 @@ public sealed class TelnetFeed
     void HandleLine(string line)
     {
         Interlocked.Increment(ref Lines);
+        LastData = DateTime.UtcNow;
         Log?.Invoke(line);
         LineReceived?.Invoke(line);
     }

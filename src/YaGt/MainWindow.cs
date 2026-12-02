@@ -17,14 +17,16 @@ public sealed class MainWindow : Window
     readonly DispatcherTimer _tick;
     ComboBox _lotwTag;
     PropView _propView;
+    TabControl _tabs;
+    Window _tourWin;
     LayoutTransformControl _scale;
 
     public MainWindow(AppState st)
     {
         _st = st;
-        Title = $"YA-GT {AppState.Version} — {st.MyCall} {st.MyLoc}";
+        Title = $"YA-GT {AppState.FullVersion} — {st.MyCall} {st.MyLoc}";
         Icon = Ui.WindowIcon();
-        Width = 1340; Height = 740; MinWidth = 900; MinHeight = 560;
+        Width = 1340; Height = 700; MinWidth = 900; MinHeight = 560; Ui.FitToScreen(this);
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
         Background = Ui.B(Ui.Th.Page);
         if (Environment.GetEnvironmentVariable("YAGT_MAXIMIZED") == "1") WindowState = WindowState.Maximized;
@@ -44,7 +46,7 @@ public sealed class MainWindow : Window
         {
             Background = Ui.B(Ui.Th.Bar), BorderBrush = Ui.B(Ui.Th.Line), BorderThickness = new Thickness(0, 1, 0, 0), Padding = new Thickness(8, 3, 8, 10),
             // la riga del mouse (locatore, coordinate, distanza) sta in cima alla barra: non finisce sotto il bordo della finestra
-            Child = new StackPanel { Children = { _hover, new DockPanel { Children = { Docked(_clock, Avalonia.Controls.Dock.Right), _conn } }, _status } }
+            Child = new StackPanel { Children = { _hover, new DockPanel { Children = { Docked(_clock, Avalonia.Controls.Dock.Right), Docked(ReconnectButton(st), Avalonia.Controls.Dock.Right), _conn } }, _status } }
         };
         DockPanel.SetDock(bottom, Avalonia.Controls.Dock.Bottom); root.Children.Add(bottom);
         var left = new Border
@@ -54,8 +56,8 @@ public sealed class MainWindow : Window
         };
         DockPanel.SetDock(left, Avalonia.Controls.Dock.Left); root.Children.Add(left);
         // al centro due linguette: la mappa e la previsione di propagazione (sperimentale)
-        var prop = new PropView(st, YaGt.Core.Theme.Get(st.ThemeKey));
-        var tabs = new TabControl { Padding = new Thickness(0), Margin = new Thickness(0) };
+        var prop = _propView = new PropView(st, YaGt.Core.Theme.Get(st.ThemeKey));
+        var tabs = _tabs = new TabControl { Padding = new Thickness(0), Margin = new Thickness(0) };
         tabs.Items.Add(new TabItem { Header = L.T("Mappa"), FontSize = 13, Content = new Border { Child = _map, BorderBrush = Ui.B(Ui.Th.Line), BorderThickness = new Thickness(0) } });
         tabs.Items.Add(new TabItem { Header = L.T("Propagazione (sperimentale)"), FontSize = 13, Content = prop });
         tabs.SelectionChanged += (_, _) => { prop.Active = tabs.SelectedIndex == 1; if (prop.Active) st.RequestProp(); };
@@ -93,25 +95,29 @@ public sealed class MainWindow : Window
             w.ShowDialog(this);
         });
         // Windows: setup della versione nuova scaricato e controllato con la firma: si chiede se installarlo subito
-        Updater.SetupReady += (v, pkg) => Dispatcher.UIThread.Post(() =>
+        // avviso del setup pronto: dal controllo automatico non ruba la tastiera (non si attiva) e Invio vale "Più tardi";
+        // dal pulsante "Controlla adesso" viene davanti (base comune IC8TEM, V2)
+        Updater.SetupReady += (v, pkg, manual) => Dispatcher.UIThread.Post(() =>
         {
             var w = new Window
             {
                 Title = L.T("YA-GT — aggiornamento"), Width = 460, Height = 190, CanResize = false, Icon = Ui.WindowIcon(),
                 WindowStartupLocation = WindowStartupLocation.CenterOwner, Background = Ui.B(Ui.Th.Page),
+                ShowActivated = manual, Topmost = false,
             };
             var yes = Ui.Button("Installa adesso", () =>
             {
                 w.Close();
                 if (Updater.RunSetup(pkg)) Close();
-            }, true);
-            var no = Ui.Button("Più tardi", () => w.Close());
+            });
+            var no = Ui.Button("Più tardi", () => w.Close(), true);
+            no.IsDefault = true; no.IsCancel = true;
             var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, HorizontalAlignment = HorizontalAlignment.Right, Children = { no, yes } };
             var msg = Ui.Label(L.F("È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.", v), 13);
             msg.TextWrapping = TextWrapping.Wrap;
             w.Content = new StackPanel { Margin = new Thickness(16), Spacing = 12, Children = { msg, row } };
             Ui.Translate(w);
-            w.ShowDialog(this);
+            if (manual) w.ShowDialog(this); else w.Show(this);
         });
         Ui.Translate(this);
         StartTour();
@@ -121,12 +127,23 @@ public sealed class MainWindow : Window
 
     static Control Docked(Control c, Avalonia.Controls.Dock d) { DockPanel.SetDock(c, d); return c; }
 
+    /// <summary>Riconnetti (base comune IC8TEM, V4): riapre subito PSKReporter, RBN e i cluster.</summary>
+    static Control ReconnectButton(AppState st)
+    {
+        var b = Ui.Button("Riconnetti", () => st.ReconnectAll());
+        b.FontSize = 11; b.Padding = new Thickness(8, 1); b.Margin = new Thickness(6, 0, 12, 0);
+        ToolTip.SetTip(b, "Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)");
+        return b;
+    }
+
     void Tick()
     {
         var now = DateTime.UtcNow;
         var left = _st.NextRefresh - now;
         _clock.Text = L.F("{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}", now, left.TotalSeconds > 0 ? $"{(int)left.TotalMinutes}:{left.Seconds:00}" : "—");
         if (now.Second == 0) _map.InvalidateVisual();     // greyline: un ridisegno al minuto
+        if (now.Second % 10 == 0) _conn.Text = _st.ConnectionsText();   // l'ora dell'ultimo dato invecchia
+        _st.RequestCoverage();
     }
 
     // ------------------------------------------------------------------ barra in alto
@@ -210,6 +227,10 @@ public sealed class MainWindow : Window
         }));
         p.Children.Add(Ui.Check("Aurora NOAA (OVATION)", _st.LayerAurora, v => { _st.LayerAurora = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.InvalidateVisual(); }, "Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale"));
         p.Children.Add(Indent(new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Opacità", 11, false, Ui.Th.Muted), Slider(_st.AuroraAlpha, v => { _st.AuroraAlpha = v; Redraw(); }) } }));
+
+        p.Children.Add(Ui.Check("Copertura VOACAP (banda in alto, ora attuale)", _st.LayerCoverage, v => { _st.LayerCoverage = v; _st.SaveSettings(); _st.RequestCoverage(); _map.InvalidateVisual(); },
+            "SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte)."));
+        p.Children.Add(Indent(new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Opacità", 11, false, Ui.Th.Muted), Slider(_st.CoverageAlpha, v => { _st.CoverageAlpha = v; Redraw(); }) } }));
 
         p.Children.Add(Ui.Check("Quadrati (LoTW + log)", _st.LayerLotw, v => { _st.LayerLotw = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _st.Rebuild(); }, "Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)"));
         _lotwTag = new ComboBox { FontSize = 12, Width = 190, Margin = new Thickness(2) };
@@ -298,6 +319,11 @@ public sealed class MainWindow : Window
                 case 2: _st.Proj = ProjKind.Azimuthal; break;
                 case 3: _st.LayerPaths = true; break;
                 case 4: _st.Proj = ProjKind.Mercator; _st.LayerLotw = true; _st.Rebuild(); break;
+                // linguetta Propagazione verso il Nord America, Yagi 3 elementi, poi la finestra delle antenne per banda
+                case 5: _st.Prop.AntModel = YaGt.Core.Prop.AntModels.Yagi2 + 1; _st.Prop.AntHeight = 15; _st.PropLoc = "FN31"; _tabs.SelectedIndex = 1; _st.RequestProp(true); break;
+                case 6: _tourWin = _propView.TourBandDialog(); break;
+                // mappa con la copertura VOACAP dei 20 m
+                case 7: try { _tourWin?.Close(); } catch { } _tabs.SelectedIndex = 0; _st.LayerLotw = false; _st.BandFilter = "20m"; _st.LayerCoverage = true; _st.Rebuild(); _st.RequestCoverage(); break;
                 default: t.Stop(); break;
             }
             _map.InvalidateVisual();

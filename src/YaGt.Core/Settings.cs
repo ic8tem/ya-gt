@@ -89,21 +89,31 @@ public sealed class Settings
 
     public Settings() : this(HomeDir) { }
 
+    /// <summary>Valori come erano nel file all'ultima lettura o scrittura: al salvataggio si scrivono solo le chiavi cambiate da allora.</summary>
+    readonly Dictionary<string, string> _disk = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
     public Settings(string dir)
     {
         _path = Path.Combine(dir, "YA-GT.ini");
+        foreach (var kv in ReadFile()) { _kv[kv.Key] = kv.Value; _disk[kv.Key] = kv.Value; }
+    }
+
+    Dictionary<string, string> ReadFile()
+    {
+        var d = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         try
         {
-            if (!File.Exists(_path)) return;
+            if (!File.Exists(_path)) return d;
             foreach (var raw in File.ReadAllLines(_path))
             {
                 var l = raw.Trim();
                 if (l.Length == 0 || l[0] == ';' || l[0] == '#') continue;
                 int i = l.IndexOf('=');
-                if (i > 0) _kv[l.Substring(0, i).Trim()] = l.Substring(i + 1).Trim();
+                if (i > 0) d[l.Substring(0, i).Trim()] = l.Substring(i + 1).Trim();
             }
         }
         catch { }
+        return d;
     }
 
     public string Get(string k, string def) { lock (_lock) return _kv.TryGetValue(k, out var v) ? v : def; }
@@ -120,18 +130,48 @@ public sealed class Settings
     public void SetDouble(string k, double v) => Set(k, v.ToString("R", CultureInfo.InvariantCulture));
     public void SetBool(string k, bool v) => Set(k, v ? "1" : "0");
 
+    /// <summary>
+    /// Salva (base comune IC8TEM, V1): si rilegge il file e si scrivono solo le chiavi cambiate in questa copia; le altre, comprese
+    /// quelle che questa versione non conosce o che un'altra copia aperta ha appena cambiato, restano come sono nel file.
+    /// Scrittura su un file temporaneo e poi sostituzione, così un'interruzione non lascia il file a metà.
+    /// </summary>
     public void Save()
     {
         try
         {
-            var sb = new StringBuilder();
-            sb.Append("; YA-GT - impostazioni (file portabile accanto al programma). La password LoTW non viene mai salvata.\r\n");
             lock (_lock)
-                foreach (var k in _kv.Keys.OrderBy(x => x, StringComparer.OrdinalIgnoreCase))
-                    sb.Append(k).Append('=').Append(_kv[k]).Append("\r\n");
-            File.WriteAllText(_path, sb.ToString(), new UTF8Encoding(false));
+            {
+                var file = ReadFile();
+                foreach (var kv in _kv)
+                    if (!_disk.TryGetValue(kv.Key, out var was) || was != kv.Value || !file.ContainsKey(kv.Key)) file[kv.Key] = kv.Value;
+                // le chiavi cambiate da un'altra copia entrano anche in questa
+                foreach (var kv in file)
+                    if (!_kv.ContainsKey(kv.Key) || (_disk.TryGetValue(kv.Key, out var was2) && was2 == _kv[kv.Key] && kv.Value != _kv[kv.Key])) _kv[kv.Key] = kv.Value;
+                var sb = new StringBuilder();
+                sb.Append("; YA-GT - impostazioni (file portabile accanto al programma). La password LoTW non viene mai salvata.\r\n");
+                foreach (var k in file.Keys.OrderBy(x => x, StringComparer.OrdinalIgnoreCase))
+                    sb.Append(k).Append('=').Append(file[k]).Append("\r\n");
+                var tmp = _path + ".tmp";
+                File.WriteAllText(tmp, sb.ToString(), new UTF8Encoding(false));
+                if (File.Exists(_path)) File.Replace(tmp, _path, null);
+                else File.Move(tmp, _path);
+                _disk.Clear();
+                foreach (var kv in file) _disk[kv.Key] = kv.Value;
+            }
         }
-        catch { }
+        catch
+        {
+            // ultima possibilità: scrittura diretta (per esempio dove File.Replace non è permesso)
+            try
+            {
+                var sb = new StringBuilder();
+                lock (_lock)
+                    foreach (var k in _kv.Keys.OrderBy(x => x, StringComparer.OrdinalIgnoreCase))
+                        sb.Append(k).Append('=').Append(_kv[k]).Append("\r\n");
+                File.WriteAllText(_path, "; YA-GT - impostazioni\r\n" + sb, new UTF8Encoding(false));
+            }
+            catch { }
+        }
     }
 }
 

@@ -82,7 +82,7 @@ public sealed class PropRenderer
         }
 
         int nb = PropTable.BandMHz.Length;
-        double footer = 3 * 16 + 4 * 15 + 10;
+        double footer = 3 * 16 + 4 * 15 + 10 + 15;
         if (t.TerrainLobeEl != null) footer += 4;
         double rowH = Math.Max(13, Math.Min(22, (h - y - footer - 20) / 24.0));
         double hourW = 44, mufW = 50, bestW = 64;
@@ -142,6 +142,7 @@ public sealed class PropRenderer
         // previsto contro ascoltato
         g.DrawText(L.T("Spot 60 min"), x0, y, 10, th.Muted, true);
         g.DrawText(L.T("Δ dB"), x0, y + 15, 10, th.Muted, true);
+        g.DrawText(L.T("Previsti aperti"), x0, y + 30, 10, th.Muted, true);
         for (int b = 0; b < nb; b++)
         {
             if (!t.Checks.TryGetValue(PropTable.BandNames[b], out var c) || c.Spots == 0) continue;
@@ -155,14 +156,20 @@ public sealed class PropRenderer
                 sz = g.MeasureText(a2, 10, true);
                 g.DrawText(a2, cx + (colW - sz.X) / 2, y + 15, 10, c.Delta >= 0 ? 0xFF1F6FD1 : 0xFFC0392B, true);
             }
+            double pct = 100.0 * c.PredOpen / c.Spots;
+            string a3 = pct.ToString("0", Ci) + "%";
+            sz = g.MeasureText(a3, 10);
+            g.DrawText(a3, cx + (colW - sz.X) / 2, y + 30, 10, pct >= 70 ? 0xFF2E9E4F : pct >= 40 ? 0xFFD97B00 : 0xFFC0392B);
             Hits.Add(new HitArea
             {
-                X = cx, Y = y, W = colW, H = 30,
+                X = cx, Y = y, W = colW, H = 45,
                 Text = L.F("{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.",
-                    c.Band, c.Spots, c.WithSnr, c.HeardWhenClosed, c.WithSnr > 0 ? Sgn(c.Delta) : "—", c.WithSnr > 0 ? Sgn(c.Corr) : "—")
+                    c.Band, c.Spots, c.WithSnr, c.HeardWhenClosed, c.WithSnr > 0 ? Sgn(c.Delta) : "—", c.WithSnr > 0 ? Sgn(c.Corr) : "—") + " " +
+                    L.F("Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.",
+                        c.PredOpen, c.Spots, pct, c.MeanAbs)
             });
         }
-        y += 36;
+        y += 51;
 
         // avvertenze
         string[] notes =

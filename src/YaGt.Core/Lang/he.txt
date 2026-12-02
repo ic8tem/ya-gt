@@ -430,3 +430,21 @@ Mare	ים
 Suolo buono	קרקע טובה
 Suolo medio	קרקע בינונית
 Suolo scarso	קרקע דלה
+ultimo dato {0}	נתונים אחרונים {0}
+Copertura VOACAP: calcolo in corso…	כיסוי VOACAP: מחשב…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	כיסוי VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR צפוי היכן שמגיעים ל-{5} dB
+antenna di VOACAP	אנטנת VOACAP
+antenna di VOACAP non scelta	לא נבחרה אנטנת VOACAP
+Previsti aperti	צפויים פתוחים
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	המודל נתן {0} מתוך {1} ספוטים כפתוחים ({2:0}%); שגיאה מוחלטת ממוצעת {3:0.0} dB. בכל שעה הנתונים נכתבים ל-Dati/verifica-previsione.csv.
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	גרסת פיתוח: הבדיקה האוטומטית כבויה (אפשר לבדוק ידנית)
+controllo non riuscito: {0}	הבדיקה נכשלה: {0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub לא עונה ({0}): ניסיון חוזר ב-{1}
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	פותח מחדש מיד את החיבורים ל-PSKReporter, ל-RBN ולאשכולות (הם גם מנסים לבד כל 5 שניות)
+Copertura VOACAP (banda in alto, ora attuale)	כיסוי VOACAP (הפס למעלה, השעה הנוכחית)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR ש-VOACAP חוזה מהתחנה שלי לכל העולם (או אליי, אם בלשונית התפשטות אני הקולט), עם הגדרות לשונית התפשטות: אופן, הספק, אנטנה, רעש. צבעים כמו הבועות; בלי צבע היכן שלא מגיעים ל-SNR הנדרש. פס: זה שנבחר למעלה (20 מ' אם כולם).
+Antenne di VOACAP…	אנטנות VOACAP…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	האנטנות שמגיעות עם VOACAP (תיקיות default ו-samples ב-itshfbc/antennas): וילונות CCIR, מעוינים, לוג-פריודיות, אנכיות, דיפולים, יאגי… מחושבות בשגרות של voacapl לכל MHz מ-2 עד 30
+scegli l'antenna di VOACAP	בחר את אנטנת VOACAP
+Antenna di VOACAP	אנטנת VOACAP
+Riconnetti	התחבר מחדש

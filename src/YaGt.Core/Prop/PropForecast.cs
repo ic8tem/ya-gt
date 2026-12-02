@@ -28,6 +28,8 @@ public sealed class PropSettings
     public string SsnMode = "auto"; // auto o manual
     public double SsnManual = 100;
     public string AntFile = "";
+    /// <summary>Antenna della raccolta di VOACAP (nome come default/ccir.017), per il modello AntModels.VoaLib.</summary>
+    public string VoaLibName = "";
     public bool AntRotating = true;
     public double AntBearing;
     public bool Nowcast = true;
@@ -77,6 +79,7 @@ public sealed class PropSettings
         Nowcast = s.GetBool("prop_nowcast", true);
         Terrain = s.GetBool("prop_terrain", false);
         TerrainLoc = s.Get("prop_terrain_loc", "");
+        VoaLibName = s.Get("prop_voa_ant", "");
         if (s.Get("prop_ant_model", "") == "")
         {
             // impostazioni della 1.2.x: il terreno aveva il suo menu (dipolo, Yagi 2-6 el.), altrimenti file VOACAP o isotropa
@@ -104,6 +107,7 @@ public sealed class PropSettings
         s.Set("prop_ant", AntFile); s.SetBool("prop_ant_rot", AntRotating); s.SetDouble("prop_ant_bearing", AntBearing);
         s.SetBool("prop_nowcast", Nowcast);
         s.SetBool("prop_terrain", Terrain); s.Set("prop_terrain_loc", TerrainLoc);
+        s.Set("prop_voa_ant", VoaLibName ?? "");
         s.SetInt("prop_ant_model", AntModel); s.SetDouble("prop_ant_h", AntHeight); s.SetInt("prop_ground", Ground);
         s.Set("prop_band_ant", string.Join("|", BandAnts.Select(v => v ?? "")));
     }
@@ -262,8 +266,128 @@ public sealed class BandCheck
 {
     public string Band = "";
     public int Spots, WithSnr, HeardWhenClosed;
+    /// <summary>Spot su percorsi che il modello dava aperti (affidabilità almeno 50%).</summary>
+    public int PredOpen;
+    /// <summary>Somma degli scarti assoluti (ascoltato - previsto) degli spot con SNR, per lo scarto medio.</summary>
+    public double SumAbs;
+    public double MeanAbs => WithSnr > 0 ? SumAbs / WithSnr : 0;
     public double Delta;        // ascoltato - previsto, dB, media pesata
     public double Corr;         // correzione applicata (Delta ridotto verso zero)
+}
+
+/// <summary>
+/// Mappa di copertura VOACAP: SNR previsto (in 2500 Hz) e affidabilità dalla mia stazione (o verso di essa) a tutto il mondo,
+/// su una griglia di 4 gradi, per una banda e un'ora UTC. Si disegna sulla mappa come livello.
+/// </summary>
+public sealed class PropCoverage
+{
+    public const double Step = 4;
+    public const int NLat = 45, NLon = 90;   // centri da -88 a +88 e da -178 a +178
+    public float[] Snr = new float[NLat * NLon], Rel = new float[NLat * NLon];
+    public string Band = "";
+    public int Hour;
+    public double ReqSnr, Ssn, Corr;
+    public string Mode = "";
+    public double PowerW;
+    public bool Reverse;
+    public int Version;
+    public DateTime Computed;
+
+    static double LatOf(int i) => -88 + i * Step;
+    static double LonOf(int j) => -178 + j * Step;
+
+    /// <summary>Valore interpolato (SNR, affidabilità) nel punto; NaN fuori griglia o dove non calcolato.</summary>
+    public (double Snr, double Rel) At(double lat, double lon)
+    {
+        double fi = (lat + 88) / Step, fj = (lon + 178) / Step;
+        if (fi < 0) fi = 0; if (fi > NLat - 1) fi = NLat - 1;
+        while (fj < 0) fj += NLon; while (fj >= NLon) fj -= NLon;
+        int i0 = (int)Math.Floor(fi), j0 = (int)Math.Floor(fj);
+        int i1 = Math.Min(NLat - 1, i0 + 1), j1 = (j0 + 1) % NLon;
+        double ti = fi - i0, tj = fj - j0;
+        double S(float[] a, int i, int j) => a[i * NLon + j];
+        double Bil(float[] a)
+        {
+            double v00 = S(a, i0, j0), v01 = S(a, i0, j1), v10 = S(a, i1, j0), v11 = S(a, i1, j1);
+            if (double.IsNaN(v00) || double.IsNaN(v01) || double.IsNaN(v10) || double.IsNaN(v11))
+                return S(a, ti < 0.5 ? i0 : i1, tj < 0.5 ? j0 : j1);
+            return (v00 * (1 - tj) + v01 * tj) * (1 - ti) + (v10 * (1 - tj) + v11 * tj) * ti;
+        }
+        return (Bil(Snr), Bil(Rel));
+    }
+
+    /// <summary>Calcola la griglia (in parallelo, circa un secondo). corr = correzione con gli spot della banda per l'ora attuale.</summary>
+    public static PropCoverage Compute(LatLon home, PropSettings s, double ssn, DateTime utc, int band, double corr, CancellationToken ct)
+    {
+        var c = new PropCoverage
+        {
+            Band = PropTable.BandNames[band], Hour = utc.Hour, ReqSnr = s.ReqSnr, Ssn = ssn, Corr = corr, Computed = DateTime.UtcNow,
+            Mode = PropSettings.Modes[Math.Max(0, Math.Min(PropSettings.Modes.Length - 1, s.Mode))], PowerW = s.PowerW, Reverse = s.Reverse,
+        };
+        for (int k = 0; k < c.Snr.Length; k++) { c.Snr[k] = float.NaN; c.Rel[k] = float.NaN; }
+        var ant = PropForecast.MyAntenna(s, home, 10, out _);
+        bool myTx = !s.Reverse;
+        double f = PropTable.BandMHz[band];
+        Parallel.For(0, NLat, new ParallelOptions { CancellationToken = ct, MaxDegreeOfParallelism = Math.Max(1, Environment.ProcessorCount - 1) }, i =>
+        {
+            var e = PropForecast.Engine(s, ssn, utc.Month, ant, myTx);
+            e.Pm.LongPath = false;
+            for (int j = 0; j < NLon; j++)
+            {
+                var p = new LatLon(LatOf(i), LonOf(j));
+                if (Geo.DistKm(home, p) < 150) continue;
+                var a = myTx ? home : p;
+                var b = myTx ? p : home;
+                try
+                {
+                    e.Pm.TxLoc = GeoPoint.FromDeg(a.Lat, a.Lon);
+                    e.RxLoc = GeoPoint.FromDeg(b.Lat, b.Lon);
+                    e.UtcTime = utc.Hour / 24.0;
+                    e.Freqs = new[] { f };
+                    e.Predict();
+                    var cell = PropForecast.Cell(e, e.Results[0], myTx);
+                    double snr = cell.Snr + corr;
+                    c.Snr[i * NLon + j] = (float)snr;
+                    c.Rel[i * NLon + j] = (float)(Math.Abs(corr) > 0.01 ? PropForecast.RelWith(cell, corr, s.ReqSnr) : cell.Rel);
+                }
+                catch { }
+            }
+        });
+        return c;
+    }
+}
+
+/// <summary>
+/// Registro della verifica della previsione (Dati/verifica-previsione.csv): una riga per banda e per ora UTC con quanti spot
+/// dell'ultima ora il modello dava aperti e lo scarto fra SNR ascoltato e previsto. Serve a tarare la correzione con gli spot.
+/// </summary>
+public static class PropVerifyLog
+{
+    static string _last = "";
+    static readonly object Lock = new object();
+
+    public static void Write(Dictionary<string, BandCheck> checks, DateTime nowUtc, string myCall)
+    {
+        if (checks == null) return;
+        string hour = nowUtc.ToString("yyyy-MM-dd HH", CultureInfo.InvariantCulture);
+        lock (Lock)
+        {
+            if (hour == _last) return;
+            _last = hour;
+            try
+            {
+                var path = Path.Combine(Settings.DataDir, "verifica-previsione.csv");
+                bool head = !File.Exists(path);
+                var sb = new System.Text.StringBuilder();
+                if (head) sb.AppendLine("ora_utc;nominativo;banda;spot;con_snr;previsti_aperti;dati_chiusi;scarto_medio_db;scarto_assoluto_medio_db;correzione_db");
+                foreach (var c in checks.Values.Where(c => c.Spots > 0))
+                    sb.AppendLine(string.Join(";", hour + ":00", myCall, c.Band, c.Spots, c.WithSnr, c.PredOpen, c.HeardWhenClosed,
+                        c.Delta.ToString("0.0", CultureInfo.InvariantCulture), c.MeanAbs.ToString("0.0", CultureInfo.InvariantCulture), c.Corr.ToString("0.0", CultureInfo.InvariantCulture)));
+                File.AppendAllText(path, sb.ToString());
+            }
+            catch { }
+        }
+    }
 }
 
 public sealed class PropTable
@@ -383,6 +507,12 @@ public static class PropForecast
         IVoaAntenna One(int m, double h)
         {
             if (m == AntModels.File) { var f = Antenna(s, out var e); if (f == null && e != "") fileErr = e; return f; }
+            if (m == AntModels.VoaLib)
+            {
+                var a = VoaLibrary.Find(s.VoaLibName);
+                if (a == null) { fileErr = L.T("antenna di VOACAP non scelta"); return null; }
+                return new VoaLibUse(a) { Rotating = s.AntRotating, BearingDeg = s.AntBearing };
+            }
             if (!AntModels.IsModel(m)) return null;
             if (s.Terrain && AntModels.IsHorizontal(m)) return Terrain(s, home, m, h, stepDeg);
             return Model(s, m, h);
@@ -393,6 +523,11 @@ public static class PropForecast
             {
                 var f = Antenna(s, out var e);
                 return f != null ? (f.Description != "" ? f.Description : Path.GetFileName(s.AntFile)) : e != "" ? "⚠ " + e : L.T("isotropa (0 dBi)");
+            }
+            if (m == AntModels.VoaLib)
+            {
+                var a = VoaLibrary.Find(s.VoaLibName);
+                return a == null ? L.T("antenna di VOACAP") : "VOACAP " + a.Name + " (" + a.Description + ")";
             }
             return AntModels.Describe(m, h);
         }
@@ -433,7 +568,7 @@ public static class PropForecast
         return res;
     }
 
-    static VoacapEngine Engine(PropSettings s, double ssn, int month, IVoaAntenna ant, bool myAntOnTx)
+    internal static VoacapEngine Engine(PropSettings s, double ssn, int month, IVoaAntenna ant, bool myAntOnTx)
     {
         var e = new VoacapEngine();
         e.Pm.Ssn = Math.Max(0, Math.Min(300, ssn));
@@ -451,7 +586,7 @@ public static class PropForecast
         return e;
     }
 
-    static PropCell Cell(VoacapEngine e, Prediction p, bool myTx) => new PropCell
+    internal static PropCell Cell(VoacapEngine e, Prediction p, bool myTx) => new PropCell
     {
         MyGain = myTx ? p.Sig.TxGain_dB : p.Sig.RxGain_dB,
         Valid = p.Sig.Snr10 > 0 || p.Sig.Reliability > 0,
@@ -600,10 +735,12 @@ public static class PropForecast
             }
             if (cell == null) continue;
             if (cell.Rel < 0.1) bc.HeardWhenClosed++;
+            if (cell.Rel >= 0.5) bc.PredOpen++;
             if (!sp.Snr.HasValue || !WsjtMode(sp.Mode)) continue;
             double w = Math.Exp(-(nowUtc - sp.Time).TotalMinutes / 30);
             double d = Math.Max(-20, Math.Min(20, sp.Snr.Value - cell.Snr));   // uno spot "impossibile" non deve pesare troppo
             bc.WithSnr++;
+            bc.SumAbs += Math.Abs(sp.Snr.Value - cell.Snr);
             sumW[sp.Band] = (sumW.TryGetValue(sp.Band, out var x1) ? x1 : 0) + w;
             sumWD[sp.Band] = (sumWD.TryGetValue(sp.Band, out var x2) ? x2 : 0) + w * d;
         }
@@ -649,8 +786,8 @@ public static class VoacapDeck
 
     /// <summary>
     /// La mia antenna come file VOACAP di tipo 14 (30 frequenze da 1 a 30 MHz × 91 elevazioni), verso la stazione della tabella:
-    /// comprende suolo, terreno vero, direzione fissa e antenne per banda. Formato (2x,f6.1,(t10,10f7.3)): frequenza,
-    /// efficienza (0) e i 91 guadagni.
+    /// comprende suolo, terreno vero, direzione fissa e antenne per banda. Formato (2x,f6.1,(t10,10f7.3)) come samples/sample.14
+    /// di voacapl: numero della frequenza (i2), efficienza (0, f6.2) e i 91 guadagni dalla colonna 10.
     /// </summary>
     public static string BuildAntFile(PropTable t)
     {
@@ -664,11 +801,11 @@ public static class VoacapDeck
         double az = t.Az * Math.PI / 180;
         for (int f = 1; f <= 30; f++)
         {
-            var v = new List<double> { 0 };
+            var v = new List<double>();
             for (int e = 0; e <= 90; e++) v.Add(Math.Max(-99.9, Math.Min(99.9, t.MyAnt == null ? 0 : t.MyAnt.GainDb(f, e * Math.PI / 180, az))));
             for (int i = 0; i < v.Count; i += 10)
             {
-                var row = new System.Text.StringBuilder(i == 0 ? "  " + F(f, 6, 1) + " " : new string(' ', 9));
+                var row = new System.Text.StringBuilder(i == 0 ? I(f, 2) + F(0, 6, 2) + " " : new string(' ', 9));
                 for (int j = i; j < Math.Min(v.Count, i + 10); j++) row.Append(F(v[j], 7, 3));
                 Line(row.ToString());
             }

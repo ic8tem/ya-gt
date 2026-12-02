@@ -112,6 +112,22 @@ public sealed class PropView : DockPanel
         bar2.Children.Add(Ui.Combo(YaGt.Core.Prop.AntModels.GroundNames, p.Ground, i => { p.Ground = i; Changed(); }, 120));
         bar2.Children.Add(Ui.Button("Per banda…", () => BandDialog()));
         bar2.Children.Add(Ui.Button("File VOACAP…", async () => await PickAntenna()));
+        // le antenne di VOACAP (itshfbc/antennas di voacapl) già dentro YA-GT
+        var lib = YaGt.Core.Prop.VoaLibrary.All;
+        if (lib.Count > 0)
+        {
+            int sel = 0;
+            for (int i = 0; i < lib.Count; i++) if (string.Equals(lib[i].Name, p.VoaLibName, StringComparison.OrdinalIgnoreCase)) sel = i + 1;
+            var libCombo = Ui.Combo(new[] { "Antenne di VOACAP…" }.Concat(lib.Select(a => a.ToString())).ToArray(), sel, i =>
+            {
+                if (i <= 0) return;
+                p.VoaLibName = lib[i - 1].Name;
+                if (model.SelectedIndex != YaGt.Core.Prop.AntModels.VoaLib) model.SelectedIndex = YaGt.Core.Prop.AntModels.VoaLib;
+                else { _ant.Text = AntText(); Changed(); }
+            }, 230);
+            ToolTip.SetTip(libCombo, "Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30");
+            bar2.Children.Add(libCombo);
+        }
         _ant = Ui.Label(AntText(), 12, false, Ui.Th.Muted);
         _ant.TextWrapping = TextWrapping.Wrap;
         _ant.MaxWidth = 420;
@@ -183,17 +199,21 @@ public sealed class PropView : DockPanel
         var p = _st.Prop;
         var parts = new List<string>();
         if (p.AntModel == YaGt.Core.Prop.AntModels.File) parts.Add(string.IsNullOrWhiteSpace(p.AntFile) ? L.T("nessun file scelto") : Path.GetFileName(p.AntFile));
+        if (p.AntModel == YaGt.Core.Prop.AntModels.VoaLib) parts.Add(YaGt.Core.Prop.VoaLibrary.Find(p.VoaLibName)?.Name ?? L.T("scegli l'antenna di VOACAP"));
         if (p.PerBand) parts.Add(L.T("antenne per banda"));
         return string.Join(" · ", parts);
     }
 
     /// <summary>Finestra delle antenne per banda: per ogni banda il modello e l'altezza, oppure "come la mia antenna".</summary>
-    void BandDialog()
+    /// <summary>Apre la finestra senza bloccare (per la prova automatica su GitHub) e la restituisce.</summary>
+    public Window TourBandDialog() => BandDialog(false);
+
+    Window BandDialog(bool modal = true)
     {
         var p = _st.Prop;
         var w = new Window
         {
-            Title = L.T("Antenne per banda"), Width = 470, SizeToContent = SizeToContent.Height, CanResize = false, Icon = Ui.WindowIcon(),
+            Title = L.T("Antenne per banda"), Width = 470, SizeToContent = SizeToContent.Height, CanResize = true, Icon = Ui.WindowIcon(),
             WindowStartupLocation = WindowStartupLocation.CenterOwner, Background = Ui.B(Ui.Th.Page),
         };
         var names = new[] { "come la mia antenna" }.Concat(YaGt.Core.Prop.AntModels.Names).ToArray();
@@ -237,7 +257,8 @@ public sealed class PropView : DockPanel
         };
         Ui.Translate(w);
         var owner = TopLevel.GetTopLevel(this) as Window;
-        if (owner != null) w.ShowDialog(owner); else w.Show();
+        if (owner != null && modal) w.ShowDialog(owner); else if (owner != null) w.Show(owner); else w.Show();
+        return w;
     }
 
     async Task PickAntenna()

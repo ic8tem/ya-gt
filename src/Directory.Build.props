@@ -1,0 +1,13 @@
+<Project>
+  <!-- Base comune IC8TEM (V2, V3): le compilazioni fatte su GitHub hanno CI_BUILD (solo loro controllano da sole gli aggiornamenti);
+       quelle di collaudo (ramo main, non la Release) portano il numero di collaudo, che si vede nel titolo e nell'About. -->
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
+    <DefineConstants>$(DefineConstants);CI_BUILD</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true' and '$(GITHUB_REF)' != 'refs/heads/release' and !$(GITHUB_REF.StartsWith('refs/tags/v'))">
+    <YagtCollaudo>$(GITHUB_RUN_NUMBER)</YagtCollaudo>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(YagtCollaudo)' != ''">
+    <AssemblyMetadata Include="Collaudo" Value="$(YagtCollaudo)" />
+  </ItemGroup>
+</Project>

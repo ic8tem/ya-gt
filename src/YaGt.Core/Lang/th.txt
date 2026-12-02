@@ -430,3 +430,21 @@ Mare	ทะเล
 Suolo buono	พื้นดินดี
 Suolo medio	พื้นดินปานกลาง
 Suolo scarso	พื้นดินแย่
+ultimo dato {0}	ข้อมูลล่าสุด {0}
+Copertura VOACAP: calcolo in corso…	ความครอบคลุม VOACAP: กำลังคำนวณ…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	ความครอบคลุม VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR ที่คาดการณ์ในที่ที่ถึง {5} dB
+antenna di VOACAP	สายอากาศ VOACAP
+antenna di VOACAP non scelta	ยังไม่ได้เลือกสายอากาศ VOACAP
+Previsti aperti	คาดว่าเปิด
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	แบบจำลองระบุว่าเปิด {0} จาก {1} สปอต ({2:0}%); ความคลาดเคลื่อนสัมบูรณ์เฉลี่ย {3:0.0} dB ทุกชั่วโมงตัวเลขจะเขียนลง Dati/verifica-previsione.csv
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	รุ่นพัฒนา: ปิดการตรวจอัตโนมัติ (ตรวจด้วยมือได้)
+controllo non riuscito: {0}	การตรวจล้มเหลว: {0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub ไม่ตอบ ({0}): ลองใหม่เวลา {1}
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	เปิดการเชื่อมต่อกับ PSKReporter, RBN และคลัสเตอร์ใหม่ทันที (ซึ่งจะลองเองทุก 5 วินาทีด้วย)
+Copertura VOACAP (banda in alto, ora attuale)	ความครอบคลุม VOACAP (ย่านด้านบน, ชั่วโมงปัจจุบัน)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR ที่ VOACAP คาดการณ์จากสถานีของฉันไปทั่วโลก (หรือมาหาฉัน หากในแท็บการแพร่กระจายฉันเป็นผู้รับ) ด้วยการตั้งค่าของแท็บการแพร่กระจาย: โหมด กำลัง สายอากาศ สัญญาณรบกวน สีเหมือนฟอง; ไม่มีสีในที่ที่ไม่ถึง SNR ที่ต้องการ ย่าน: ที่เลือกด้านบน (20 m หากเลือกทั้งหมด)
+Antenne di VOACAP…	สายอากาศ VOACAP…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	สายอากาศที่มากับ VOACAP (โฟลเดอร์ default และ samples ใน itshfbc/antennas): ม่าน CCIR, รอมบิก, ล็อกพีริออดิก, แนวตั้ง, ไดโพล, Yagi… คำนวณด้วยรูทีนของ voacapl สำหรับทุก MHz ตั้งแต่ 2 ถึง 30
+scegli l'antenna di VOACAP	เลือกสายอากาศ VOACAP
+Antenna di VOACAP	สายอากาศ VOACAP
+Riconnetti	เชื่อมต่อใหม่

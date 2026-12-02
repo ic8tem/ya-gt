@@ -53,6 +53,7 @@
     <EmbeddedResource Include="..\YaGt.Core\Assets\*.txt" Link="Assets\%(Filename)%(Extension)" LogicalName="YaGt.Assets.%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\..\assets\fonts\*.ttf" Link="Fonts\%(Filename)%(Extension)" LogicalName="YaGt.Fonts.%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\YaGt.Core\Assets\voacap-dati.gz" Link="Assets\voacap-dati.gz" LogicalName="YaGt.Assets.voacap.bin.gz" WithCulture="false" />
+    <EmbeddedResource Condition="Exists('..\YaGt.Core\Assets\voacap-antenne.gz')" Include="..\YaGt.Core\Assets\voacap-antenne.gz" Link="Assets\voacap-antenne.gz" LogicalName="YaGt.Assets.voacap-antenne.gz" WithCulture="false" />
     <EmbeddedResource Include="..\..\assets\ya-gt-256.png;..\..\assets\ya-gt.ico" Link="Assets\%(Filename)%(Extension)" LogicalName="YaGt.Assets.%(Filename)%(Extension)" />
     <None Include="..\..\CALL3.TXT" Link="CALL3.TXT" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Include="..\..\cty.dat" Link="cty.dat" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

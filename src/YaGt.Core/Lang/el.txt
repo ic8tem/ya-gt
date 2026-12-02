@@ -430,3 +430,21 @@ Mare	Θάλασσα
 Suolo buono	Καλό έδαφος
 Suolo medio	Μέτριο έδαφος
 Suolo scarso	Φτωχό έδαφος
+ultimo dato {0}	τελευταία δεδομένα {0}
+Copertura VOACAP: calcolo in corso…	Κάλυψη VOACAP: υπολογίζεται…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	Κάλυψη VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: προβλεπόμενο SNR όπου φτάνει τα {5} dB
+antenna di VOACAP	κεραία VOACAP
+antenna di VOACAP non scelta	δεν επιλέχθηκε κεραία VOACAP
+Previsti aperti	Προβλεπόμενα ανοιχτά
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	Το μοντέλο έδινε ανοιχτά {0} από {1} spot ({2:0}%)· μέσο απόλυτο σφάλμα {3:0.0} dB. Κάθε ώρα τα στοιχεία πάνε στο Dati/verifica-previsione.csv.
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	έκδοση ανάπτυξης: ο αυτόματος έλεγχος είναι κλειστός (μπορεί να γίνει με το χέρι)
+controllo non riuscito: {0}	ο έλεγχος απέτυχε: {0}
+GitHub non risponde ({0}): riprovo alle {1}	Το GitHub δεν απαντά ({0}): νέα προσπάθεια στις {1}
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Ανοίγει ξανά αμέσως τις συνδέσεις με PSKReporter, RBN και τα cluster (ξαναδοκιμάζουν και μόνες τους κάθε 5 δευτερόλεπτα)
+Copertura VOACAP (banda in alto, ora attuale)	Κάλυψη VOACAP (μπάντα επάνω, τρέχουσα ώρα)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR που προβλέπει το VOACAP από τον σταθμό μου προς όλο τον κόσμο (ή προς εμένα, αν στην καρτέλα Διάδοση λαμβάνω εγώ), με τις ρυθμίσεις της καρτέλας Διάδοση: τρόπος, ισχύς, κεραία, θόρυβος. Χρώματα όπως οι φούσκες· χωρίς χρώμα όπου δεν φτάνει το απαιτούμενο SNR. Μπάντα: αυτή που επιλέχθηκε επάνω (20 m αν όλες).
+Antenne di VOACAP…	Κεραίες VOACAP…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Οι κεραίες που έρχονται με το VOACAP (φάκελοι default και samples του itshfbc/antennas): κουρτίνες CCIR, ρόμβοι, log-periodic, κατακόρυφες, δίπολα, Yagi… υπολογισμένες με τις ρουτίνες του voacapl για κάθε MHz από 2 έως 30
+scegli l'antenna di VOACAP	επιλέξτε την κεραία VOACAP
+Antenna di VOACAP	Κεραία VOACAP
+Riconnetti	Επανασύνδεση

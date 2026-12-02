@@ -15,7 +15,7 @@ public sealed class SettingsWindow : Window
     {
         Title = "YA-GT — impostazioni";
         Icon = Ui.WindowIcon();
-        Width = 620; Height = 760; CanResize = true;
+        Width = 620; Height = 700; CanResize = true; Ui.FitToScreen(this);
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         Background = Ui.B(Ui.Th.Page);
 
@@ -198,7 +198,7 @@ public sealed class AboutWindow : Window
     {
         Title = "About YA-GT";
         Icon = Ui.WindowIcon();
-        Width = 620; Height = 640;
+        Width = 620; Height = 640; Ui.FitToScreen(this);
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         Background = Ui.B(Ui.Th.Page);
         var p = new StackPanel { Margin = new Thickness(18, 12), Spacing = 4 };
@@ -213,7 +213,7 @@ public sealed class AboutWindow : Window
                     VerticalAlignment = VerticalAlignment.Center,
                     Children =
                     {
-                        Ui.Label("YA-GT " + AppState.Version, 22, true),
+                        Ui.Label("YA-GT " + AppState.FullVersion, 22, true),
                         Ui.Label("Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli", 12, false, Ui.Th.Muted),
                         Ui.Label("Costantino Cerrotta • IC8TEM", 13, true, Ui.Th.Accent),
                     }
@@ -259,7 +259,7 @@ public sealed class UdpCheckWindow : Window
         _st = st;
         Title = "YA-GT — verifica UDP";
         Icon = Ui.WindowIcon();
-        Width = 760; Height = 560;
+        Width = 760; Height = 560; Ui.FitToScreen(this);
         WindowStartupLocation = WindowStartupLocation.CenterOwner;
         Background = Ui.B(Ui.Th.Page);
         var t = st.UdpTarget();

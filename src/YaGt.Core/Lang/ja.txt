@@ -430,3 +430,21 @@ Mare	海
 Suolo buono	良い地面
 Suolo medio	平均的な地面
 Suolo scarso	悪い地面
+ultimo dato {0}	最終データ {0}
+Copertura VOACAP: calcolo in corso…	VOACAP カバレッジ：計算中…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP カバレッジ {0}、{1:00} UTC、{2} {3:0} W、SSN {4:0}：{5} dB に届く場所の予測 SNR
+antenna di VOACAP	VOACAP アンテナ
+antenna di VOACAP non scelta	VOACAP アンテナが未選択
+Previsti aperti	予測で開
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	モデルは {1} 件中 {0} 件のスポットを開と予測（{2:0}%）；平均絶対誤差 {3:0.0} dB。毎時、数値は Dati/verifica-previsione.csv に記録されます。
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	開発版：自動チェックはオフ（手動でチェック可能）
+controllo non riuscito: {0}	チェック失敗：{0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub が応答しません（{0}）：{1} に再試行
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	PSKReporter、RBN、クラスターへの接続をすぐに開き直します（5 秒ごとに自動でも再試行します）
+Copertura VOACAP (banda in alto, ora attuale)	VOACAP カバレッジ（上のバンド、現在の時刻）
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	VOACAP が予測する自局から全世界への（伝搬タブで自分が受信なら自分への）SNR。伝搬タブの設定（モード、電力、アンテナ、ノイズ）を使用。色は吹き出しと同じ；必要な SNR に届かない所は色なし。バンド：上で選んだもの（全バンドなら 20 m）。
+Antenne di VOACAP…	VOACAP のアンテナ…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	VOACAP に付属するアンテナ（itshfbc/antennas の default と samples フォルダ）：CCIR カーテン、ロンビック、ログペリ、バーチカル、ダイポール、八木…voacapl のルーチンで 2〜30 MHz の各 MHz について計算
+scegli l'antenna di VOACAP	VOACAP アンテナを選んでください
+Antenna di VOACAP	VOACAP のアンテナ
+Riconnetti	再接続

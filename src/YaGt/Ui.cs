@@ -11,6 +11,31 @@ namespace YaGt.Core.Gui;
 /// <summary>Piccoli aiuti per costruire le finestre in codice, con i colori di YA-NEC.</summary>
 public static class Ui
 {
+    /// <summary>
+    /// Schermi piccoli (base comune IC8TEM, V6): all'apertura la finestra si stringe all'area di lavoro dello schermo (1366×768
+    /// compreso) e si ricentra; il contenuto scorre nelle sue ScrollViewer.
+    /// </summary>
+    public static void FitToScreen(Window w)
+    {
+        w.Opened += (_, _) =>
+        {
+            try
+            {
+                var scr = w.Screens.ScreenFromWindow(w) ?? w.Screens.Primary;
+                if (scr == null) return;
+                double sc = scr.Scaling <= 0 ? 1 : scr.Scaling;
+                var wa = scr.WorkingArea;
+                double maxW = wa.Width / sc - 16, maxH = wa.Height / sc - 16;
+                bool moved = false;
+                if (w.Bounds.Width > maxW) { w.Width = maxW; moved = true; }
+                if (w.Bounds.Height > maxH) { w.Height = maxH; moved = true; }
+                if (moved || w.Position.Y < wa.Y || w.Position.Y + w.Bounds.Height * sc > wa.Bottom)
+                    w.Position = new PixelPoint(wa.X + (int)Math.Max(0, (wa.Width - w.Width * sc) / 2), wa.Y + (int)Math.Max(0, (wa.Height - Math.Min(w.Height, maxH) * sc) / 2));
+            }
+            catch { }
+        };
+    }
+
     public static Theme Th = Theme.Get("chiaro");
     public static IBrush B(uint c) => AvaloniaCanvas.Brush(c);
 

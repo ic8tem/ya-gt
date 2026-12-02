@@ -430,3 +430,21 @@ Mare	바다
 Suolo buono	좋은 지면
 Suolo medio	보통 지면
 Suolo scarso	나쁜 지면
+ultimo dato {0}	마지막 데이터 {0}
+Copertura VOACAP: calcolo in corso…	VOACAP 커버리지: 계산 중…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP 커버리지 {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: {5} dB에 도달하는 곳의 예측 SNR
+antenna di VOACAP	VOACAP 안테나
+antenna di VOACAP non scelta	VOACAP 안테나 선택 안 됨
+Previsti aperti	예측 개통
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	모델은 {1}개 스팟 중 {0}개를 개통으로 봄 ({2:0}%); 평균 절대 오차 {3:0.0} dB. 매시간 수치가 Dati/verifica-previsione.csv에 기록됩니다.
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	개발 버전: 자동 확인 꺼짐 (수동 확인 가능)
+controllo non riuscito: {0}	확인 실패: {0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub 응답 없음 ({0}): {1}에 재시도
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	PSKReporter, RBN, 클러스터 연결을 즉시 다시 엽니다 (5초마다 스스로도 재시도)
+Copertura VOACAP (banda in alto, ora attuale)	VOACAP 커버리지 (위쪽 밴드, 현재 시간)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	VOACAP이 예측한 내 국에서 전 세계로의 (전파 탭에서 내가 수신하면 나에게로의) SNR, 전파 탭 설정 사용: 모드, 출력, 안테나, 잡음. 색은 말풍선과 같음; 필요한 SNR에 못 미치는 곳은 색 없음. 밴드: 위에서 선택한 것 (전체면 20 m).
+Antenne di VOACAP…	VOACAP 안테나…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	VOACAP과 함께 제공되는 안테나 (itshfbc/antennas의 default 및 samples 폴더): CCIR 커튼, 롬빅, 로그 주기, 버티컬, 다이폴, Yagi… voacapl 루틴으로 2~30 MHz 각 MHz에 대해 계산
+scegli l'antenna di VOACAP	VOACAP 안테나를 선택하세요
+Antenna di VOACAP	VOACAP 안테나
+Riconnetti	다시 연결

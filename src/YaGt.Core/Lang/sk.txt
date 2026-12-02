@@ -430,3 +430,21 @@ Mare	More
 Suolo buono	Dobrá pôda
 Suolo medio	Priemerná pôda
 Suolo scarso	Zlá pôda
+ultimo dato {0}	posledné dáta {0}
+Copertura VOACAP: calcolo in corso…	Pokrytie VOACAP: počíta sa…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	Pokrytie VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: predpovedaný SNR tam, kde sa dosiahne {5} dB
+antenna di VOACAP	anténa VOACAP
+antenna di VOACAP non scelta	anténa VOACAP nevybraná
+Previsti aperti	Predpovedané otvorené
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	Model dával otvorených {0} spotov z {1} ({2:0} %); priemerná absolútna odchýlka {3:0.0} dB. Každú hodinu idú čísla do Dati/verifica-previsione.csv.
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	vývojová verzia: automatická kontrola vypnutá (dá sa skontrolovať ručne)
+controllo non riuscito: {0}	kontrola zlyhala: {0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub neodpovedá ({0}): ďalší pokus o {1}
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Hneď znova otvorí spojenia s PSKReporter, RBN a clustermi (samy to skúšajú každých 5 sekúnd)
+Copertura VOACAP (banda in alto, ora attuale)	Pokrytie VOACAP (pásmo hore, aktuálna hodina)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR predpovedaný VOACAP z mojej stanice do celého sveta (alebo ku mne, ak na karte Šírenie prijímam ja), s nastaveniami karty Šírenie: druh prevádzky, výkon, anténa, šum. Farby ako bubliny; bez farby tam, kde sa nedosiahne požadovaný SNR. Pásmo: zvolené hore (20 m, ak všetky).
+Antenne di VOACAP…	Antény VOACAP…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Antény, ktoré prichádzajú s VOACAP (priečinky default a samples v itshfbc/antennas): záclony CCIR, kosoštvorce, log-periodické, vertikály, dipóly, Yagi… vypočítané rutinami voacapl pre každý MHz od 2 do 30
+scegli l'antenna di VOACAP	vyberte anténu VOACAP
+Antenna di VOACAP	Anténa VOACAP
+Riconnetti	Znova pripojiť

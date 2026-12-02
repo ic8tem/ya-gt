@@ -11,11 +11,11 @@ namespace YaGt.Core.Prop;
 
 public static class AntModels
 {
-    public const int Iso = 0, Dipole = 1, InvV = 2, Vert14 = 3, Vert58 = 4, Yagi2 = 5, Yagi6 = 9, Moxon = 10, Quad = 11, Delta = 12, File = 13;
+    public const int Iso = 0, Dipole = 1, InvV = 2, Vert14 = 3, Vert58 = 4, Yagi2 = 5, Yagi6 = 9, Moxon = 10, Quad = 11, Delta = 12, File = 13, VoaLib = 14;
     public static readonly string[] Names =
     {
         "Isotropa", "Dipolo", "V invertita", "Verticale λ/4", "Verticale 5/8 λ", "Yagi 2 el.", "Yagi 3 el.", "Yagi 4 el.",
-        "Yagi 5 el.", "Yagi 6 el.", "Moxon", "Quad (1 el.)", "Delta loop", "File VOACAP",
+        "Yagi 5 el.", "Yagi 6 el.", "Moxon", "Quad (1 el.)", "Delta loop", "File VOACAP", "Antenna di VOACAP",
     };
     public static readonly string[] GroundNames = { "Mare", "Suolo buono", "Suolo medio", "Suolo scarso" };
     public static readonly double[] GroundEps = { 81, 20, 13, 5 };
@@ -298,6 +298,7 @@ public static class AntModels
     {
         if (m == Iso) return L.T("isotropa (0 dBi)");
         if (m == File) return L.T("file VOACAP");
+        if (m == VoaLib) return L.T("antenna di VOACAP");
         return IsVertical(m) && heightM <= 1 ? L.F("{0} a terra", L.T(Names[m])) : L.F("{0} a {1:0} m", L.T(Names[m]), heightM);
     }
 }

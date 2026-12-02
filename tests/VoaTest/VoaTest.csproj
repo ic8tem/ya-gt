@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Prova del motore VOACAP di YA-GT contro i risultati di DVOACAP (SampleIO di DVOACAP, licenza MIT): 240 casi. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>YaGt.Core.Prop</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\src\YaGt.Core\Prop\VoaTypes.cs;..\..\src\YaGt.Core\Prop\VoaGeo.cs;..\..\src\YaGt.Core\Prop\VoaMaps.cs;..\..\src\YaGt.Core\Prop\VoaIono.cs;..\..\src\YaGt.Core\Prop\VoaMuf.cs;..\..\src\YaGt.Core\Prop\VoaNoise.cs;..\..\src\YaGt.Core\Prop\VoaEngine.cs" />
+    <EmbeddedResource Include="..\..\src\YaGt.Core\Assets\voacap-dati.gz" LogicalName="YaGt.Assets.voacap.bin.gz" WithCulture="false" />
+    <None Include="dati\*.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

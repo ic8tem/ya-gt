@@ -430,3 +430,21 @@ Mare	Deniz
 Suolo buono	İyi zemin
 Suolo medio	Orta zemin
 Suolo scarso	Zayıf zemin
+ultimo dato {0}	son veri {0}
+Copertura VOACAP: calcolo in corso…	VOACAP kapsama: hesaplanıyor…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP kapsama {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: {5} dB'ye ulaşılan yerde öngörülen SNR
+antenna di VOACAP	VOACAP anteni
+antenna di VOACAP non scelta	VOACAP anteni seçilmedi
+Previsti aperti	Açık öngörülen
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	Model {1} spotun {0} tanesini açık veriyordu (%{2:0}); ortalama mutlak sapma {3:0.0} dB. Her saat sayılar Dati/verifica-previsione.csv dosyasına yazılır.
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	geliştirme sürümü: otomatik denetim kapalı (elle denetlenebilir)
+controllo non riuscito: {0}	denetim başarısız: {0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub yanıt vermiyor ({0}): {1} saatinde yeniden denenecek
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	PSKReporter, RBN ve kümelerle bağlantıları hemen yeniden açar (kendileri de her 5 saniyede bir dener)
+Copertura VOACAP (banda in alto, ora attuale)	VOACAP kapsama (üstteki bant, şimdiki saat)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	VOACAP'ın istasyonumdan tüm dünyaya (ya da Yayılım sekmesinde alan bensem bana doğru) öngördüğü SNR, Yayılım sekmesinin ayarlarıyla: mod, güç, anten, gürültü. Renkler baloncuklardaki gibi; gerekli SNR'ye ulaşılmayan yerde renk yok. Bant: üstte seçilen (hepsi seçiliyse 20 m).
+Antenne di VOACAP…	VOACAP antenleri…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	VOACAP ile gelen antenler (itshfbc/antennas içindeki default ve samples klasörleri): CCIR perdeleri, eşkenar dörtgenler, log-periyodikler, dikeyler, dipoller, Yagi'ler… voacapl yordamlarıyla 2'den 30'a her MHz için hesaplanmış
+scegli l'antenna di VOACAP	VOACAP antenini seçin
+Antenna di VOACAP	VOACAP anteni
+Riconnetti	Yeniden bağlan

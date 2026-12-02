@@ -193,6 +193,8 @@ public sealed class MainForm : Form
     readonly AppState _st;
     readonly MapPanel _map;
     readonly Label _status, _conn, _hover, _clock;
+    TabControl _tabs;
+    Form _tourWin;
     readonly Timer _tick;
     readonly ToolTip _tips = new ToolTip();
     ComboBox _lotwTag;
@@ -203,7 +205,7 @@ public sealed class MainForm : Form
     public MainForm(AppState st)
     {
         _st = st;
-        Text = $"YA-GT {AppState.Version} (Windows 7) — {st.MyCall} {st.MyLoc}";
+        Text = $"YA-GT {AppState.FullVersion} (Windows 7) — {st.MyCall} {st.MyLoc}";
         Icon = W.AppIcon();
         AutoScaleMode = AutoScaleMode.Dpi;
         StartPosition = FormStartPosition.CenterScreen;
@@ -224,7 +226,11 @@ public sealed class MainForm : Form
         // la riga del mouse (locatore, coordinate, distanza) sta in cima alla barra, con margine sotto: non finisce sotto il bordo
         var bottom = new Panel { Dock = DockStyle.Bottom, Height = 70, BackColor = W.C(W.Th.Bar), Padding = new Padding(8, 3, 8, 10) };
         var row1 = new Panel { Dock = DockStyle.Top, Height = 18 };
-        row1.Controls.Add(_conn); row1.Controls.Add(_clock);
+        var reconnect = W.Button("Riconnetti", () => st.ReconnectAll());
+        reconnect.Dock = DockStyle.Right; reconnect.AutoSize = false; reconnect.Height = 18; reconnect.Width = (int)(90 * W.Factor); reconnect.Margin = new Padding(0);
+        reconnect.Font = W.MakeFont(7.5f, FontStyle.Regular);
+        _tips.SetToolTip(reconnect, L.T("Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)"));
+        row1.Controls.Add(_conn); row1.Controls.Add(reconnect); row1.Controls.Add(_clock);
         bottom.Controls.Add(_status); bottom.Controls.Add(row1); bottom.Controls.Add(_hover);
 
         var left = _left = new FlowLayoutPanel { Dock = DockStyle.Left, Width = (int)(262 * W.Factor * 9 / 8), FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true, BackColor = W.C(W.Th.Panel), Padding = new Padding(8, 4, 4, 8) };
@@ -233,7 +239,7 @@ public sealed class MainForm : Form
         // al centro due linguette: la mappa e la previsione di propagazione (sperimentale)
         _map.Dock = DockStyle.Fill;
         _prop = new PropPage(st, Theme.Get(st.ThemeKey)) { Dock = DockStyle.Fill };
-        var tabs = new TabControl { Dock = DockStyle.Fill, Font = W.Ui };
+        var tabs = _tabs = new TabControl { Dock = DockStyle.Fill, Font = W.Ui };
         var tMap = new TabPage("Mappa"); tMap.Controls.Add(_map);
         var tProp = new TabPage("Propagazione (sperimentale)"); tProp.Controls.Add(_prop);
         tabs.TabPages.Add(tMap); tabs.TabPages.Add(tProp);
@@ -256,15 +262,17 @@ public sealed class MainForm : Form
         };
         st.UdpProblems += r => { try { BeginInvoke((Action)(() => { using (var f = new UdpCheckForm(st, r)) f.ShowDialog(this); })); } catch { } };
         // Windows: setup della versione nuova scaricato e controllato con la firma: si chiede se installarlo subito
-        Updater.SetupReady += (v, pkg) =>
+        // avviso del setup pronto: dal controllo automatico non ruba la tastiera e Invio vale "Più tardi";
+        // dal pulsante "Controlla adesso" viene davanti (base comune IC8TEM, V2)
+        Updater.SetupReady += (v, pkg, manual) =>
         {
             try
             {
                 BeginInvoke((Action)(() =>
                 {
-                    if (MessageBox.Show(this, L.F("È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.", v),
-                            L.T("YA-GT — aggiornamento"), MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes && Updater.RunSetup(pkg))
-                        Close();
+                    var f = new UpdateAskForm(L.F("È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.", v), manual);
+                    f.Install += () => { if (Updater.RunSetup(pkg)) Close(); };
+                    if (manual) f.ShowDialog(this); else f.Show(this);
                 }));
             }
             catch { }
@@ -278,6 +286,8 @@ public sealed class MainForm : Form
         var left = _st.NextRefresh - now;
         _clock.Text = L.F("{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}", now, left.TotalSeconds > 0 ? $"{(int)left.TotalMinutes}:{left.Seconds:00}" : "—");
         if (now.Second == 0) _map.Invalidate();
+        if (now.Second % 10 == 0) _conn.Text = _st.ConnectionsText();   // l'ora dell'ultimo dato invecchia
+        _st.RequestCoverage();
     }
 
     /// <summary>Cambia la grandezza di tutte le scritte della finestra (si leggono prima tutte, poi si cambiano: niente doppio ingrandimento).</summary>
@@ -321,6 +331,7 @@ public sealed class MainForm : Form
         var gl = new Label { Text = YaGt.Core.L.F("Grandezza {0} %", _st.UiScale), ForeColor = W.C(W.Th.BandFg), AutoSize = true, Margin = new Padding(14, 8, 2, 2) };
         var gs = new TrackBar { Minimum = 8, Maximum = 15, Value = Math.Max(8, Math.Min(15, _st.UiScale / 10)), TickFrequency = 1, SmallChange = 1, LargeChange = 1,
                                 Width = 120, AutoSize = false, Height = 28, BackColor = W.C(W.Th.Band), Margin = new Padding(2, 2, 2, 0) };
+        W.GuardWheel(gs);
         _tips.SetToolTip(gs, YaGt.Core.L.T("Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini."));
         gs.ValueChanged += (_, _) =>
         {
@@ -359,6 +370,9 @@ public sealed class MainForm : Form
         p.Controls.Add(Ind(Track(_st.Kc2gAlpha, v => { _st.Kc2gAlpha = v; Redraw(); })));
         p.Controls.Add(W.Check("Aurora NOAA (OVATION)", _st.LayerAurora, v => { _st.LayerAurora = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.Invalidate(); }));
         p.Controls.Add(Ind(Track(_st.AuroraAlpha, v => { _st.AuroraAlpha = v; Redraw(); })));
+        p.Controls.Add(W.Check("Copertura VOACAP (banda in alto, ora attuale)", _st.LayerCoverage, v => { _st.LayerCoverage = v; _st.SaveSettings(); _st.RequestCoverage(); _map.Invalidate(); }, _tips,
+            "SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte)."));
+        p.Controls.Add(Ind(Track(_st.CoverageAlpha, v => { _st.CoverageAlpha = v; Redraw(); })));
         p.Controls.Add(W.Check("Quadrati (LoTW + log)", _st.LayerLotw, v => { _st.LayerLotw = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _st.Rebuild(); }, _tips, "Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)"));
         _lotwTag = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 190 };
         FillLotwTags();
@@ -386,6 +400,7 @@ public sealed class MainForm : Form
     TrackBar Track(int value, Action<int> changed)
     {
         var t = new TrackBar { Minimum = 10, Maximum = 100, TickFrequency = 10, Value = Math.Max(10, Math.Min(100, value)), Width = 170, Height = 30, AutoSize = false };
+        W.GuardWheel(t);
         _tips.SetToolTip(t, L.T("Opacità"));
         t.ValueChanged += (_, _) => changed(t.Value);
         return t;
@@ -429,11 +444,42 @@ public sealed class MainForm : Form
                 case 2: _st.Proj = ProjKind.Azimuthal; break;
                 case 3: _st.LayerPaths = true; break;
                 case 4: _st.Proj = ProjKind.Mercator; _st.LayerLotw = true; _st.Rebuild(); break;
+                // linguetta Propagazione verso il Nord America, Yagi 3 elementi, poi la finestra delle antenne per banda
+                case 5: _st.Prop.AntModel = YaGt.Core.Prop.AntModels.Yagi2 + 1; _st.Prop.AntHeight = 15; _st.PropLoc = "FN31"; _tabs.SelectedIndex = 1; _st.RequestProp(true); break;
+                case 6: _tourWin = _prop.TourBandDialog(); break;
+                // mappa con la copertura VOACAP dei 20 m
+                case 7: try { _tourWin?.Close(); } catch { } _tabs.SelectedIndex = 0; _st.LayerLotw = false; _st.BandFilter = "20m"; _st.LayerCoverage = true; _st.Rebuild(); _st.RequestCoverage(); break;
                 default: t.Stop(); break;
             }
             _map.Invalidate();
         };
         t.Start();
+    }
+}
+
+/// <summary>Avviso dell'aggiornamento pronto: "Più tardi" è il pulsante predefinito; se viene dal controllo automatico non si attiva.</summary>
+public sealed class UpdateAskForm : Form
+{
+    readonly bool _activate;
+    public event Action Install;
+    protected override bool ShowWithoutActivation => !_activate;
+
+    public UpdateAskForm(string text, bool activate)
+    {
+        _activate = activate;
+        Text = L.T("YA-GT — aggiornamento");
+        Icon = W.AppIcon();
+        FormBorderStyle = FormBorderStyle.FixedDialog; MaximizeBox = false; MinimizeBox = false; ShowInTaskbar = true;
+        StartPosition = FormStartPosition.CenterParent;
+        Font = W.Ui; BackColor = W.C(W.Th.Page);
+        AutoSize = true; AutoSizeMode = AutoSizeMode.GrowAndShrink; Padding = new Padding(14);
+        var msg = new Label { Text = text, AutoSize = true, MaximumSize = new Size(440, 0), Dock = DockStyle.Top, Padding = new Padding(0, 0, 0, 10) };
+        var row = new FlowLayoutPanel { FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Dock = DockStyle.Top };
+        var later = W.Button(L.T("Più tardi"), () => Close(), true);
+        var yes = W.Button(L.T("Installa adesso"), () => { Close(); Install?.Invoke(); });
+        row.Controls.Add(later); row.Controls.Add(yes);
+        Controls.Add(row); Controls.Add(msg);
+        AcceptButton = later; CancelButton = later;
     }
 }
 
@@ -638,7 +684,7 @@ public sealed class AboutForm : Form
         var p = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoScroll = true, Padding = new Padding(16, 10, 10, 10) };
         var head = new Panel { Size = new Size(570, 80) };
         head.Controls.Add(new PictureBox { Image = W.Logo(), SizeMode = PictureBoxSizeMode.Zoom, Bounds = new Rectangle(0, 4, 72, 72) });
-        head.Controls.Add(new Label { Text = "YA-GT " + AppState.Version + " (Windows 7)", Font = W.MakeFont(15, FontStyle.Bold), AutoSize = true, Location = new Point(84, 4) });
+        head.Controls.Add(new Label { Text = "YA-GT " + AppState.FullVersion + " (Windows 7)", Font = W.MakeFont(15, FontStyle.Bold), AutoSize = true, Location = new Point(84, 4) });
         head.Controls.Add(new Label { Text = "Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli", ForeColor = W.C(W.Th.Muted), AutoSize = true, Location = new Point(86, 36) });
         head.Controls.Add(new Label { Text = "Costantino Cerrotta • IC8TEM", Font = W.UiBold, ForeColor = W.C(W.Th.Accent), AutoSize = true, Location = new Point(86, 56) });
         p.Controls.Add(head);
@@ -834,6 +880,23 @@ public sealed class PropPage : Panel
         bar.Controls.Add(W.Combo(YaGt.Core.Prop.AntModels.GroundNames, p.Ground, i => { p.Ground = i; Changed(); }, 105));
         bar.Controls.Add(W.Button("Per banda…", BandDialog));
         bar.Controls.Add(W.Button("File VOACAP…", PickAntenna));
+        // le antenne di VOACAP (itshfbc/antennas di voacapl) già dentro YA-GT
+        var lib = YaGt.Core.Prop.VoaLibrary.All;
+        if (lib.Count > 0)
+        {
+            int sel = 0;
+            for (int i = 0; i < lib.Count; i++) if (string.Equals(lib[i].Name, p.VoaLibName, StringComparison.OrdinalIgnoreCase)) sel = i + 1;
+            var libCombo = W.Combo(new[] { "Antenne di VOACAP…" }.Concat(lib.Select(a => a.ToString())).ToArray(), sel, i =>
+            {
+                if (i <= 0) return;
+                p.VoaLibName = lib[i - 1].Name;
+                if (model.SelectedIndex != YaGt.Core.Prop.AntModels.VoaLib) model.SelectedIndex = YaGt.Core.Prop.AntModels.VoaLib;
+                else { _ant.Text = AntText(); Changed(); }
+            }, 210);
+            libCombo.DropDownWidth = 420;
+            _tips.SetToolTip(libCombo, L.T("Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30"));
+            bar.Controls.Add(libCombo);
+        }
         _ant = W.Label(AntText(), false, W.Th.Muted);
         bar.Controls.Add(_ant);
         bar.Controls.Add(W.Check("Rotativa (punta la stazione)", p.AntRotating, v => { p.AntRotating = v; Changed(); }, _tips, "Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto"));
@@ -863,22 +926,28 @@ public sealed class PropPage : Panel
         var p = _st.Prop;
         var parts = new List<string>();
         if (p.AntModel == YaGt.Core.Prop.AntModels.File) parts.Add(string.IsNullOrWhiteSpace(p.AntFile) ? L.T("nessun file scelto") : Path.GetFileName(p.AntFile));
+        if (p.AntModel == YaGt.Core.Prop.AntModels.VoaLib) parts.Add(YaGt.Core.Prop.VoaLibrary.Find(p.VoaLibName)?.Name ?? L.T("scegli l'antenna di VOACAP"));
         if (p.PerBand) parts.Add(L.T("antenne per banda"));
         return string.Join(" · ", parts);
     }
 
     /// <summary>Finestra delle antenne per banda: per ogni banda il modello e l'altezza, oppure "come la mia antenna".</summary>
-    void BandDialog()
+    /// <summary>Apre la finestra senza bloccare (per la prova automatica su GitHub) e la restituisce.</summary>
+    public Form TourBandDialog() => BandDialog(false);
+
+    void BandDialog() => BandDialog(true);
+
+    Form BandDialog(bool modal)
     {
         var p = _st.Prop;
         int nb = PropTable.BandNames.Length;
         var names = new[] { "come la mia antenna" }.Concat(YaGt.Core.Prop.AntModels.Names).ToArray();
-        using (var f = new Form
+        var f = new Form
         {
             Text = L.T("Antenne per banda"), FormBorderStyle = FormBorderStyle.FixedDialog, MaximizeBox = false, MinimizeBox = false,
             StartPosition = FormStartPosition.CenterParent, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, BackColor = W.C(W.Th.Page),
             Font = W.Ui, Padding = new Padding(10), ShowInTaskbar = false,
-        })
+        };
         {
             var tl = new TableLayoutPanel { ColumnCount = 4, AutoSize = true, Dock = DockStyle.Top };
             var combos = new ComboBox[nb]; var boxes = new TextBox[nb];
@@ -914,11 +983,14 @@ public sealed class PropPage : Panel
             f.Controls.Add(buttons);
             f.Controls.Add(tl);
             f.Controls.Add(note);
+            if (!modal) { f.Show(this); return f; }
             if (f.ShowDialog(this) == DialogResult.OK)
             {
                 _ant.Text = AntText();
                 _st.SaveSettings(); _st.RequestProp(true); _table.Invalidate();
             }
+            f.Dispose();
+            return null;
         }
     }
 

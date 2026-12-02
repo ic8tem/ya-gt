@@ -430,3 +430,21 @@ Mare	海面
 Suolo buono	良好地面
 Suolo medio	一般地面
 Suolo scarso	较差地面
+ultimo dato {0}	最后数据 {0}
+Copertura VOACAP: calcolo in corso…	VOACAP 覆盖：计算中…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP 覆盖 {0}，{1:00} UTC，{2} {3:0} W，SSN {4:0}：在达到 {5} dB 处的预测 SNR
+antenna di VOACAP	VOACAP 天线
+antenna di VOACAP non scelta	未选择 VOACAP 天线
+Previsti aperti	预测开通
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	模型认为 {1} 个点中 {0} 个开通（{2:0}%）；平均绝对误差 {3:0.0} dB。每小时数据写入 Dati/verifica-previsione.csv。
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	开发版：自动检查已关闭（可手动检查）
+controllo non riuscito: {0}	检查失败：{0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub 无响应（{0}）：将于 {1} 重试
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	立即重新打开与 PSKReporter、RBN 和集群的连接（它们也会每 5 秒自行重试）
+Copertura VOACAP (banda in alto, ora attuale)	VOACAP 覆盖（上方波段，当前小时）
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	VOACAP 预测的从我的电台到全世界（若在传播选项卡中由我接收，则为到我）的 SNR，使用传播选项卡的设置：模式、功率、天线、噪声。颜色同气泡；达不到所需 SNR 处不着色。波段：上方所选（全部时为 20 m）。
+Antenne di VOACAP…	VOACAP 天线…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	VOACAP 自带的天线（itshfbc/antennas 中的 default 和 samples 文件夹）：CCIR 幕帘、菱形、对数周期、垂直、偶极、Yagi…用 voacapl 的例程按 2 至 30 每个 MHz 计算
+scegli l'antenna di VOACAP	选择 VOACAP 天线
+Antenna di VOACAP	VOACAP 天线
+Riconnetti	重新连接

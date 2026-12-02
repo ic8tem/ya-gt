@@ -138,7 +138,39 @@ public static class W
         foreach (var i in items) c.Items.Add(L.T(i));
         if (c.Items.Count > 0) c.SelectedIndex = Math.Max(0, Math.Min(c.Items.Count - 1, selected));
         c.SelectedIndexChanged += (_, _) => { if (c.SelectedIndex >= 0) changed(c.SelectedIndex); };
+        GuardWheel(c);
         return c;
+    }
+
+    /// <summary>
+    /// Base comune IC8TEM (V6): in Windows la rotella va al campo che ha il fuoco anche se il mouse è altrove; così scorrendo un
+    /// pannello si cambierebbe una tendina o un cursore per sbaglio. Qui la rotella cambia il campo solo col mouse sopra (dopo
+    /// averlo cliccato); altrimenti fa scorrere il pannello sotto il mouse.
+    /// </summary>
+    public static void GuardWheel(Control c)
+    {
+        c.MouseWheel += (_, e) =>
+        {
+            if (c is ComboBox cb && cb.DroppedDown) return;
+            if (c.ClientRectangle.Contains(c.PointToClient(Cursor.Position))) return;
+            if (e is HandledMouseEventArgs h) h.Handled = true;
+            // scorre il pannello che sta sotto il mouse
+            var p = c.FindForm()?.GetChildAtPoint(c.FindForm().PointToClient(Cursor.Position));
+            Control under = p;
+            while (under != null)
+            {
+                var deeper = under.GetChildAtPoint(under.PointToClient(Cursor.Position));
+                if (deeper == null) break;
+                under = deeper;
+            }
+            for (var x = under; x != null; x = x.Parent)
+                if (x is ScrollableControl sc && sc.AutoScroll && sc.VerticalScroll.Visible)
+                {
+                    int v = sc.VerticalScroll.Value - Math.Sign(e.Delta) * Math.Max(20, sc.VerticalScroll.SmallChange * 3);
+                    sc.AutoScrollPosition = new Point(-sc.AutoScrollPosition.X, Math.Max(0, v));
+                    break;
+                }
+        };
     }
 
     /// <summary>Traduce i testi fissi di una finestra appena costruita (titolo, scritte, pulsanti, caselle): la chiave è la frase italiana.</summary>

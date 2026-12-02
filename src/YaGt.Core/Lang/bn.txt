@@ -430,3 +430,21 @@ Mare	সমুদ্র
 Suolo buono	ভালো মাটি
 Suolo medio	মাঝারি মাটি
 Suolo scarso	দুর্বল মাটি
+ultimo dato {0}	সর্বশেষ ডেটা {0}
+Copertura VOACAP: calcolo in corso…	VOACAP কভারেজ: গণনা চলছে…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	VOACAP কভারেজ {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: যেখানে {5} dB পৌঁছায় সেখানে প্রত্যাশিত SNR
+antenna di VOACAP	VOACAP অ্যান্টেনা
+antenna di VOACAP non scelta	VOACAP অ্যান্টেনা বাছাই হয়নি
+Previsti aperti	প্রত্যাশিত খোলা
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	মডেল {1}টির মধ্যে {0}টি স্পট খোলা বলেছিল ({2:0}%); গড় পরম ত্রুটি {3:0.0} dB। প্রতি ঘণ্টায় সংখ্যাগুলি Dati/verifica-previsione.csv-এ যায়।
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	উন্নয়ন সংস্করণ: স্বয়ংক্রিয় যাচাই বন্ধ (হাতে যাচাই করা যায়)
+controllo non riuscito: {0}	যাচাই ব্যর্থ: {0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub সাড়া দিচ্ছে না ({0}): {1}-এ আবার চেষ্টা
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	PSKReporter, RBN ও ক্লাস্টারগুলির সংযোগ সঙ্গে সঙ্গে আবার খোলে (নিজেরাও প্রতি 5 সেকেন্ডে চেষ্টা করে)
+Copertura VOACAP (banda in alto, ora attuale)	VOACAP কভারেজ (উপরের ব্যান্ড, বর্তমান ঘণ্টা)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	আমার স্টেশন থেকে সারা বিশ্বে (বা আমার দিকে, যদি প্রোপাগেশন ট্যাবে আমি গ্রহণ করি) VOACAP-এর প্রত্যাশিত SNR, প্রোপাগেশন ট্যাবের সেটিংস দিয়ে: মোড, শক্তি, অ্যান্টেনা, শব্দ। রং বুদবুদের মতো; যেখানে প্রয়োজনীয় SNR পৌঁছায় না সেখানে রং নেই। ব্যান্ড: উপরে বাছাই করা (সব হলে 20 m)।
+Antenne di VOACAP…	VOACAP অ্যান্টেনা…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	VOACAP-এর সাথে আসা অ্যান্টেনা (itshfbc/antennas-এর default ও samples ফোল্ডার): CCIR পর্দা, রম্বিক, লগ-পিরিয়ডিক, উল্লম্ব, ডাইপোল, Yagi… voacapl-এর রুটিন দিয়ে 2 থেকে 30 পর্যন্ত প্রতি MHz-এর জন্য গণনা করা
+scegli l'antenna di VOACAP	VOACAP অ্যান্টেনা বাছাই করুন
+Antenna di VOACAP	VOACAP অ্যান্টেনা
+Riconnetti	আবার সংযোগ

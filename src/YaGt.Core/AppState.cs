@@ -80,6 +80,63 @@ public sealed class AppState
     string _propKey = "";
     bool _propAgain;
 
+    // --- mappa di copertura VOACAP (livello)
+    public PropCoverage Coverage;
+    public volatile bool CoverageBusy;
+    string _covKey = "";
+
+    /// <summary>Banda della copertura: quella scelta in alto se è una banda HF della tabella, altrimenti 20 m.</summary>
+    public int CoverageBand
+    {
+        get
+        {
+            int b = Array.IndexOf(PropTable.BandNames, BandFilter ?? "");
+            return b >= 0 ? b : Array.IndexOf(PropTable.BandNames, "20m");
+        }
+    }
+
+    /// <summary>Ricalcola la copertura se il livello è acceso ed è cambiata la banda, l'ora o un'impostazione (si chiama ogni secondo).</summary>
+    public void RequestCoverage()
+    {
+        if (!LayerCoverage || CoverageBusy || !Locator.TryToLatLon(MyLoc, out var home)) return;
+        var s = Prop.Clone();
+        var now = DateTime.UtcNow;
+        int band = CoverageBand;
+        double corr = 0;
+        var pr = PropResult;
+        if (pr?.Checks != null && pr.Checks.TryGetValue(PropTable.BandNames[band], out var bc) && bc.WithSnr > 0) corr = bc.Corr;
+        string key = string.Join("|", home.ToString(), band, now.ToString("yyyyMMddHH"), s.Mode, s.ReqSnr, s.PowerW, s.Noise, s.MinAngleDeg, s.Reverse,
+            s.SsnMode, s.SsnManual, s.AntFile, s.AntRotating, s.AntBearing, s.Terrain, s.TerrainLoc, s.AntModel, s.AntHeight, s.Ground,
+            string.Join(",", s.BandAnts), s.VoaLibName, Math.Round(corr), SpaceWx.Ssn);
+        if (key == _covKey) return;
+        _covKey = key;
+        CoverageBusy = true;
+        Updated?.Invoke();
+        Task.Run(async () =>
+        {
+            try
+            {
+                if (s.SsnMode != "manual" && (DateTime.UtcNow - SpaceWx.Loaded).TotalHours >= 3)
+                    await SpaceWx.LoadAsync(Http, CancellationToken.None);
+                double ssn = s.SsnMode != "manual" && SpaceWx.Ssn.HasValue ? SpaceWx.Ssn.Value : s.SsnManual;
+                if (s.Terrain)
+                {
+                    try { Glo30.Folder = Settings.DataDir; await Glo30.PrepareAsync(Http, PropForecast.TerrainPos(s, home), 6, CancellationToken.None); }
+                    catch { s.Terrain = false; }
+                }
+                var c = PropCoverage.Compute(home, s, ssn, now, band, corr, CancellationToken.None);
+                c.Version = (Coverage?.Version ?? 0) + 1;
+                Coverage = c;
+            }
+            catch (Exception ex) { ErrorLog.Write("mappa di copertura", ex); }
+            finally
+            {
+                CoverageBusy = false;
+                Updated?.Invoke();
+            }
+        });
+    }
+
     /// <summary>Destinazione della previsione: il locatore scritto, altrimenti la stazione cliccata.</summary>
     public bool PropTarget(out LatLon pos, out string call)
     {
@@ -99,7 +156,7 @@ public sealed class AppState
         }
         var s = Prop.Clone();
         string key = string.Join("|", pos.ToString(), call, s.Mode, s.ReqSnr, s.PowerW, s.Noise, s.MinAngleDeg, s.Reverse, s.LongPath, s.SsnMode, s.SsnManual,
-                                 s.AntFile, s.AntRotating, s.AntBearing, s.Nowcast, MyLoc, s.Terrain, s.TerrainLoc, s.AntModel, s.AntHeight, s.Ground, string.Join(",", s.BandAnts));
+                                 s.AntFile, s.AntRotating, s.AntBearing, s.Nowcast, MyLoc, s.Terrain, s.TerrainLoc, s.AntModel, s.AntHeight, s.Ground, string.Join(",", s.BandAnts), s.VoaLibName);
         bool stale = PropResult == null || (DateTime.UtcNow - PropResult.Computed).TotalMinutes >= 10 || PropResult.Computed.Hour != DateTime.UtcNow.Hour;
         if (!force && key == _propKey && !stale) return;
         if (PropBusy) { _propAgain = true; return; }
@@ -128,6 +185,7 @@ public sealed class AppState
                 }
                 var now = DateTime.UtcNow;
                 var res = PropForecast.Compute(Home, pos, call, s, ssn, src, SpaceWx.Kp, now, Spots.Snapshot(now, 60));
+                PropVerifyLog.Write(res.Checks, now, MyCall);
                 if (terrErr != "") res.AntName = L.F("⚠ terreno non disponibile ({0})", terrErr) + (res.AntName != "" ? " · " + res.AntName : "");
                 PropResult = res;
             }
@@ -179,6 +237,8 @@ public sealed class AppState
     public LatLon Home;
 
     // --- livelli (tutti attivabili a scelta)
+    public bool LayerCoverage;
+    public int CoverageAlpha = 60;
     public bool LayerStats, LayerGrid, LayerGreyline, LayerKc2g, LayerAurora, LayerHeardMe, LayerIHeard, LayerDecodes, LayerLotw, LayerQLog, LayerPaths;
     public string Kc2gMetric = "mufd";
     public int Kc2gAlpha = 85, AuroraAlpha = 70;   // percento
@@ -237,6 +297,24 @@ public sealed class AppState
         }
     }
 
+    /// <summary>Numero di collaudo delle compilazioni di prova fatte su GitHub (vuoto nelle versioni pubblicate).</summary>
+    public static string Collaudo
+    {
+        get
+        {
+            try
+            {
+                foreach (var a in typeof(AppState).Assembly.GetCustomAttributes(typeof(System.Reflection.AssemblyMetadataAttribute), false))
+                    if (a is System.Reflection.AssemblyMetadataAttribute m && m.Key == "Collaudo") return m.Value ?? "";
+            }
+            catch { }
+            return "";
+        }
+    }
+
+    /// <summary>Versione esatta per il titolo e l'About: 1.4.0, oppure 1.4.0-collaudo.812.</summary>
+    public static string FullVersion => Collaudo == "" ? Version : Version + "-collaudo." + Collaudo;
+
     // ------------------------------------------------------------------ impostazioni
 
     void LoadSettings()
@@ -248,6 +326,8 @@ public sealed class AppState
         LayerGreyline = S.GetBool("layer_greyline", true);
         LayerKc2g = S.GetBool("layer_kc2g", false);
         LayerAurora = S.GetBool("layer_aurora", false);
+        LayerCoverage = S.GetBool("layer_coverage", false);
+        CoverageAlpha = Math.Max(10, Math.Min(100, S.GetInt("coverage_alpha", 60)));
         LayerHeardMe = S.GetBool("layer_heardme", true);
         LayerIHeard = S.GetBool("layer_iheard", true);
         LayerDecodes = S.GetBool("layer_decodes", true);
@@ -306,7 +386,7 @@ public sealed class AppState
     {
         S.Set("call", MyCall); S.Set("loc", MyLoc);
         S.SetBool("layer_grid", LayerGrid); S.SetBool("layer_greyline", LayerGreyline); S.SetBool("layer_kc2g", LayerKc2g);
-        S.SetBool("layer_aurora", LayerAurora); S.SetBool("layer_heardme", LayerHeardMe); S.SetBool("layer_iheard", LayerIHeard);
+        S.SetBool("layer_aurora", LayerAurora); S.SetBool("layer_coverage", LayerCoverage); S.SetInt("coverage_alpha", CoverageAlpha); S.SetBool("layer_heardme", LayerHeardMe); S.SetBool("layer_iheard", LayerIHeard);
         S.SetBool("layer_decodes", LayerDecodes); S.SetBool("layer_lotw", LayerLotw); S.SetBool("layer_qlog", LayerQLog); S.SetBool("layer_paths", LayerPaths); S.SetBool("click_paths", ClickPaths);
         S.Set("kc2g_metric", Kc2gMetric); S.SetInt("kc2g_alpha", Kc2gAlpha); S.SetInt("aurora_alpha", AuroraAlpha);
         S.Set("lotw_tag", LotwTag); S.SetBool("lotw_tag_v2", true); S.SetBool("layer_stats", LayerStats); S.SetBool("lotw_only_confirmed", LotwOnlyConfirmed); S.SetBool("lotw_only_eme", LotwOnlyEme);
@@ -639,18 +719,39 @@ public sealed class AppState
     }
 
     /// <summary>Stato delle connessioni, per la barra di stato.</summary>
+    /// <summary>
+    /// Stato dei collegamenti nella barra in basso (base comune IC8TEM, V4): ● collegato, ○ no; se non è collegato o non arriva
+    /// niente da più di 10 minuti si vedono l'ora dell'ultimo dato e l'errore. Mai finestre per gli errori di rete.
+    /// </summary>
     public string ConnectionsText()
     {
-        string On(bool wanted, bool ok, string name) => !wanted ? "" : name + (ok ? " ●" : " ○");
+        string Hm(DateTime t) => t == default ? "—" : t.ToLocalTime().ToString("HH:mm", CultureInfo.InvariantCulture);
+        string On(bool wanted, bool ok, string name, DateTime last, string err)
+        {
+            if (!wanted) return "";
+            string r = name + (ok ? " ●" : " ○");
+            bool old = last != default && (DateTime.UtcNow - last).TotalMinutes > 10;
+            if (!ok || old) r += " (" + L.F("ultimo dato {0}", Hm(last)) + (!string.IsNullOrEmpty(err) ? " ⚠ " + err : "") + ")";
+            return r;
+        }
+        var rbn = Feeds["rbn"].Connected || !Feeds["rbn2"].Connected ? Feeds["rbn"] : Feeds["rbn2"];
         var l = new List<string>
         {
-            On(Mqtt.Wanted, Mqtt.Connected, "PSKReporter"),
-            On(Feeds["rbn"].Wanted, Feeds["rbn"].Connected || Feeds["rbn2"].Connected, "RBN"),
-            On(Feeds["dm4x"].Wanted, Feeds["dm4x"].Connected, "DM4X"),
-            On(Feeds["cl2"].Wanted, Feeds["cl2"].Connected, "DXMAPS" + (Cl2Skimmer ? "+skimmer" : "")),
+            On(Mqtt.Wanted, Mqtt.Connected, "PSKReporter", Mqtt.LastData, Mqtt.LastError),
+            On(Feeds["rbn"].Wanted, Feeds["rbn"].Connected || Feeds["rbn2"].Connected, "RBN", new[] { Feeds["rbn"].LastData, Feeds["rbn2"].LastData }.Max(), rbn.LastError),
+            On(Feeds["dm4x"].Wanted, Feeds["dm4x"].Connected, "DM4X", Feeds["dm4x"].LastData, Feeds["dm4x"].LastError),
+            On(Feeds["cl2"].Wanted, Feeds["cl2"].Connected, "DXMAPS" + (Cl2Skimmer ? "+skimmer" : ""), Feeds["cl2"].LastData, Feeds["cl2"].LastError),
             UdpEnabled ? (Udp.Running ? $"UDP {Udp.ListenPort} ●" + (Udp.Forward ? L.F(" ⇄ {0} inoltro {1}/{2}", Udp.ForwardPort, Udp.Forwarded, Udp.Returned) : "") + (Udp.Logged > 0 ? $" · QSO {Udp.Logged}" : "") + (Udp.LastError != "" ? " ⚠ " + Udp.LastError : "") : "UDP ○ " + Udp.LastError) : "",
         };
         return string.Join("   ", l.Where(x => x != ""));
+    }
+
+    /// <summary>Pulsante Riconnetti della barra in basso: riapre subito i collegamenti attivi (PSKReporter, RBN, cluster).</summary>
+    public void ReconnectAll()
+    {
+        try { Mqtt.Reconnect(); } catch { }
+        foreach (var f in Feeds.Values) try { f.Restart(); } catch { }
+        ConnectionsChanged?.Invoke();
     }
 
     // ------------------------------------------------------------------ CALL3.TXT dalle fonti (controllo ogni 6 ore)
