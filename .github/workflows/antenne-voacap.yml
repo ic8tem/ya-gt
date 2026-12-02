@@ -25,7 +25,7 @@ jobs:
       - name: Tabelle
         run: |
           R=$RUNNER_TEMP/itshfbc
-          cp -r $RUNNER_TEMP/voacapl/itshfbc $R
+          cp -r $RUNNER_TEMP/voacapl/voacapl/itshfbc $R
           mkdir -p $R/run
           python3 tools/antenne-voacap/genera.py $R $RUNNER_TEMP/tabella $RUNNER_TEMP/voacap-antenne.gz | tee $RUNNER_TEMP/elenco.txt
       - name: Ramo dati-antenne-voacap
