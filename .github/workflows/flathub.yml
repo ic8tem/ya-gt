@@ -27,8 +27,8 @@ jobs:
       - name: nuget-sources.json
         run: |
           git clone --depth 1 https://github.com/flatpak/flatpak-builder-tools.git $RUNNER_TEMP/fbt
-          python3 $RUNNER_TEMP/fbt/dotnet/flatpak-dotnet-generator.py --dotnet 10 --freedesktop 25.08 -r linux-x64 linux-arm64 \
-            $RUNNER_TEMP/nuget-sources.json src/YaGt/YaGt.csproj
+          python3 $RUNNER_TEMP/fbt/dotnet/flatpak-dotnet-generator.py $RUNNER_TEMP/nuget-sources.json src/YaGt/YaGt.csproj \
+            --dotnet 10 --freedesktop 25.08 -r linux-x64 linux-arm64
           python3 -c "import json;print(len(json.load(open('$RUNNER_TEMP/nuget-sources.json'))),'pacchetti')"
       - name: Manifest
         run: |
