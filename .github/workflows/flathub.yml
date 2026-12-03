@@ -50,7 +50,7 @@ jobs:
           desktop-file-validate installer/flatpak/io.github.ic8tem.YA_GT.desktop || true
       - name: Compilazione dai sorgenti (come Flathub)
         run: |
-          cd $RUNNER_TEMP/prova
+          set -o pipefail; cd $RUNNER_TEMP/prova
           flatpak-builder --user --install-deps-from=flathub --force-clean --install --disable-rofiles-fuse build io.github.ic8tem.YA_GT.yml 2>&1 | tail -30
       - name: Prova di avvio
         run: |
