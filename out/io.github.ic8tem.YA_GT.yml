@@ -1,0 +1,40 @@
+# YA-GT per Flathub: compilato dai sorgenti con l'SDK .NET 10 di Flathub; i pacchetti NuGet sono in nuget-sources.json
+# (generato con flatpak-dotnet-generator.py dal workflow "Flathub"). Impostazioni e dati in ~/.var/app/io.github.ic8tem.YA_GT/data/YA-GT.
+id: io.github.ic8tem.YA_GT
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.dotnet10
+build-options:
+  prepend-path: /usr/lib/sdk/dotnet10/bin
+  append-ld-library-path: /usr/lib/sdk/dotnet10/lib
+  env:
+    DOTNET_CLI_TELEMETRY_OPTOUT: 'true'
+    DOTNET_NOLOGO: 'true'
+command: ya-gt
+finish-args:
+  - --share=network
+  - --share=ipc
+  - --socket=x11
+  - --device=dri
+  # legge i log di stazione degli altri programmi (QLog in ~/.local/share/hamradio, Log4OM, ADIF...) dove l'utente li tiene
+  - --filesystem=home:ro
+modules:
+  - name: ya-gt
+    buildsystem: simple
+    sources:
+      - type: git
+        url: https://github.com/ic8tem/ya-gt.git
+        tag: v1.4.0
+        commit: '33914176c49e8ba91686fa297fcea76539108df6'
+      - nuget-sources.json
+    build-commands:
+      - |
+        case "$FLATPAK_ARCH" in aarch64) RID=linux-arm64 ;; *) RID=linux-x64 ;; esac
+        dotnet publish src/YaGt/YaGt.csproj -c Release -r $RID --self-contained true --source ./nuget-sources --source /usr/lib/sdk/dotnet10/nuget/packages \
+          -p:Version=1.4.0 -p:YagtRelease=true -p:DebugType=none -o /app/lib/ya-gt
+      - install -Dm755 installer/flatpak/ya-gt.sh /app/bin/ya-gt
+      - install -Dm644 installer/flatpak/io.github.ic8tem.YA_GT.desktop /app/share/applications/io.github.ic8tem.YA_GT.desktop
+      - install -Dm644 assets/ya-gt-256.png /app/share/icons/hicolor/256x256/apps/io.github.ic8tem.YA_GT.png
+      - install -Dm644 installer/flatpak/io.github.ic8tem.YA_GT.metainfo.xml /app/share/metainfo/io.github.ic8tem.YA_GT.metainfo.xml
