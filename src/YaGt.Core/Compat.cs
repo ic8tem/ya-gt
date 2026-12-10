@@ -28,12 +28,25 @@ public static class Compat
 #endif
     }
 
-    public static string ProcessPath =>
+    // (Claude, 10/12/2026, pacchetto FreeBSD sperimentale) Avviato come "dotnet YA-GT.dll" (FreeBSD, senza eseguibile nativo) il processo
+    // e' "dotnet": il percorso diventa quello della DLL del programma, cosi' impostazioni e dati restano accanto al programma.
+    public static string ProcessPath
+    {
+        get
+        {
 #if NETFRAMEWORK
-        System.Diagnostics.Process.GetCurrentProcess().MainModule?.FileName;
+            return System.Diagnostics.Process.GetCurrentProcess().MainModule?.FileName;
 #else
-        Environment.ProcessPath;
+            var p = Environment.ProcessPath;
+            if (!string.IsNullOrEmpty(p) && string.Equals(Path.GetFileNameWithoutExtension(p), "dotnet", StringComparison.OrdinalIgnoreCase))
+                return Path.Combine(AppContext.BaseDirectory, "YA-GT.dll");
+            return p;
 #endif
+        }
+    }
+
+    /// <summary>(Claude, 10/12/2026) FreeBSD: pacchetto sperimentale, senza aggiornamento automatico.</summary>
+    public static bool IsFreeBSD => RuntimeInformation.IsOSPlatform(OSPlatform.Create("FREEBSD"));
 
     public static bool IsWindows => RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
     public static bool IsMac => RuntimeInformation.IsOSPlatform(OSPlatform.OSX);

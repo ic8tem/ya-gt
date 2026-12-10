@@ -365,6 +365,58 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "v$VER" dist/*.flatpak --clobber
 
+  # FreeBSD amd64 (SPERIMENTALE, NON VERIFICATO), aggiunto il 10/12/2026 su richiesta di IC8TEM, come YA-MS, E-LAYER ANALYZER e YAEC.
+  # (Claude) Microsoft non distribuisce .NET per FreeBSD: si usa il .NET della comunita' (pkg install dotnet, oggi 10.x, solo amd64).
+  # Pacchetto "dipendente dal framework" (YA-GT.dll + script di avvio), .NET 10 come gli altri pacchetti.
+  # Ogni passo ha continue-on-error: se il pacchetto FreeBSD non esce, la release delle altre piattaforme non si ferma.
+  freebsd:
+    needs: [ prepare ]
+    if: ${{ !cancelled() && (startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/release' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Versione
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF#refs/tags/v}"; else V="$(tr -d ' \r\n' < VERSION)"; fi
+          echo "VER=$V" >> $GITHUB_ENV
+      - name: Compila (dipendente dal framework, senza eseguibile nativo)
+        continue-on-error: true
+        run: dotnet publish src/YaGt/YaGt.csproj -c Release --self-contained false -p:UseAppHost=false -p:Version=$VER -p:DebugType=none -o pubf/YA-GT
+      - name: Pacchetto FreeBSD (sperimentale)
+        continue-on-error: true
+        run: |
+          set -e
+          D=pubf/YA-GT
+          test -f "$D/YA-GT.dll"
+          true
+          printf '%s\n' '#!/bin/sh' '# YA-GT su FreeBSD (sperimentale, non verificato): serve il .NET della comunita'"'"' FreeBSD (pkg install dotnet)' \
+            'cd "$(dirname "$0")" && exec dotnet YA-GT.dll "$@"' > "$D/YA-GT"
+          chmod +x "$D/YA-GT"
+          printf '%s\n' "YA-GT $VER per FreeBSD amd64 - PACCHETTO SPERIMENTALE, NON VERIFICATO" "" \
+            "Microsoft non distribuisce .NET per FreeBSD e la grafica Avalonia non ha le librerie native per FreeBSD." \
+            "Serve il .NET della comunita' FreeBSD: pkg install dotnet (amd64; il programma parte con .NET 10 o successivo)." \
+            "Servono le librerie native di SkiaSharp e HarfBuzzSharp compilate per FreeBSD (libSkiaSharp.so, libHarfBuzzSharp.so):" \
+            "per libSkiaSharp.so si puo' provare il port graphics/libskiasharp; libHarfBuzzSharp.so va compilata a parte;" \
+            "vanno messe in questa cartella: senza, il programma non apre la finestra." \
+            "L'aggiornamento automatico su FreeBSD e' spento: le versioni nuove si scaricano dalla pagina delle Release." \
+            "Avvio: ./YA-GT (script che esegue: dotnet YA-GT.dll)" > "$D/LEGGIMI-FREEBSD.txt"
+          mkdir -p dist
+          F="YA-GT-$VER-freebsd-amd64-sperimentale.tar.gz"
+          tar -C pubf -czf "dist/$F" YA-GT
+          (cd dist && sha256sum "$F" > "$F.sha256")
+          ls -l dist
+      - name: Pacchetto nella Release
+        if: startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/release'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          f=(dist/*freebsd*); [ ${#f[@]} -gt 0 ] && gh release upload "v${{ env.VER }}" "${f[@]}" --clobber || echo "nessun pacchetto FreeBSD"
+
   gestori:
     # descrizioni per winget, Scoop e Chocolatey: si inviano ai registri solo se IC8TEM lo decide
     needs: [ windows ]
