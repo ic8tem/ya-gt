@@ -4,7 +4,7 @@ using System.Reflection;
 namespace YaGt.Core;
 
 /// <summary>
-/// Lingue dell'interfaccia (dalla 1.1.0, armonizzazione del 27/11/2026): le stesse 37 di YA-NEC, YA-MS, YAEC, E-LAYER ANALYZER,
+/// Lingue dell'interfaccia (dalla 1.1.0, armonizzazione del 27/11/2026): le stesse 38 (sloveno dal 23/12/2026) di YA-NEC, YA-MS, YAEC, E-LAYER ANALYZER,
 /// LIVETROPOVHF, IP-DESK-CTRL e IP-TRX-CTRL. La chiave di ogni testo è la frase italiana: i file Lang/&lt;codice&gt;.txt (UTF-8,
 /// incorporati nell'eseguibile) hanno una voce per riga, &lt;chiave italiana&gt;&lt;TAB&gt;&lt;traduzione&gt;; \n vale a capo.
 /// Se una voce manca si usa la lingua madre (pt-br → pt, zh-tw → zh), poi l'inglese, poi l'italiano.
@@ -18,7 +18,7 @@ public static class L
         new[] { "es", "Español" }, new[] { "pt", "Português" }, new[] { "pt-br", "Português (Brasil)" }, new[] { "nl", "Nederlands" },
         new[] { "sv", "Svenska" }, new[] { "nb", "Norsk (bokmål)" }, new[] { "da", "Dansk" }, new[] { "is", "Íslenska" },
         new[] { "et", "Eesti" }, new[] { "lv", "Latviešu" }, new[] { "lt", "Lietuvių" }, new[] { "pl", "Polski" },
-        new[] { "cs", "Čeština" }, new[] { "sk", "Slovenčina" }, new[] { "hu", "Magyar" }, new[] { "ro", "Română" },
+        new[] { "cs", "Čeština" }, new[] { "sk", "Slovenčina" }, new[] { "sl", "Slovenščina" }, new[] { "hu", "Magyar" }, new[] { "ro", "Română" },
         new[] { "el", "Ελληνικά" }, new[] { "ru", "Русский" }, new[] { "uk", "Українська" }, new[] { "tr", "Türkçe" },
         new[] { "af", "Afrikaans" }, new[] { "ar", "العربية" }, new[] { "he", "עברית" }, new[] { "ur", "اردو" },
         new[] { "hi", "हिन्दी" }, new[] { "bn", "বাংলা" }, new[] { "id", "Bahasa Indonesia" }, new[] { "tl", "Tagalog" },

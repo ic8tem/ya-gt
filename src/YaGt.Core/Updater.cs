@@ -123,7 +123,7 @@ public static class Updater
 #else
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
             return RuntimeInformation.ProcessArchitecture == Architecture.X64 ? p + "windows-x64-setup.exe" : null;
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux) && !Settings.Flatpak)
+        if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux) && !Settings.Flatpak && !Settings.FromPackage)
         {
             if (RuntimeInformation.ProcessArchitecture == Architecture.X64) return p + "linux-x64.tar.gz";
             if (RuntimeInformation.ProcessArchitecture == Architecture.Arm64) return p + "linux-arm64.tar.gz";

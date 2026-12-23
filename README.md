@@ -8,7 +8,7 @@
 
 YA-GT mostra su una mappa del mondo chi riceve il tuo nominativo e chi ricevi tu, con un **fumetto ben visibile con il valore SNR** per ogni stazione, insieme ai tuoi QSO di LoTW, di QLog e degli altri log di stazione, alle tue decodifiche UDP, alla greyline, alla propagazione KC2G e all'aurora del NOAA. **Ogni funzione è un livello della mappa** e si accende o si spegne a scelta.
 
-Interfaccia in **37 lingue** (le stesse di tutti i programmi IC8TEM): al primo avvio quella del sistema, poi si sceglie in *Impostazioni > Lingua*.
+Interfaccia in **38 lingue** (le stesse di tutti i programmi IC8TEM): al primo avvio quella del sistema, poi si sceglie in *Impostazioni > Lingua*.
 
 A cura di **Costantino Cerrotta • IC8TEM** — ccerrotta@gmail.com · ic8tem@gmail.com · [qrz.com/db/ic8tem](https://www.qrz.com/db/ic8tem) · [ko-fi.com/ic8tem](https://ko-fi.com/ic8tem)
 
@@ -139,6 +139,7 @@ Come YA-NEC, YA-GT controlla ogni 3 minuti se su GitHub c'è una versione nuova;
 
 - **Windows 10 e 11**: `YA-GT-…-windows-x64-setup.exe` (installa in `C:\YA-GT`) oppure lo zip portatile.
 - **Linux** x86_64 e aarch64: archivio `tar.gz` con .NET incluso; si estrae e si avvia `YA-GT/YA-GT`. Il database di QLog si cerca in `~/.local/share/hamradio/QLog/qlog.db`.
+- **Arch Linux, Manjaro, EndeavourOS** (x86_64 e aarch64): `sudo pacman -U ya-gt-…-1-x86_64.pkg.tar.zst`; si avvia dal menu o con `ya-gt`. Il programma sta in `/opt/YA-GT`, impostazioni e dati in `/opt/YA-GT/data`; si aggiorna installando il pacchetto nuovo (YA-GT avvisa quando esce).
 - **Linux con Flatpak** (Mint, Fedora, Steam Deck…, x86_64): `YA-GT-…-linux-x86_64.flatpak`, si installa con `flatpak install --user ./YA-GT-…-linux-x86_64.flatpak` e si aggiorna installando il pacchetto nuovo (YA-GT avvisa quando esce). Impostazioni e dati in `~/.var/app/io.github.ic8tem.YA_GT/data/YA-GT`.
 - **Mac** (macOS 14 Sonoma o più recente; Apple Silicon M1-M4 o Intel): `YA-GT-…-mac-apple-silicon.dmg` o `-mac-intel.dmg`, si apre e si fa doppio clic su *Installa YA-GT.command* (installa in `~/YA-GT` e toglie il blocco di "scaricato da Internet"); oppure con Homebrew `brew tap ic8tem/tap`, `brew trust --cask ic8tem/tap/ya-gt`, `brew install --cask ic8tem/tap/ya-gt` (installa in `/Applications/YA-GT`; il programma non è notarizzato da Apple: al primo avvio *Impostazioni di Sistema › Privacy e sicurezza › Apri comunque*). `YA-GT.ini` e la cartella `Dati` stanno accanto a `YA-GT.app`; quando esce una versione nuova YA-GT avvisa e la si installa nello stesso modo.
 - **winget, Scoop, Chocolatey** (Windows 10/11): a ogni versione la Release contiene le descrizioni pronte (`…-gestori-winget-scoop-chocolatey.zip`); finché non sono accettate nei registri si usa il setup.
@@ -161,7 +162,7 @@ PSKReporter (Philip Gladstone N1DQ) · Reverse Beacon Network · cluster DM4X ·
 
 YA-GT shows on a world map who hears your callsign and who you hear, with a **clearly visible SNR bubble** for every station, together with your LoTW, QLog and other station-log QSOs, your UDP decodes, the greyline, KC2G propagation and NOAA aurora. **Every feature is a map layer** that can be switched on or off.
 
-Interface in **37 languages** (the same as all IC8TEM programs): the system language on first start, then choose it in *Settings > Language*.
+Interface in **38 languages** (the same as all IC8TEM programs): the system language on first start, then choose it in *Settings > Language*.
 
 By **Costantino Cerrotta • IC8TEM** — ccerrotta@gmail.com · ic8tem@gmail.com · [qrz.com/db/ic8tem](https://www.qrz.com/db/ic8tem) · [ko-fi.com/ic8tem](https://ko-fi.com/ic8tem)
 
@@ -176,6 +177,6 @@ By **Costantino Cerrotta • IC8TEM** — ccerrotta@gmail.com · ic8tem@gmail.co
 - **Other station logs**: ADIF/ADX (WSJT-X, JTDX, MSHV, Logger32…), Cabrillo, SQLite (Log4OM 2/1, N1MM Logger+, KLog, MacLoggerDX), Access on Windows (DXKeeper, ACLog, Swisslog, HRD), MySQL/MariaDB (CQRLOG, HRD), Wavelog/Cloudlog and QRZ Logbook APIs. Other programs' files are never modified: databases are read from a copy.
 - **Propagation (experimental) tab**: click a bubble (or type a locator) for a **VOACAP** forecast to that station, using a C# port of VE3NEA's DVOACAP (MIT), checked against its test cases. 24 UTC hours × 160-10 m bands (colour = reliability, number = median SNR in 2500 Hz), circuit MUF, best band per hour; short or long path, I transmit or I receive, mode with required SNR, power, local noise; daily eSSN from KC2G (NOAA predicted SSN or manual as fallback) and NOAA Kp; **forecast vs heard**: last-hour spots correct the hours around now; your antenna from ready-made models (dipole, inverted V, λ/4 and 5/8 λ verticals, 2-6 element Yagis with mutual-impedance currents, Moxon, quad, delta loop) over the chosen ground, VOACAP antenna files (types 11, 13, 14), one antenna per band, or **on the real terrain** (YA-NEC's HFTA-style calculation on a Copernicus GLO-30 profile toward the station); **export for voacapl** (`voacapx.dat`) and VOACAP for Windows (`.voa`), with your antenna as a type 14 file (`ya-gt.ant`). Monthly median model: no Es, scatter, aurora, TEP, greyline enhancement or current storms.
 - **Automatic updates** from GitHub every 3 minutes (signed packages; YA-GT.ini, CALL3.TXT and Dati are never touched).
-- **Install**: Windows 10/11 setup or portable zip; Linux x86_64/aarch64 tar.gz or Flatpak bundle (`flatpak install --user ./YA-GT-…-linux-x86_64.flatpak`); Mac (macOS 14+, Apple Silicon or Intel) dmg/zip or Homebrew `brew install --cask ic8tem/tap/ya-gt`; Windows 7 SP1/8.1 packages for .NET Framework 4.8. All data stays next to the program, nothing in AppData.
+- **Install**: Windows 10/11 setup or portable zip; Linux x86_64/aarch64 tar.gz, Arch Linux package (`sudo pacman -U ya-gt-…-1-x86_64.pkg.tar.zst`) or Flatpak bundle (`flatpak install --user ./YA-GT-…-linux-x86_64.flatpak`); Mac (macOS 14+, Apple Silicon or Intel) dmg/zip or Homebrew `brew install --cask ic8tem/tap/ya-gt`; Windows 7 SP1/8.1 packages for .NET Framework 4.8. All data stays next to the program, nothing in AppData.
 
 Credits as listed above.

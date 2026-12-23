@@ -1,0 +1,450 @@
+# YA-GT — sl — traduzione dell'interfaccia: <frase italiana><TAB><traduzione>; \n = a capo. Generato da tools/lingue (armonizzazione 27/11/2026).
+YA-GT — aggiornamento	YA-GT — posodobitev
+Apri file ADIF del log	Odpri datoteko ADIF dnevnika
+È stata installata la versione {0} di YA-GT.\nEntra in funzione al prossimo avvio del programma.	Nameščena je bila različica {0} programa YA-GT.\nVeljati začne ob naslednjem zagonu programa.
+{0:HH:mm:ss} UTC   ·   prossimo aggiornamento tra {1}	{0:HH:mm:ss} UTC   ·   naslednja osvežitev čez {1}
+Database di QLog (qlog.db)	Zbirka podatkov QLog (qlog.db)
+Porta UDP non valida.	Vrata UDP niso veljavna.
+Indirizzo d'ascolto non valido.	Naslov za poslušanje ni veljaven.
+Porta di ritrasmissione non valida.	Vrata za posredovanje niso veljavna.
+La porta di ritrasmissione deve essere diversa da quella di ricezione.	Vrata za posredovanje se morajo razlikovati od vrat za sprejem.
+Inserisci nome utente e password di LoTW.	Vnesi uporabniško ime in geslo za LoTW.
+Aggiornamento automatico dal GitHub (ogni {0} minuti)	Samodejna posodobitev z GitHuba (vsakih {0} minut)
+Stato: {0}	Stanje: {0}
+Ritrasmissione: {0}	Posredovanje: {0}
+Errore di collegamento: {0}	Napaka povezave: {0}
+Nominativo non valido.	Klicni znak ni veljaven.
+Il locatore deve avere 6 caratteri, es. JN70cn.	Lokator mora imeti 6 znakov, npr. JN70cn.
+Opacità	Prekrivnost
+Banda scelta in alto	Pas, izbran zgoraj
+Tutte le bande	Vsi pasovi
+UHF e oltre	UHF in višje
+Tutti i file	Vse datoteke
+nessuna stazione	nobene postaje
+Fonti:	Viri:
+nessun QSO (scarica da LoTW, apri un ADIF o attiva QLog)	ni zvez (prenesi z LoTW, odpri ADIF ali vklopi QLog)
+confermato su tutte le bande 80-10 m	potrjeno na vseh pasovih 80-10 m
+confermato LoTW	potrjeno na LoTW
+confermato con QSL	potrjeno s kartico QSL
+lavorato, non confermato	delano, ni potrjeno
+posizione del paese (cty.dat)	položaj države (cty.dat)
+Mi sente	Me sliši
+Sento	Slišim
+posizione da CALL3.TXT	položaj iz CALL3.TXT
+Mia decodifica	Moje dekodiranje
+SNR dB (RBN CW: dB sul rumore)	SNR dB (RBN CW: dB nad šumom)
+{0} stazioni · {1} quadrati · {2} paesi	{0} postaj · {1} kvadratov · {2} držav
+più lontana: {0} {1:N0} km	najbolj oddaljena: {0} {1:N0} km
+migliore: {0} {1}	najboljša: {0} {1}
+Statistiche · {0} · ultimi {1}	Statistika · {0} · zadnjih {1}
+Quadrati · {0}	Kvadrati · {0}
+lavorati {0} · confermati {1} ({2:0}%)	delani {0} · potrjeni {1} ({2:0}%)
+LoTW {0} · solo QSL {1} · non confermati {2}	LoTW {0} · samo QSL {1} · nepotrjeni {2}
+confermati su tutte le bande 80-10 m: {0}	potrjeni na vseh pasovih 80-10 m: {0}
+Aggiornato {0:HH:mm} UTC	Osveženo {0:HH:mm} UTC
+KC2G ionosonda {0}: {1} {2:0.0} MHz (affidabilità {3:0.00})	KC2G ionosonda {0}: {1} {2:0.0} MHz (zanesljivost {3:0.00})
+spento durante le prove automatiche	izklopljeno med samodejnimi preizkusi
+spento nelle Impostazioni	izklopljeno v Nastavitvah
+spento: la cartella del programma non è scrivibile (aggiornare a mano)	izklopljeno: v mapo programa ni mogoče pisati (posodobi ročno)
+gestito da un'altra finestra di YA-GT già aperta	to ureja drugo, že odprto okno YA-GT
+pacchetto troppo grande, non si scarica	paket je prevelik, ne bo prenesen
+pacchetto tar.gz non gestito su questa piattaforma	paket tar.gz na tej platformi ni podprt
+nessuna versione pubblicata su {0}	na {0} ni objavljene nobene različice
+versione pubblicata non leggibile: {0}	objavljene različice ni mogoče prebrati: {0}
+hai già l'ultima versione ({0})	že imaš zadnjo različico ({0})
+aggiornato: l'ultima versione è la {0} ({1})	posodobljeno: zadnja različica je {0} ({1})
+versione {0} disponibile su {1}	različica {0} je na voljo na {1}
+versione {0} pubblicata, ma senza il pacchetto {1}	različica {0} je objavljena, a brez paketa {1}
+versione {0}: mancano impronta o firma del pacchetto, non si installa	različica {0}: manjka prstni odtis ali podpis paketa, ne bo nameščena
+scarico la versione {0} ({1})	prenašam različico {0} ({1})
+versione {0}: impronta SHA-256 diversa, pacchetto scartato	različica {0}: prstni odtis SHA-256 se ne ujema, paket zavržen
+versione {0}: FIRMA NON VALIDA, pacchetto scartato	različica {0}: PODPIS NI VELJAVEN, paket zavržen
+controllo non riuscito: {0} (riprovo fra {1} minuti)	preverjanje ni uspelo: {0} (znova poskusim čez {1} minut)
+aggiornato da {0} a {1} il {2}	posodobljeno z {0} na {1} dne {2}
+versione {0} installata: entra in funzione al prossimo avvio di YA-GT	različica {0} nameščena: veljati začne ob naslednjem zagonu YA-GT
+installazione della {0} non riuscita, rimessa la {1}: {2}	namestitev {0} ni uspela, vrnjena je {1}: {2}
+LoTW (copia salvata)	LoTW (shranjena kopija)
+Collegamento a LoTW in corso…	Povezovanje z LoTW…
+LoTW ha rifiutato l'accesso: controlla nome utente e password.	LoTW je zavrnil dostop: preveri uporabniško ime in geslo.
+Risposta inattesa da LoTW (non è un file ADIF). Riprova più tardi.	Nepričakovan odgovor LoTW (ni datoteka ADIF). Poskusi pozneje.
+Il file ricevuto da LoTW sembra incompleto. Riprova.	Datoteka, prejeta z LoTW, je videti nepopolna. Poskusi znova.
+{0}: {1} QSO letti, {2} in totale	{0}: prebranih zvez {1}, skupaj {2}
+Ricezione dati da LoTW: {0:N0} kB…	Prejemanje podatkov z LoTW: {0:N0} kB…
+tutte le bande	vsi pasovi
+{0} mi sentono · {1} sento · {2} decodifiche	{0} me sliši · {1} slišim · {2} dekodiranj
+G7VRD in coda {0}	G7VRD v čakalni vrsti {0}
+ ⇄ {0} inoltro {1}/{2}	 ⇄ {0} posredujem {1}/{2}
+KC2G {0}: {1} curve, {2} ionosonde	KC2G {0}: {1} krivulj, {2} ionosond
+Aurora NOAA: previsione {0}	Aurora NOAA: napoved {0}
+Proiezione	Projekcija
+Mercatore	Mercatorjeva
+Azimutale	Azimutna
+Aggiornamento	Osveževanje
+Banda	Pas
+Tutte	Vsi
+Spot degli ultimi	Spoti zadnjih
+Aggiorna ora	Osveži zdaj
+Vista intera	Celoten pogled
+Impostazioni	Nastavitve
+Livelli della mappa	Plasti zemljevida
+Statistiche (in alto a destra)	Statistika (zgoraj desno)
+Chi mi sente (spot)	Kdo me sliši (spoti)
+Stazioni che ricevono il tuo segnale: fumetto con l'SNR, bordo blu	Postaje, ki sprejemajo tvoj signal: oblaček s SNR, moder rob
+Chi sento io (spot)	Koga slišim (spoti)
+Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola	Postaje, ki jih sprejemaš ti (PSKReporter, tvoj skimmer RBN): vijoličen rob
+Le mie decodifiche (UDP)	Moja dekodiranja (UDP)
+Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale	Dekodiranja WSJT-X/JTDX/MSHV, prejeta po UDP: ovalen oblaček
+Nominativo nei fumetti	Klicni znak v oblačkih
+Percorsi (cerchio massimo)	Poti (veliki krog)
+Griglia Maidenhead	Mreža Maidenhead
+Greyline (giorno/notte)	Greyline (dan/noč)
+Propagazione KC2G	Razširjanje KC2G
+prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde	prop.kc2g.com: krivulje MUF(3000) ali foF2 in vrednosti ionosond
+Aurora NOAA (OVATION)	Aurora NOAA (OVATION)
+Probabilità di aurora del NOAA SWPC, ridisegnata in Mercatore e in azimutale	Verjetnost aurore po NOAA SWPC, prerisana v Mercatorjevo in azimutno projekcijo
+Quadrati (LoTW + QLog)	Kvadrati (LoTW + QLog)
+Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)	Oranžno = delano, zeleno = LoTW, modro = QSL, sivo = potrjeno na vseh pasovih 80-10 m (brez 60 m)
+Solo confermati	Samo potrjeni
+Solo EME (PROP__MODE)	Samo EME (PROP__MODE)
+Scarica da LoTW…	Prenesi z LoTW…
+Apri ADIF…	Odpri ADIF…
+QSO del log QLog	Zveze iz dnevnika QLog
+Legge qlog.db (copia in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Prebere qlog.db (kopija samo za branje): zeleni kvadratki = LoTW, modri = QSL, oranžni = delano
+qlog.db: posizione standard di QLog	qlog.db: običajno mesto programa QLog
+Fonti degli spot	Viri spotov
+mqtt.pskreporter.info, più lo storico dell'ultima ora via HTTP	mqtt.pskreporter.info in zgodovina zadnje ure prek HTTP
+telnet.reversebeacon.net porte 7000 (CW/RTTY) e 7001 (FT8/FT4)	telnet.reversebeacon.net vrata 7000 (CW/RTTY) in 7001 (FT8/FT4)
+DM4X (cluster telnet)	DM4X (cluster telnet)
+dm4x.ddns.net:8500, spot PSKReporter in forma di cluster	dm4x.ddns.net:8500, spoti PSKReporter v obliki clustra
+DXMAPS (2° cluster)	DXMAPS (2. cluster)
+Rete skimmer	Mreža skimmerjev
+Invia set/skimmer (o set/noskimmer) al secondo cluster	Pošlje set/skimmer (ali set/noskimmer) drugemu clustru
+Decodifiche UDP (WSJT-X/MSHV)	Dekodiranja UDP (WSJT-X/MSHV)
+Porta e inoltro UDP in Impostazioni	Vrata in posredovanje UDP v Nastavitvah
+Tema	Tema
+Chiaro (YA-NEC)	Svetla (YA-NEC)
+Notte	Nočna
+YA-GT — impostazioni	YA-GT — nastavitve
+Rimbalzo UDP: inoltra i pacchetti e riporta indietro le risposte	Odboj UDP: posreduje pakete in vrača odgovore
+facoltative: 127.0.0.1:2333, 192.168.1.20:2237	neobvezno: 127.0.0.1:2333, 192.168.1.20:2237
+Decodifiche UDP (protocollo WSJT-X: WSJT-X, JTDX, MSHV)	Dekodiranja UDP (protokol WSJT-X: WSJT-X, JTDX, MSHV)
+Ricezione: ascolta su	Sprejem: poslušaj na
+Per l'indirizzo multicast (es. 224.0.0.1) YA-GT si unisce al gruppo; con 127.0.0.1 la porta non può essere la stessa di un altro programma in ascolto.	Pri naslovu multicast (npr. 224.0.0.1) se YA-GT pridruži skupini; pri 127.0.0.1 vrata ne smejo biti ista kot pri drugem programu, ki posluša.
+Ritrasmissione: verso	Posredovanje: na
+Altre destinazioni	Drugi cilji
+La destinazione principale è di solito QLog; nelle altre puoi aggiungere host:porta separati da virgola (GridTracker, JTAlert). I pacchetti passano identici, QSO registrati compresi, quindi QLog scrive il QSO da solo; le risposte (doppio clic, evidenziazioni) tornano al programma digitale. In QLog metti come porta WSJT-X la stessa porta di ritrasmissione.	Glavni cilj je običajno QLog; med druge lahko dodaš host:vrata, ločene z vejico (GridTracker, JTAlert). Paketi gredo naprej nespremenjeni, tudi zabeležene zveze, zato QLog zvezo zapiše sam; odgovori (dvojni klik, označevanje) se vrnejo digitalnemu programu. V QLogu kot vrata WSJT-X nastavi ista vrata za posredovanje.
+Log di QLog	Dnevnik QLog
+Sfoglia…	Prebrskaj…
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Il file di QLog non viene mai modificato: si legge una copia.	Prazno = običajno mesto programa QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Datoteka QLog se nikoli ne spremeni: bere se kopija.
+Aggiornamento automatico	Samodejna posodobitev
+Controlla adesso	Preveri zdaj
+Lingua	Jezik
+La nuova lingua vale dal prossimo avvio del programma.	Novi jezik velja od naslednjega zagona programa.
+Salva	Shrani
+Annulla	Prekliči
+Scarica da LoTW	Prenesi z LoTW
+Ricorda il nome utente (la password non viene mai salvata)	Zapomni si uporabniško ime (geslo se nikoli ne shrani)
+Vengono scaricati tutti i QSO caricati su LoTW, con i dettagli delle conferme (locatore del corrispondente). Con log grandi LoTW può impiegare qualche minuto.	Prenesejo se vse zveze, naložene na LoTW, s podrobnostmi potrditev (lokator sogovornika). Pri velikih dnevnikih lahko LoTW potrebuje nekaj minut.
+Nome utente LoTW	Uporabniško ime LoTW
+Password LoTW	Geslo LoTW
+Solo nominativo (facoltativo)	Samo klicni znak (neobvezno)
+Scarica	Prenesi
+Spot di un nominativo, LoTW, QLog e decodifiche UDP su una mappa a livelli	Spoti klicnega znaka, LoTW, QLog in dekodiranja UDP na večplastnem zemljevidu
+Contatti	Stik
+Sostieni il progetto: ko-fi.com/ic8tem	Podpri projekt: ko-fi.com/ic8tem
+Riconoscimenti (credits)	Zahvale (credits)
+I dati restano accanto al programma (YA-GT.ini, CALL3.TXT, cartella Dati): nulla in AppData. La password LoTW non viene mai salvata.	Podatki ostanejo ob programu (YA-GT.ini, CALL3.TXT, mapa Dati): nič v AppData. Geslo LoTW se nikoli ne shrani.
+Chiudi	Zapri
+YA-GT — avvio	YA-GT — zagon
+Spot, LoTW, QLog e decodifiche sulla mappa — di Costantino IC8TEM	Spoti, LoTW, QLog in dekodiranja na zemljevidu — avtor Costantino IC8TEM
+Nominativo	Klicni znak
+Locatore (6 caratteri)	Lokator (6 znakov)
+Il locatore fa da centro della mappa azimutale e serve a calcolare distanza e azimut di ogni spot.	Lokator je središče azimutnega zemljevida in služi za izračun razdalje in azimuta vsakega spota.
+Avvia	Zaženi
+Esci	Izhod
+Stazioni che tu ricevi: bordo viola	Postaje, ki jih sprejemaš ti: vijoličen rob
+Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale	Dekodiranja WSJT-X/JTDX/MSHV po UDP: ovalen oblaček
+prop.kc2g.com: curve della MUF(3000) o della foF2	prop.kc2g.com: krivulje MUF(3000) ali foF2
+Solo EME (PROP_MODE)	Samo EME (PROP_MODE)
+Legge qlog.db (copia in sola lettura)	Prebere qlog.db (kopija samo za branje)
+Ricezione su	Sprejem na
+Ritrasmetti a	Posreduj na
+Altre (facolt.)	Drugi (neobv.)
+La destinazione principale è di solito QLog; nelle altre host:porta separati da virgola (GridTracker, JTAlert). Passano anche i QSO registrati, quindi QLog scrive il QSO da solo; le risposte tornano al programma digitale. In QLog metti come porta WSJT-X la porta di ritrasmissione.	Glavni cilj je običajno QLog; med drugimi host:vrata, ločeni z vejico (GridTracker, JTAlert). Posredujejo se tudi zabeležene zveze, zato QLog zvezo zapiše sam; odgovori se vrnejo digitalnemu programu. V QLogu kot vrata WSJT-X nastavi vrata za posredovanje.
+Vuoto = posizione standard di QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Si legge una copia: il file di QLog non viene mai modificato.	Prazno = običajno mesto programa QLog (%LOCALAPPDATA%\hamradio\QLog\qlog.db). Bere se kopija: datoteka QLog se nikoli ne spremeni.
+Nome utente LoTW:	Uporabniško ime LoTW:
+Password LoTW:	Geslo LoTW:
+Solo nominativo (facoltativo):	Samo klicni znak (neobvezno):
+Mi sentono	Me slišijo
+Sento io	Slišim jaz
+Mie decodifiche (UDP)	Moja dekodiranja (UDP)
+mi sentono	me slišijo
+sento io	slišim jaz
+mie decodifiche (UDP)	moja dekodiranja (UDP)
+lavorato	delano
+tutte 80-10 m	vsi 80-10 m
+non ancora controllato	še ni preverjeno
+PSKReporter — Philip Gladstone N1DQ: flusso MQTT (mqtt.pskreporter.info) e interfaccia HTTP	PSKReporter — Philip Gladstone N1DQ: tok MQTT (mqtt.pskreporter.info) in vmesnik HTTP
+Cluster DM4X (dm4x.ddns.net:8500): spot PSKReporter in forma di cluster	Cluster DM4X (dm4x.ddns.net:8500): spoti PSKReporter v obliki clustra
+DXMAPS — Gabriel Sampol EA6VQ: secondo cluster con rete skimmer (dxmaps.com:7300)	DXMAPS — Gabriel Sampol EA6VQ: drugi cluster z omrežjem skimmerjev (dxmaps.com:7300)
+prop.kc2g.com — Andrew Rodland KC2G: mappe di propagazione MUF/foF2 (GeoJSON)	prop.kc2g.com — Andrew Rodland KC2G: zemljevidi razširjanja MUF/foF2 (GeoJSON)
+NOAA Space Weather Prediction Center: modello OVATION Prime dell'ovale aurorale	NOAA Space Weather Prediction Center: model OVATION Prime avroralnega ovala
+ARRL Logbook of The World (LoTW): report ADIF delle conferme	ARRL Logbook of The World (LoTW): poročila ADIF o potrditvah
+QLog — Ladislav Foldyna OK1MLG: struttura del database qlog.db	QLog — Ladislav Foldyna OK1MLG: zgradba zbirke podatkov qlog.db
+Protocollo UDP di WSJT-X (K1JT e WSJT Development Group); JTDX; MSHV (LZ2HV)	Protokol UDP programa WSJT-X (K1JT in WSJT Development Group); JTDX; MSHV (LZ2HV)
+CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME di W7GJ, grid_data.bin di JTDX, database di MSHV-IC8TEM e LIVETROPOVHF	CALL3.TXT: WSJT-X Improved (DG2YCB), CALL3 EME avtorja W7GJ, grid_data.bin iz JTDX, zbirki MSHV-IC8TEM in LIVETROPOVHF
+G7VRD: ricerca dei locatori per nominativo (api.g7vrd.co.uk)	G7VRD: iskanje lokatorjev po klicnem znaku (api.g7vrd.co.uk)
+cty.dat — Jim Reisert AD1C (country-files.com): prefissi e paesi DXCC	cty.dat — Jim Reisert AD1C (country-files.com): prefiksi in države DXCC
+Natural Earth: coste e confini (pubblico dominio)	Natural Earth: obale in meje (javna last)
+Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)	Koda, prevzeta iz LIVETROPOVHF in LoTW Grid Map v2 (IC8TEM)
+: file non trovato	: datoteke ni mogoče najti
+manca il driver di Microsoft Access (Access Database Engine) per questa versione di Windows	manjka gonilnik Microsoft Access (Access Database Engine) za to različico Windows
+i database Access si leggono solo su Windows	zbirke podatkov Access je mogoče brati samo v sistemu Windows
+manca il driver di Microsoft Access a 64 bit (Microsoft Access Database Engine)	manjka 64-bitni gonilnik Microsoft Access (Microsoft Access Database Engine)
+: tabella del log non trovata	: tabele dnevnika ni mogoče najti
+Wavelog: scrivi indirizzo, chiave API e numero della stazione	Wavelog: vpiši naslov, ključ API in številko postaje
+QRZ: manca la chiave API del logbook	QRZ: manjka ključ API dnevnika
+risposta non valida	odgovor ni veljaven
+invio dei QSO acceso ma senza destinazione (DestinationIPs vuoto)	pošiljanje zvez je vklopljeno, a brez cilja (DestinationIPs je prazen)
+manda l'XML alla porta {0}, dove ascolta YA-GT con il protocollo WSJT-X	pošilja XML na vrata {0}, kjer YA-GT posluša s protokolom WSJT-X
+manda l'XML alla porta WSJT-X di QLog ({0}): QLog non legge l'XML di N1MM	pošilja XML na vrata WSJT-X programa QLog ({0}): QLog ne bere XML programa N1MM
+manda l'XML al ricevitore ADIF di QLog ({0}): QLog lì aspetta l'ADIF, non l'XML di N1MM	pošilja XML na sprejemnik ADIF programa QLog ({0}): QLog tam pričakuje ADIF, ne XML programa N1MM
+nessun programma ascolta sulla porta {0}	noben program ne posluša na vratih {0}
+in YA-GT hai scelto di spegnere gli invii secondari	v YA-GT je po tvoji izbiri sekundarno pošiljanje izklopljeno
+manda i QSO a 	pošilja zveze na 
+invio dei QSO spento	pošiljanje zvez izklopljeno
+ (YA-GT non lo tocca)	 (YA-GT se tega ne dotika)
+N1MM Logger+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe il file .ini)	N1MM Logger+: je odprt, zapri ga in poskusi znova (ob zaprtju bi prepisal datoteko .ini)
+N1MM Logger+: invio dei QSO spento (copia in {0})	N1MM Logger+: pošiljanje zvez izklopljeno (kopija v {0})
+N1MM Logger+: tolte le destinazioni sbagliate	N1MM Logger+: odstranjeni napačni cilji
+ e spento l'invio	 in izklopljeno pošiljanje
+ (copia in {0})	 (kopija v {0})
+ — per farlo correggere scegli in Impostazioni "spegnila" o "mandala a" per la UDP secondaria	 — za popravek v Nastavitvah pri sekundarnem UDP izberi »izklopi« ali »pošlji na«
+non leggibile: 	ni mogoče prebrati: 
+ — 2° server UDP (ADIF)	 — 2. strežnik UDP (ADIF)
+invio dei QSO spento (YA-GT non lo tocca)	pošiljanje QSO-jev izklopljeno (YA-GT se tega ne dotika)
+Verifica	Preverjanje
+nessun programma trovato (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)	ni najdenega programa (WSJT-X, JTDX, MSHV, MadModem, Aurora, N1MM Logger+, CQRLOG, QLog)
+ — invio ADIF "N1MM"	 — pošiljanje ADIF »N1MM«
+manda l'ADIF alla porta {0}, dove ascolta YA-GT con il protocollo WSJT-X: va su un'altra porta	pošilja ADIF na vrata {0}, kjer YA-GT posluša s protokolom WSJT-X: uporabiti je treba druga vrata
+manda l'ADIF alla porta WSJT-X di QLog ({0}): QLog lì aspetta il protocollo WSJT-X, non l'ADIF	pošilja ADIF na vrata WSJT-X programa QLog ({0}): QLog tam pričakuje protokol WSJT-X, ne ADIF
+manda l'ADIF a QLog ({0}) mentre QLog riceve già il QSO dal rimbalzo di YA-GT: rischio di QSO doppi	pošilja ADIF v QLog ({0}), medtem ko QLog QSO že prejema prek posredovanja YA-GT: nevarnost podvojenih QSO-jev
+nessun programma ascolta sulla porta {0} (log chiuso o porta sbagliata)	noben program ne posluša na vratih {0} (dnevnik zaprt ali napačna vrata)
+in YA-GT hai scelto di mandarla a {0}:{1}	v YA-GT je po tvoji izbiri pošiljanje na {0}:{1}
+in YA-GT hai scelto di spegnerla	v YA-GT je po tvoji izbiri izklopljeno
+ADIF a {0}:{1}	ADIF na {0}:{1}
+spenta	izklopljeno
+ (YA-GT non la tocca)	 (YA-GT se tega ne dotika)
+: è aperto, chiudilo e riprova	: je odprt, zapri ga in poskusi znova
+: ADIF verso {0}:{1}	: ADIF na {0}:{1}
+: UDP secondaria spenta	: sekundarni UDP izklopljen
+ — per farla correggere scegli in Impostazioni la destinazione della UDP secondaria (ora: solo avvisi)	 — za popravek v Nastavitvah izberi cilj sekundarnega UDP (zdaj: samo opozorila)
+manda a {0} invece di {1}	pošilja na {0} namesto na {1}
+porta {0} invece di {1}	vrata {0} namesto {1}
+"Accetta richieste UDP" spento (le risposte di QLog e degli altri vengono ignorate)	»Accept UDP requests« je izklopljeno (odgovori programa QLog in drugih se ne upoštevajo)
+{0} altre configurazioni con un'altra porta	še {0} nastavitev z drugimi vrati
+manda a {0}, richieste UDP accettate	pošilja na {0}, zahteve UDP so sprejete
+{0}: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	{0}: je odprt, zapri ga in poskusi znova (ob zaprtju bi prepisal nastavitve)
+{0}: corretto (copia in {1})	{0}: popravljeno (kopija v {1})
+"Enable Decoded Text" spento (YA-GT non vede le decodifiche)	"Enable Decoded Text" izklopljeno (YA-GT ne vidi dekodiranih sporočil)
+"Enable Logged QSO" spento (i QSO non arrivano a QLog)	»Enable Logged QSO« je izklopljeno (zveze ne pridejo do programa QLog)
+manda a {0} decodifiche e QSO	pošilja na {0} dekodiranja in zveze
+: è aperto, chiudilo e riprova (alla chiusura riscriverebbe le impostazioni)	: je odprt, zapri ga in poskusi znova (ob zaprtju bi prepisal nastavitve)
+invio UDP dei QSO spento	pošiljanje zvez po UDP izklopljeno
+manda i QSO a {0}	pošilja zveze na {0}
+server UDP primario spento	primarni strežnik UDP izklopljen
+"Accetta richieste UDP" spento	»Accept UDP requests« je izklopljeno
+Aurora: è aperta, chiudila e riprova	Aurora: je odprta, zapri jo in poskusi znova
+Aurora: corretta (copia in {0})	Aurora: popravljena (kopija v {0})
+in YA-GT il rimbalzo UDP è spento: accendilo nelle Impostazioni, altrimenti a QLog non arriva nulla	v YA-GT je posredovanje UDP izklopljeno: vklopi ga v Nastavitvah, sicer v QLog ne pride nič
+ascolta sulla {0}, la stessa porta di YA-GT: i due programmi si rubano i pacchetti	posluša na {0}, istih vratih kot YA-GT: programa si kradeta pakete
+ascolta sulla {0}, ma YA-GT ritrasmette sulla {1}	posluša na {0}, vendar YA-GT posreduje na {1}
+ascolta sulla {0}, dove YA-GT ritrasmette	posluša na {0}, kamor YA-GT posreduje
+QLog: è aperto, chiudilo e riprova	QLog: je odprt, zapri ga in poskusi znova
+QLog: ora ascolta sulla {0} (copia in {1})	QLog: zdaj posluša na {0} (kopija v {1})
+ — accendi anche il rimbalzo UDP in YA-GT	 — vklopi tudi posredovanje UDP v YA-GT
+Porta	Vrata
+qualcuno ascolta sulla porta di ritrasmissione (di solito QLog)	nekdo posluša na vratih za posredovanje (običajno QLog)
+nessun programma ascolta sulla porta di ritrasmissione: apri QLog o controlla la sua porta	noben program ne posluša na vratih za posredovanje: odpri QLog ali preveri njegova vrata
+porta UDP {0} già occupata (forse da QLog o GridTracker): metti quel programma su un'altra porta, es. 2238, e scrivila tra gli inoltri	vrata UDP {0} so že zasedena (morda jih uporablja QLog ali GridTracker): ta program prestavi na druga vrata, npr. 2238, in jih vpiši med posredovanja
+l'inoltro non può puntare alla porta d'ascolto 	posredovanje ne sme kazati na vrata za poslušanje 
+Controlla all'avvio le impostazioni UDP degli altri programmi	Ob zagonu preveri nastavitve UDP drugih programov
+Verifica UDP…	Preveri UDP…
+non toccarla, solo avvisi	ne dotikaj se ga, samo opozorila
+mandala a	pošlji na
+spegnila	izklopi
+UDP secondaria (ADIF)	Sekundarni UDP (ADIF)
+Porta solo l'ADIF dei QSO a un altro log (Log4OM, N1MM, HRD…). Di base YA-GT non la tocca e segnala solo le scelte fuorvianti.	Prenaša samo ADIF zapise QSO-jev v drug dnevnik (Log4OM, N1MM, HRD…). YA-GT se tega privzeto ne dotika in opozori le na zavajajoče izbire.
+Altri log di stazione	Drugi dnevniki postaje
+Aggiungi file…	Dodaj datoteko…
+Log di stazione	Dnevnik postaje
+Trova i log sul computer	Poišči dnevnike v računalniku
+Nessun log trovato nelle cartelle abituali.	V običajnih mapah ni najdenega dnevnika.
+Uno per riga (# = spenta): file ADIF, Cabrillo, SQLite o Access, oppure mysql:, wavelog:, qrz:. I file si rileggono quando cambiano, i log in rete ogni 30 minuti. I file degli altri programmi non vengono mai modificati.	Eden na vrstico (# = izklopljen): datoteke ADIF, Cabrillo, SQLite ali Access oziroma mysql:, wavelog:, qrz:. Datoteke se znova preberejo ob spremembi, omrežni dnevniki vsakih 30 minut. Datoteke drugih programov se nikoli ne spremenijo.
+Porta della UDP secondaria non valida.	Vrata sekundarnega UDP niso veljavna.
+YA-GT — verifica UDP	YA-GT — preverjanje UDP
+YA-GT ascolta su {0}:{1}	YA-GT posluša na {0}:{1}
+ e ritrasmette a {0}:{1}	 in posreduje na {0}:{1}
+ (rimbalzo UDP spento)	 (odboj UDP izklopljen)
+"Correggi" mette questi valori nei programmi chiusi, dopo averne copiato le impostazioni nella cartella Dati\copie-impostazioni. I programmi aperti vanno chiusi prima: alla chiusura riscrivono le loro impostazioni.	»Popravi« vpiše te vrednosti v zaprte programe, potem ko njihove nastavitve kopira v mapo Dati\copie-impostazioni. Odprte programe je treba prej zapreti: ob zaprtju prepišejo svoje nastavitve.
+Controllo in corso…	Preverjanje poteka…
+aperto	odprt
+QSO dei log (QLog e altri)	Zveze iz dnevnikov (QLog in drugi)
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura): quadratini verdi = LoTW, blu = QSL, arancio = lavorato	Prebere qlog.db in druge dnevnike, izbrane v Nastavitvah (kopije samo za branje): zeleni kvadratki = LoTW, modri = QSL, oranžni = delano
+Legge qlog.db e gli altri log scelti nelle Impostazioni (copie in sola lettura)	Prebere qlog.db in druge dnevnike, izbrane v Nastavitvah (kopije samo za branje)
+Quadrati (LoTW + log)	Kvadrati (LoTW + dnevnik)
+Correggi	Popravi
+Ricontrolla	Znova preveri
+Log (ADIF, Cabrillo, SQLite, Access)	Dnevnik (ADIF, Cabrillo, SQLite, Access)
+CQRLOG: è aperto, chiudilo e riprova	CQRLOG: je odprt, zapri ga in poskusi znova
+CQRLOG: ora ascolta sulla {0} (copia in {1})	CQRLOG: zdaj posluša na {0} (kopija v {1})
+Fra 1 ora qui tramonta il sole (alle {0} UTC)	Čez 1 uro tu zaide sonce (ob {0} UTC)
+Qui il sole è sorto 1 ora fa (alle {0} UTC)	Tu je sonce vzšlo pred 1 uro (ob {0} UTC)
+Terminatore: qui il sole sorge o tramonta adesso	Terminator: tu sonce zdaj vzhaja ali zahaja
+quadrato nuovo {0}	nov kvadrat {0}
+doppio clic: chiama la stazione	dvojni klik: pokliči postajo
+nessun programma digitale collegato via UDP (WSJT-X, JTDX o MSHV)	po UDP ni povezan noben digitalni program (WSJT-X, JTDX ali MSHV)
+{0}: richiesta di chiamare {1} mandata	{0}: zahteva za klic {1} poslana
+invio UDP non riuscito	pošiljanje po UDP ni uspelo
+l'ascolto UDP è spento: accendilo nelle Impostazioni	poslušanje UDP je izklopljeno: vklopi ga v Nastavitvah
+Clic sul fumetto: traiettoria SP e LP	Klik na oblaček: pot SP in LP
+SP (via breve) verso {0}: azimut {1:0}°, {2:N0} km	SP (kratka pot) do {0}: azimut {1:0}°, {2:N0} km
+LP (via lunga) verso {0}: azimut {1:0}°, {2:N0} km	LP (dolga pot) do {0}: azimut {1:0}°, {2:N0} km
+manuale	ročno
+manuale, indici in rete non raggiungibili	ročno, spletni indeksi niso dosegljivi
+Calcolo della previsione…	Računanje napovedi…
+Clicca un fumetto sulla mappa (o scrivi un locatore qui sopra) per la previsione verso quella stazione.	Klikni oblaček na zemljevidu (ali zgoraj vpiši lokator) za napoved do te postaje.
+Errore nella previsione: 	Napaka v napovedi: 
+lui trasmette, io ricevo	druga postaja oddaja, jaz sprejemam
+io trasmetto, lui riceve	jaz oddajam, druga postaja sprejema
+via lunga (LP)	dolga pot (LP)
+via corta (SP)	kratka pot (SP)
+{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}	{0}   ·   {1:N0} km, azimut {2:0}°   ·   {3}   ·   {4}
+aggiornamento…	osveževanje…
+isotropa	izotropna
+Mese {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, SNR richiesto {6} dB (2500 Hz)   ·   rumore {7}   ·   antenna: {8}	Mesec {0}   ·   SSN {1:0} ({2}){3}   ·   {4:0.#} W   ·   {5}, zahtevani SNR {6} dB (2500 Hz)   ·   šum {7}   ·   antena: {8}
+⚠ Kp {0:0.0} e percorso a latitudini magnetiche alte (fino a {1:0}°): il modello non vede la tempesta, la previsione è ottimistica.	⚠ Kp {0:0.0} in pot na visokih magnetnih širinah (do {1:0}°): model ne vidi nevihte, napoved je optimistična.
+Migliore	Najboljši
+{0:00} UTC, {1}: affidabilità {2:0}%, SNR {3} dB in 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, modo {7}, elevazione {8:0.0}°	{0:00} UTC, {1}: zanesljivost {2:0}%, SNR {3} dB v 2500 Hz (10%-90%: {4}…{5}), MUFday {6:0.00}, način {7}, elevacija {8:0.0}°
+ · corretto di {0} dB con gli spot dell'ultima ora	 · popravljeno za {0} dB s spoti zadnje ure
+Spot 60 min	Spoti 60 min
+Δ dB	Δ dB
+{0}: {1} spot nell'ultima ora ({2} con SNR WSJT), {3} su percorsi che il modello dava chiusi (affidabilità sotto il 10%). Ascoltato meno previsto: {4} dB; correzione applicata all'ora attuale: {5} dB.	{0}: {1} spotov v zadnji uri ({2} s SNR WSJT), {3} na poteh, ki jih je model imel za zaprte (zanesljivost pod 10%). Slišano minus napovedano: {4} dB; popravek za trenutno uro: {5} dB.
+Motore VOACAP (port in C# di DVOACAP, VE3NEA): mediana mensile del mese corrente, con l'SSN indicato. Colore = affidabilità, numero = SNR mediano.	Pogon VOACAP (prenos DVOACAP avtorja VE3NEA v C#): mesečna mediana tekočega meseca z navedenim SSN. Barva = zanesljivost, število = mediani SNR.
+Non prevede Es, scatter, aurora, TEP né il miglioramento in greyline; non vede tempeste e brillamenti del momento. Bordo = banda migliore dell'ora.	Ne napoveduje Es, sipanja, avrore, TEP niti izboljšanja ob sivi črti; ne vidi trenutnih neviht in izbruhov. Rob = najboljši pas te ure.
+Gli spot dell'ultima ora (chi mi sente, chi sento io) correggono le ore vicine all'adesso: punto blu/rosso = corretto in più/in meno. "!" = spot su percorsi dati per chiusi.	Spoti zadnje ure (kdo me sliši, koga slišim) popravijo ure blizu sedanje: modra/rdeča pika = popravek navzgor/navzdol. "!" = spoti na poteh, ki naj bi bile zaprte.
+file d'antenna troppo corto	datoteka antene je prekratka
+tabella d'antenna incompleta	tabela antene je nepopolna
+tipo d'antenna {0} non gestito (solo 11, 13 e 14)	vrsta antene {0} ni podprta (samo 11, 13 in 14)
+Mappa	Zemljevid
+Propagazione (sperimentale)	Razširjanje (poskusno)
+Locatore della stazione; vuoto = la stazione cliccata sulla mappa	Lokator postaje; prazno = postaja, kliknjena na zemljevidu
+Via corta (SP)	Kratka pot (SP)
+Via lunga (LP)	Dolga pot (LP)
+SNR richiesto (dB)	Zahtevani SNR (dB)
+SNR in 2500 Hz, come in WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3	SNR v 2500 Hz, kot v WSJT-X: FT8 -21, FT4 -17, CW -15, SSB +3
+Automatico (eSSN KC2G)	Samodejno (eSSN KC2G)
+SSN manuale (usato anche se gli indici in rete non sono raggiungibili)	Ročni SSN (uporabi se tudi, če spletni indeksi niso dosegljivi)
+Correggi con gli spot	Popravi s spoti
+Confronta la previsione con gli spot dell'ultima ora e corregge le ore vicine all'adesso	Primerja napoved s spoti zadnje ure in popravi ure blizu sedanje
+Mia antenna	Moja antena
+File VOACAP…	Datoteka VOACAP…
+Rotativa (punta la stazione)	Vrtljiva (kaže proti postaji)
+Solo per i file di tipo 13 (guadagno per azimut): se spenta, vale la direzione fissa scritta accanto	Samo za datoteke vrste 13 (ojačenje po azimutu): če je izklopljeno, velja nespremenljiva smer, vpisana zraven
+direzione fissa (°)	nespremenljiva smer (°)
+isotropa (0 dBi)	izotropna (0 dBi)
+File d'antenna VOACAP (tipo 11, 13 o 14)	Datoteka antene VOACAP (vrsta 11, 13 ali 14)
+Industriale	Industrijsko
+Residenziale	Stanovanjsko
+Rurale	Podeželsko
+Isolato	Osamljeno
+Verso	Proti
+locatore	lokator
+Io trasmetto	Jaz oddajam
+Io ricevo	Jaz sprejemam
+Modo	Način
+Potenza (W)	Moč (W)
+Rumore	Šum
+Manuale	Ročno
+Isotropa	Izotropna
+Ricalcola	Znova izračunaj
+⚠ terreno non disponibile ({0})	⚠ teren ni na voljo ({0})
+{0} a {1:0} m sul terreno vero (HFTA, Copernicus GLO-30)	{0} na {1:0} m na resničnem terenu (HFTA, Copernicus GLO-30)
+Terreno verso la stazione: base {0:0} m s.l.m., orizzonte {1:0.0}°   ·   primo lobo: {2}	Teren proti postaji: osnova {0:0} m n. v., obzorje {1:0.0}°   ·   prvi snop: {2}
+ · mia antenna {0} dBi a quell'angolo	 · moja antena {0} dBi pri tem kotu
+mare (nessuna mattonella)	morje (brez ploščice)
+Terreno reale (HFTA, Copernicus GLO-30)	Resnični teren (HFTA, Copernicus GLO-30)
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione; prende il posto del file VOACAP	Izhodni koti z dejanskega položaja: izračun terena iz YA-NEC (po zgledu HFTA) na profilu Copernicus GLO-30 proti postaji; nadomesti datoteko VOACAP
+altezza sul suolo (m)	višina nad tlemi (m)
+locatore preciso dell'antenna	natančni lokator antene
+Locatore a 8 o 10 caratteri (es. JN70CN83CL): il profilo del terreno parte da qui; vuoto = il locatore della stazione	Lokator z 8 ali 10 znaki (npr. JN70CN83CL): od tu se začne profil terena; prazno = lokator postaje
+Esporta per voacapl…	Izvozi za voacapl…
+Prima scegli una stazione o scrivi un locatore.	Najprej izberi postajo ali vpiši lokator.
+Esporta il file d'ingresso per voacapl / VOACAP	Izvozi vhodno datoteko za voacapl / VOACAP
+Salvati {0} (voacapl: in itshfbc/run, poi voacapl ~/itshfbc) e {1} (VOACAP per Windows).	Shranjeni {0} (voacapl: v itshfbc/run, nato voacapl ~/itshfbc) in {1} (VOACAP za Windows).
+Copia il file d'antenna in itshfbc/antennas/user/{0}.	Kopiraj datoteko antene v itshfbc/antennas/user/{0}.
+Il terreno reale non passa a VOACAP: lì l'antenna è isotropa.	Resnični teren se ne prenese v VOACAP: tam je antena izotropna.
+Dipolo	Dipol
+Yagi 2 el.	Yagi 2 el.
+Yagi 3 el.	Yagi 3 el.
+Yagi 4 el.	Yagi 4 el.
+Yagi 5 el.	Yagi 5 el.
+Yagi 6 el.	Yagi 6 el.
+Grandezza {0} %	Velikost {0} %
+Grandezza dell'interfaccia e delle scritte sulla mappa, dall'80 al 150 %. Si salva in YA-GT.ini.	Velikost vmesnika in napisov na zemljevidu, od 80 do 150 %. Shrani se v YA-GT.ini.
+versione {0} scaricata e controllata (firma valida): pronta da installare	različica {0} je prenesena in preverjena (veljaven podpis): pripravljena za namestitev
+il setup scaricato è cambiato: scartato	preneseni namestitveni program se je spremenil: zavržen
+installazione avviata: {0}	namestitev zagnana: {0}
+il setup non è partito: {0}	namestitveni program se ni zagnal: {0}
+Installa adesso	Namesti zdaj
+Più tardi	Pozneje
+È pronta la versione {0} di YA-GT (setup scaricato e controllato con la firma).\nChiudo YA-GT e la installo adesso? Impostazioni e dati restano.	Pripravljena je različica {0} programa YA-GT (namestitveni program je prenesen in preverjen s podpisom).\nZaprem YA-GT in jo namestim zdaj? Nastavitve in podatki ostanejo.
+file VOACAP	datoteka VOACAP
+{0} a terra	{0} na tleh
+{0} a {1:0} m	{0} na {1:0} m
+sul terreno vero (HFTA, Copernicus GLO-30)	na resničnem terenu (HFTA, Copernicus GLO-30)
+le verticali	vertikalke
+su {0}	nad: {0}
+Primo lobo della mia antenna verso la stazione: {0}	Prvi snop moje antene proti postaji: {0}
+Altezza sul suolo: del centro (dipolo, Yagi, Moxon, loop), del vertice (V invertita) o della base (verticali, 0 = a terra con i radiali)	Višina nad tlemi: sredine (dipol, Yagi, Moxon, zanka), vrha (obrnjeni V) ali podnožja (vertikalke, 0 = na tleh z radiali)
+Per banda…	Po pasovih…
+Per le antenne direttive: se spenta, vale la direzione fissa scritta accanto	Za usmerjene antene: če je izklopljeno, velja nespremenljiva smer, vpisana zraven
+Angoli di partenza dalla posizione vera: il calcolo del terreno di YA-NEC (alla HFTA) sul profilo Copernicus GLO-30 verso la stazione, per le antenne orizzontali	Vzletni koti z dejanskega položaja: izračun terena iz YA-NEC (po zgledu HFTA) na profilu Copernicus GLO-30 proti postaji, za vodoravne antene
+Copia {0} (la mia antenna verso questa stazione, tipo 14) in itshfbc/antennas/user.	Kopiraj {0} (moja antena proti tej postaji, vrsta 14) v itshfbc/antennas/user.
+nessun file scelto	nobena datoteka ni izbrana
+antenne per banda	antene po pasovih
+Antenne per banda	Antene po pasovih
+come la mia antenna	kot moja antena
+Tutte come la mia antenna	Vse kot moja antena
+Ogni antenna si considera accordata sulla sua banda. Il file VOACAP è quello scelto con "File VOACAP…"; il suolo, la direzione e il terreno reale valgono per tutte.	Za vsako anteno se šteje, da je uglašena na svojem pasu. Datoteka VOACAP je tista, izbrana z »Datoteka VOACAP…«; tla, smer in resnični teren veljajo za vse.
+Antenne pronte calcolate sul suolo scelto (o sul terreno vero), un file d'antenna VOACAP oppure l'isotropa. Le Yagi hanno le correnti delle impedenze mutue; Moxon, quad e delta sono modelli semplificati.	Pripravljene antene, izračunane na izbranih tleh (ali na resničnem terenu), datoteka antene VOACAP ali izotropna. Antene Yagi imajo tokove iz medsebojnih impedanc; Moxon, quad in delta so poenostavljeni modeli.
+altezza (m)	višina (m)
+V invertita	Obrnjeni V
+Verticale λ/4	Vertikalka λ/4
+Verticale 5/8 λ	Vertikalka 5/8 λ
+Moxon	Moxon
+Quad (1 el.)	Quad (1 el.)
+Delta loop	Delta loop
+File VOACAP	Datoteka VOACAP
+Mare	Morje
+Suolo buono	Dobra tla
+Suolo medio	Srednja tla
+Suolo scarso	Slaba tla
+ultimo dato {0}	zadnji podatek {0}
+Copertura VOACAP: calcolo in corso…	Pokritost VOACAP: računanje poteka…
+Copertura VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: SNR previsto dove si arriva a {5} dB	Pokritost VOACAP {0}, {1:00} UTC, {2} {3:0} W, SSN {4:0}: predvideni SNR, kjer se doseže {5} dB
+antenna di VOACAP	antena VOACAP
+antenna di VOACAP non scelta	antena VOACAP ni izbrana
+Previsti aperti	Napovedani odprti
+Il modello dava aperti {0} spot su {1} ({2:0}%); scarto medio in valore assoluto {3:0.0} dB. Ogni ora i conti vanno in Dati/verifica-previsione.csv.	Model je imel za odprte {0} spotov od {1} ({2:0}%); povprečni absolutni odmik {3:0.0} dB. Vsako uro se izračuni zapišejo v Dati/verifica-previsione.csv.
+compilazione di sviluppo: il controllo automatico è spento (si può controllare a mano)	razvojna različica: samodejno preverjanje je izklopljeno (preveriš lahko ročno)
+controllo non riuscito: {0}	preverjanje ni uspelo: {0}
+GitHub non risponde ({0}): riprovo alle {1}	GitHub se ne odziva ({0}): znova poskusim ob {1}
+Riapre subito i collegamenti con PSKReporter, RBN e i cluster (da soli si riprovano ogni 5 secondi)	Takoj znova vzpostavi povezave s PSKReporter, RBN in clustri (sami poskušajo vsakih 5 sekund)
+Copertura VOACAP (banda in alto, ora attuale)	Pokritost VOACAP (pas zgoraj, trenutna ura)
+SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte).	SNR, ki ga VOACAP napoveduje od moje postaje do vsega sveta (ali proti meni, če v zavihku Razširjanje sprejemam jaz), z nastavitvami zavihka Razširjanje: način, moč, antena, šum. Barve kot pri oblačkih; brez barve, kjer zahtevani SNR ni dosežen. Pas: tisti, izbran zgoraj (20 m, če so izbrani vsi).
+Antenne di VOACAP…	Antene VOACAP…
+Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antennas): cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi… calcolate con le routine di voacapl per ogni MHz da 2 a 30	Antene, priložene programu VOACAP (mapi default in samples v itshfbc/antennas): zavese CCIR, rombne, logaritemsko-periodične, vertikalke, dipoli, Yagi… izračunane z rutinami voacapl za vsak MHz od 2 do 30
+scegli l'antenna di VOACAP	izberi anteno VOACAP
+Antenna di VOACAP	Antena VOACAP
+Riconnetti	Znova poveži

@@ -3,6 +3,7 @@
 
 - **Windows 10 e 11**: `YA-GT-…-windows-x64-setup.exe` (installa in `C:\YA-GT`, senza permessi di amministratore) oppure lo zip portatile `-windows-x64-portatile.zip`.
 - **Linux** (x86_64 e aarch64): `YA-GT-…-linux-x64.tar.gz` o `-linux-arm64.tar.gz`; si estrae e si avvia `YA-GT/YA-GT` (nessuna installazione, .NET incluso).
+- **Arch Linux, Manjaro, EndeavourOS** (x86_64 e aarch64): `sudo pacman -U ya-gt-…-1-x86_64.pkg.tar.zst`.
 - **Windows 7 SP1 e 8.1**: `YA-GT-…-windows7-x64-…` o `-windows7-x86-…` (setup o zip portatile). Richiede Microsoft .NET Framework 4.8: se manca, l'installatore apre la pagina di Microsoft.
 
 Tutti i dati restano accanto al programma (`YA-GT.ini`, `CALL3.TXT`, cartella `Dati`): niente in AppData. La password LoTW non viene mai salvata.
