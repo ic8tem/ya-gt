@@ -3,11 +3,14 @@
 
 - **Windows 10 e 11**: `YA-GT-…-windows-x64-setup.exe` (installa in `C:\YA-GT`, senza permessi di amministratore) oppure lo zip portatile `-windows-x64-portatile.zip`.
 - **Linux** (x86_64 e aarch64): `YA-GT-…-linux-x64.tar.gz` o `-linux-arm64.tar.gz`; si estrae e si avvia `YA-GT/YA-GT` (nessuna installazione, .NET incluso).
+- **Debian, Ubuntu, Mint, Raspberry Pi OS a 64 bit**: `sudo apt install ./ya-gt_…_amd64.deb` (o `_arm64.deb`).
 - **Arch Linux, Manjaro, EndeavourOS** (x86_64 e aarch64): `sudo pacman -U ya-gt-…-1-x86_64.pkg.tar.zst`.
 - **Windows 7 SP1 e 8.1**: `YA-GT-…-windows7-x64-…` o `-windows7-x86-…` (setup o zip portatile). Richiede Microsoft .NET Framework 4.8: se manca, l'installatore apre la pagina di Microsoft.
 
 Tutti i dati restano accanto al programma (`YA-GT.ini`, `CALL3.TXT`, cartella `Dati`): niente in AppData. La password LoTW non viene mai salvata.
 *All data stays next to the program: nothing in AppData. The LoTW password is never stored.*
+
+**1.4.1**: **lingua slovena** (Slovenščina), 38 lingue in tutto; pacchetti nuovi per Linux: **.deb** (Debian, Ubuntu, Mint, Raspberry Pi OS a 64 bit) e **.pkg.tar.zst** (Arch, Manjaro, EndeavourOS). / *Slovenian language (38 in all); new Linux packages: .deb (Debian, Ubuntu, Mint, Raspberry Pi OS 64 bit) and .pkg.tar.zst (Arch, Manjaro, EndeavourOS).*
 
 **1.4.0**: livello **Copertura VOACAP** sulla mappa (SNR previsto verso tutto il mondo per la banda scelta e l'ora attuale, con modo, potenza e antenna della linguetta Propagazione); riga **Previsti aperti** e registro orario `Dati/verifica-previsione.csv` (quanti spot il modello dava aperti, scarto medio); **le 71 antenne di VOACAP** (itshfbc/antennas di voacapl: cortine CCIR, rombiche, log-periodiche, verticali, dipoli, Yagi…) dentro YA-GT, calcolate con le routine di voacapl; corretta la lettura e la scrittura dei file d'antenna di tipo 14 (efficienza nelle colonne 3-8, guadagni dalla colonna 10, come samples/sample.14); **base comune dei programmi IC8TEM** (idee di VU2CPL): impostazioni che non perdono chiavi, aggiornamenti che tacciono se GitHub non risponde e non rubano la tastiera, ora dell'ultimo dato e pulsante Riconnetti nella barra, riconnessione ogni 5 s, finestre adatte a 1366×768, rotella che non cambia i campi per sbaglio (Windows 7); prova automatica del motore contro DVOACAP (240 casi) a ogni compilazione. / ***VOACAP coverage** map layer; **Predicted open** row and hourly log `Dati/verifica-previsione.csv`; **the 71 VOACAP antennas** built in, computed with the voacapl routines; type 14 antenna files read and written correctly; **IC8TEM common base** (ideas by VU2CPL): settings that keep unknown keys, quiet update checks that do not steal the keyboard, last-data time and Reconnect button, 5 s reconnection, windows that fit 1366×768, no accidental wheel changes (Windows 7); automatic test of the engine against DVOACAP (240 cases) on every build.*
 

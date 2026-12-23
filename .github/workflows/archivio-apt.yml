@@ -1,0 +1,73 @@
+# Archivio APT firmato (come IP-DESK-CTRL): ramo «apt» con i .deb dell'ultima release, cosi' le versioni nuove arrivano
+# con «sudo apt upgrade» e con gli aggiornamenti della distribuzione (Debian, Ubuntu, Mint, Raspberry Pi OS).
+# Parte da solo dopo ogni compilazione riuscita. Serve il segreto APT_GPG_KEY (la chiave privata GPG dell'archivio, la stessa di
+# IP-DESK-CTRL): senza, non fa niente. La chiave privata non va mai nel repository.
+name: archivio-apt
+
+on:
+  workflow_run:
+    workflows: [ "build" ]
+    types: [ completed ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: archivio-apt
+
+jobs:
+  apt:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Archivio APT
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APT_KEY: ${{ secrets.APT_GPG_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$APT_KEY" ]; then echo "::warning::APT_GPG_KEY non impostato: archivio APT non aggiornato"; exit 0; fi
+          T=$(gh release view -R "$GITHUB_REPOSITORY" --json tagName -q .tagName)
+          U=https://raw.githubusercontent.com/$GITHUB_REPOSITORY/apt
+          if curl -fsSL "$U/README.md" 2>/dev/null | grep -qF "($T)"; then echo "l'archivio ha gia' $T"; exit 0; fi
+          command -v apt-ftparchive >/dev/null && command -v dpkg-scanpackages >/dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq apt-utils dpkg-dev; }
+          export GNUPGHOME=$(mktemp -d); chmod 700 "$GNUPGHOME"
+          echo "$APT_KEY" | gpg -q --batch --import
+          FPR=$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr/ && !f {f=$10} END {print f}')
+          R=$(mktemp -d); mkdir -p "$R/pool/main"
+          gh release download "$T" -R "$GITHUB_REPOSITORY" -p "*.deb" -D "$R/pool/main"
+          cd "$R"
+          rm -f pool/main/*raspios-64bit*   # MSHV-IC8TEM: copia del .deb arm64
+          P=$(dpkg-deb -f "$(ls pool/main/*.deb | head -1)" Package)
+          K=$P-archive-keyring.gpg
+          gpg --batch --export "$FPR" > "$K"
+          ARCHI=$(for f in pool/main/*.deb; do dpkg-deb -f "$f" Architecture; done | sort -u | tr '\n' ' ' | sed 's/ $//')
+          for a in $ARCHI; do
+            d=dists/stable/main/binary-$a; mkdir -p $d
+            dpkg-scanpackages --arch $a pool/ > $d/Packages
+            gzip -9kf $d/Packages
+          done
+          X=$(mktemp)
+          apt-ftparchive -o APT::FTPArchive::Release::Origin=IC8TEM -o APT::FTPArchive::Release::Label=YA-GT \
+            -o APT::FTPArchive::Release::Suite=stable -o APT::FTPArchive::Release::Codename=stable \
+            -o APT::FTPArchive::Release::Architectures="$ARCHI" -o APT::FTPArchive::Release::Components=main \
+            release dists/stable > "$X" && mv "$X" dists/stable/Release && chmod 644 dists/stable/Release
+          gpg --batch --yes -u "$FPR" --clearsign -o dists/stable/InRelease dists/stable/Release
+          gpg --batch --yes -u "$FPR" -abs -o dists/stable/Release.gpg dists/stable/Release
+          {
+            echo "# Archivio APT di YA-GT ($T)"; echo
+            echo "Debian, Ubuntu, Mint e Raspberry Pi OS. Una volta sola / *only once*:"; echo
+            echo '```'
+            echo "sudo curl -fsSLo /usr/share/keyrings/$K $U/$K"
+            echo "echo \"deb [signed-by=/usr/share/keyrings/$K] $U stable main\" | sudo tee /etc/apt/sources.list.d/$P.list"
+            echo "sudo apt update && sudo apt install $P"
+            echo '```'; echo
+            echo "Poi le versioni nuove arrivano con \`sudo apt update && sudo apt upgrade\` / *then new versions come with apt upgrade*."
+          } > README.md
+          git init -q -b apt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Archivio APT: YA-GT $T [skip ci]"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" apt:apt
+          rm -rf "$GNUPGHOME"

@@ -39,6 +39,11 @@
   </branding>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.4.1" date="2026-12-23">
+      <description>
+        <p>Slovenian language; .deb and Arch Linux packages.</p>
+      </description>
+    </release>
     <release version="1.4.0" date="2026-12-03">
       <description>
         <p>VOACAP coverage map layer, forecast-versus-spots check, the 71 VOACAP antennas built in, IC8TEM common base (settings, update checks, reconnection, small screens).</p>

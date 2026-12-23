@@ -237,15 +237,18 @@ jobs:
         env:
           UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
         run: python3 tools/firma.py dist/*.tar.gz
-      - name: Pacchetto per Arch Linux e derivate (.pkg.tar.zst)
-        run: bash installer/arch/make-arch.sh ${{ matrix.rid == 'linux-x64' && 'x86_64' || 'aarch64' }} "${{ env.VER }}" "$PWD/publish/YA-GT" "$PWD/dist"
+      - name: Pacchetti .deb (Debian, Ubuntu, Mint, Raspberry Pi) e .pkg.tar.zst (Arch Linux e derivate)
+        run: |
+          if [ "${{ matrix.rid }}" = "linux-x64" ]; then D=amd64; A=x86_64; else D=arm64; A=aarch64; fi
+          bash installer/linux/make-deb.sh $D "$VER" "$PWD/publish/YA-GT" "$PWD/dist"
+          bash installer/linux/make-arch.sh $A "$VER" "$PWD/dist/ya-gt_${VER}_$D.deb" "$PWD/dist"
       - name: Pacchetto nella Release
         if: startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/release'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           shopt -s nullglob
-          gh release upload "v${{ env.VER }}" dist/*.tar.gz dist/*.pkg.tar.zst dist/*.sha256 dist/*.sig --clobber
+          gh release upload "v${{ env.VER }}" dist/*.tar.gz dist/*.pkg.tar.zst dist/*.deb dist/*.sha256 dist/*.sig --clobber
 
   macos:
     needs: [ prepare ]
