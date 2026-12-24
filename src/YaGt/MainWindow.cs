@@ -176,6 +176,12 @@ public sealed class MainWindow : Window
         bar.Children.Add(Ui.Button("Vista intera", () => _map.ResetView()));
         bar.Children.Add(Ui.Button("Impostazioni", () => new SettingsWindow(_st, () => _map.InvalidateVisual()).ShowDialog(this)));
         bar.Children.Add(Ui.Button("About", () => new AboutWindow().ShowDialog(this)));
+        foreach (var (t, url) in new[] { ("GitHub", "https://github.com/ic8tem/ya-gt"), ("♥ Ko-fi", "https://ko-fi.com/ic8tem") })
+        {
+            var bl = Ui.Button(t, () => Ui.Open(url));
+            ToolTip.SetTip(bl, url);
+            bar.Children.Add(bl);
+        }
         // grandezza dell'interfaccia 80-150%, come in YA-NEC
         var gl = L(L_F("Grandezza {0} %", _st.UiScale));
         gl.Margin = new Thickness(14, 0, 3, 0);

@@ -327,6 +327,12 @@ public sealed class MainForm : Form
         bar.Controls.Add(W.Button("Vista intera", () => _map.ResetView()));
         bar.Controls.Add(W.Button("Impostazioni", () => { using (var f = new SettingsForm(_st)) f.ShowDialog(this); _map.Invalidate(); }));
         bar.Controls.Add(W.Button("About", () => { using (var f = new AboutForm()) f.ShowDialog(this); }));
+        foreach (var (t, url) in new[] { ("GitHub", "https://github.com/ic8tem/ya-gt"), ("♥ Ko-fi", "https://ko-fi.com/ic8tem") })
+        {
+            var bl = W.Button(t, () => W.Open(url));
+            _tips.SetToolTip(bl, url);
+            bar.Controls.Add(bl);
+        }
         // grandezza dell'interfaccia 80-150% (carattere Inter, 8 punti al 100%), come in YA-NEC
         var gl = new Label { Text = YaGt.Core.L.F("Grandezza {0} %", _st.UiScale), ForeColor = W.C(W.Th.BandFg), AutoSize = true, Margin = new Padding(14, 8, 2, 2) };
         var gs = new TrackBar { Minimum = 8, Maximum = 15, Value = Math.Max(8, Math.Min(15, _st.UiScale / 10)), TickFrequency = 1, SmallChange = 1, LargeChange = 1,
