@@ -5,6 +5,12 @@
 - **Linux** (x86_64 e aarch64): `YA-GT-…-linux-x64.tar.gz` o `-linux-arm64.tar.gz`; si estrae e si avvia `YA-GT/YA-GT` (nessuna installazione, .NET incluso).
 - **Debian, Ubuntu, Mint, Raspberry Pi OS a 64 bit**: `sudo apt install ./ya-gt_…_amd64.deb` (o `_arm64.deb`).
 - **Arch Linux, Manjaro, EndeavourOS** (x86_64 e aarch64): `sudo pacman -U ya-gt-…-1-x86_64.pkg.tar.zst`.
+- **Fedora, openSUSE** (x86_64, aarch64, armv7hl): `sudo dnf install ./ya-gt-….x86_64.rpm` o `sudo zypper install --allow-unsigned-rpm ./ya-gt-….x86_64.rpm`.
+- **Slackware** (x86_64 e aarch64): `installpkg ya-gt-…-1_ic8tem.txz`.
+- **Altri Linux** (x86_64 e aarch64): `YA-GT-…-x86_64.AppImage`; al primo avvio il programma si copia in `~/YA-GT`, dove restano anche impostazioni e dati.
+- **Alpine Linux** (x86_64 e aarch64): `YA-GT-…-alpine-x64.tar.gz` o `-alpine-arm64.tar.gz`.
+- **Raspberry Pi OS a 32 bit** (ARMv7): `_armhf.deb` o `-linux-armv7l.tar.gz`.
+- **Windows a 32 bit e Windows ARM**: `-windows-x86-…` e `-windows-arm64-…` (setup o zip portatile).
 - **Windows 7 SP1 e 8.1**: `YA-GT-…-windows7-x64-…` o `-windows7-x86-…` (setup o zip portatile). Richiede Microsoft .NET Framework 4.8: se manca, l'installatore apre la pagina di Microsoft.
 
 Tutti i dati restano accanto al programma (`YA-GT.ini`, `CALL3.TXT`, cartella `Dati`): niente in AppData. La password LoTW non viene mai salvata.

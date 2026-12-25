@@ -141,6 +141,12 @@ Come YA-NEC, YA-GT controlla ogni 3 minuti se su GitHub c'è una versione nuova;
 - **Linux** x86_64 e aarch64: archivio `tar.gz` con .NET incluso; si estrae e si avvia `YA-GT/YA-GT`. Il database di QLog si cerca in `~/.local/share/hamradio/QLog/qlog.db`.
 - **Debian, Ubuntu, Mint, Raspberry Pi OS a 64 bit**: `sudo apt install ./ya-gt_…_amd64.deb` (o `_arm64.deb`).
 - **Arch Linux, Manjaro, EndeavourOS** (x86_64 e aarch64): `sudo pacman -U ya-gt-…-1-x86_64.pkg.tar.zst`; si avvia dal menu o con `ya-gt`. Il programma sta in `/opt/YA-GT`, impostazioni e dati in `/opt/YA-GT/data`; si aggiorna installando il pacchetto nuovo (YA-GT avvisa quando esce).
+- **Fedora, openSUSE** (x86_64, aarch64, armv7hl): `sudo dnf install ./ya-gt-….x86_64.rpm` o `sudo zypper install --allow-unsigned-rpm ./ya-gt-….x86_64.rpm`.
+- **Slackware** (x86_64 e aarch64): `installpkg ya-gt-…-1_ic8tem.txz`.
+- **Altri Linux** (x86_64 e aarch64): `YA-GT-…-x86_64.AppImage`; al primo avvio il programma si copia in `~/YA-GT`, dove restano anche impostazioni e dati.
+- **Alpine Linux** (x86_64 e aarch64): `YA-GT-…-alpine-x64.tar.gz` o `-alpine-arm64.tar.gz`.
+- **Raspberry Pi OS a 32 bit** (ARMv7): `_armhf.deb` o `-linux-armv7l.tar.gz`.
+- **Windows a 32 bit e Windows ARM**: `-windows-x86-…` e `-windows-arm64-…` (setup o zip portatile).
 - **Linux con Flatpak** (Mint, Fedora, Steam Deck…, x86_64): `YA-GT-…-linux-x86_64.flatpak`, si installa con `flatpak install --user ./YA-GT-…-linux-x86_64.flatpak` e si aggiorna installando il pacchetto nuovo (YA-GT avvisa quando esce). Impostazioni e dati in `~/.var/app/io.github.ic8tem.YA_GT/data/YA-GT`.
 - **Mac** (macOS 14 Sonoma o più recente; Apple Silicon M1-M4 o Intel): `YA-GT-…-mac-apple-silicon.dmg` o `-mac-intel.dmg`, si apre e si fa doppio clic su *Installa YA-GT.command* (installa in `~/YA-GT` e toglie il blocco di "scaricato da Internet"); oppure con Homebrew `brew tap ic8tem/tap`, `brew trust --cask ic8tem/tap/ya-gt`, `brew install --cask ic8tem/tap/ya-gt` (installa in `/Applications/YA-GT`; il programma non è notarizzato da Apple: al primo avvio *Impostazioni di Sistema › Privacy e sicurezza › Apri comunque*). `YA-GT.ini` e la cartella `Dati` stanno accanto a `YA-GT.app`; quando esce una versione nuova YA-GT avvisa e la si installa nello stesso modo.
 - **winget, Scoop, Chocolatey** (Windows 10/11): a ogni versione la Release contiene le descrizioni pronte (`…-gestori-winget-scoop-chocolatey.zip`); finché non sono accettate nei registri si usa il setup.
