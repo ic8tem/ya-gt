@@ -108,11 +108,12 @@ jobs:
         run: |
           cat > prova.sh <<'P'
           set -e
-          if command -v dnf > /dev/null; then dnf install -y -q /d/*.rpm xorg-x11-server-Xvfb procps-ng dejavu-sans-fonts libicu > /dev/null
-          else zypper -nq --no-gpg-checks install --allow-unsigned-rpm /d/*.rpm xorg-x11-server-Xvfb procps dejavu-fonts libicu-devel > /dev/null; fi
+          if command -v dnf > /dev/null; then dnf install -y -q /d/*.rpm xorg-x11-server-Xvfb procps-ng dejavu-sans-fonts libicu > /tmp/i 2>&1 || KO=1
+          else zypper -nq --no-gpg-checks install --allow-unsigned-rpm /d/*.rpm xorg-x11-server-Xvfb procps dejavu-fonts libicu-devel > /tmp/i 2>&1 || KO=1; fi
+          [ -z "${KO:-}" ] || { tail -20 /tmp/i; echo "::error::installazione: $(tail -c 300 /tmp/i | tr "\n" " ")"; exit 1; }
           Xvfb :9 -screen 0 1280x800x24 > /dev/null 2>&1 & sleep 3
           DISPLAY=:9 ya-gt > /tmp/l 2>&1 & sleep 25
-          pgrep -f YA-GT/YA-GT > /dev/null || pgrep -x YA-GT || { cat /tmp/l; echo "::error::$(tail -c 300 /tmp/l | tr "\n" " ")"; exit 1; }
+          pgrep -x "YA-GT|ya-gt" || { cat /tmp/l; echo "::error::non avviato: $(tail -c 300 /tmp/l | tr "\n" " ")"; exit 1; }
           P
           for i in fedora:latest opensuse/tumbleweed; do echo "== $i"; docker run --rm $(printf -- '-e %s ' $AMB) -v $PWD/dist:/d -v $PWD/prova.sh:/p.sh $i bash /p.sh || { echo "::error::prova fallita in $i"; exit 1; }; done
       # libcoreclrtraceptprovider.so e' la diagnostica LTTng facoltativa di .NET: non conta
