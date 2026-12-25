@@ -1,0 +1,139 @@
+# Altri pacchetti (25/12/2026, chiesti dall'autore): Windows a 32 bit e ARM, AppImage, .rpm, Slackware, Alpine, Raspberry Pi a 32 bit.
+# Si aggiungono alla Release della versione scritta in VERSION; i pacchetti di build.yml non si toccano.
+# Parte con la release (ramo release o tag) e dal ramo altri-pacchetti; dal ramo prova-pacchetti compila e prova senza pubblicare.
+name: altri-pacchetti
+
+on:
+  push:
+    branches: [ release, altri-pacchetti, prova-pacchetti ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  GH_TOKEN: ${{ github.token }}
+  PUBBLICA: ${{ (github.ref == 'refs/heads/release' || github.ref == 'refs/heads/altri-pacchetti' || startsWith(github.ref, 'refs/tags/v')) && 'si' || 'no' }}
+
+jobs:
+  windows:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x86, os: windows-latest }
+          - { arch: arm64, os: windows-11-arm }
+    runs-on: ${{ matrix.os }}
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '10.0.x' }
+      - run: '"VER=$((Get-Content VERSION -Raw).Trim())" >> $env:GITHUB_ENV'
+      - name: Compila
+        run: |
+          dotnet publish src/YaGt/YaGt.csproj -c Release -r win-${{ matrix.arch }} --self-contained true "-p:Version=$env:VER" -p:DebugType=none -o publish/win -clp:NoSummary
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - name: Prova di avvio
+        run: |
+          Copy-Item -Recurse publish/win "$env:RUNNER_TEMP/prova"
+          Set-Content "$env:RUNNER_TEMP/prova/YA-GT.ini" "call=IC8TEM`r`nloc=JN70cn`r`nsrc_rbn=0`r`nsrc_dm4x=0`r`nsrc_cl2=0"
+          $env:YAGT_SKIPSTART = "1"; $env:YAGT_DEMO = "1"
+          $p = Start-Process "$env:RUNNER_TEMP/prova/YA-GT.exe" -PassThru
+          Start-Sleep 25
+          if (Test-Path "$env:RUNNER_TEMP/prova/errore-avvio.txt") { Get-Content "$env:RUNNER_TEMP/prova/errore-avvio.txt"; exit 1 }
+          if ($p.HasExited) { Write-Output "::error::il programma si e' chiuso (codice $($p.ExitCode))"; exit 1 }
+          Stop-Process -Id $p.Id -Force
+      - name: Installatore e zip portatile
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup --no-progress -y }
+          & $iscc "/DAppVersion=$env:VER" "/DArch=${{ matrix.arch }}" "/DFlavor=windows" "/DSourceDir=..\publish\win" installer\YA-GT.iss
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Compress-Archive -Path publish\win\* -DestinationPath "dist\YA-GT-$env:VER-windows-${{ matrix.arch }}-portatile.zip"
+          Get-ChildItem dist\*.exe, dist\*.zip | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLower())  $($_.Name)" | Set-Content "$($_.FullName).sha256" }
+          Get-ChildItem dist
+      - name: Pacchetti nella Release
+        if: env.PUBBLICA == 'si'
+        shell: bash
+        run: |
+          for i in $(seq 40); do gh release view "v$VER" > /dev/null 2>&1 && break; sleep 30; done
+          gh release upload "v$VER" dist/* --clobber
+
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { rid: linux-x64, deb: amd64, os: ubuntu-latest }
+          - { rid: linux-arm64, deb: arm64, os: ubuntu-24.04-arm }
+          - { rid: linux-arm, deb: armhf, os: ubuntu-latest }
+          - { rid: linux-musl-x64, alpine: x64, os: ubuntu-latest }
+          - { rid: linux-musl-arm64, alpine: arm64, os: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.os }}
+    env:
+      AMB: "YAGT_SKIPSTART=1 YAGT_DEMO=1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '10.0.x' }
+      - run: echo "VER=$(tr -d ' \r\n' < VERSION)" >> $GITHUB_ENV
+      - name: Compila
+        run: |
+          dotnet publish src/YaGt/YaGt.csproj -c Release -r ${{ matrix.rid }} --self-contained true -p:Version=$VER -p:DebugType=none -o publish/YA-GT -clp:NoSummary
+          chmod +x publish/YA-GT/YA-GT; mkdir -p dist
+      - name: Pacchetti .rpm, .txz, AppImage e .deb a 32 bit
+        if: matrix.deb
+        run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq rpm xvfb > /dev/null
+          bash installer/linux/make-deb.sh ${{ matrix.deb }} "$VER" "$PWD/publish/YA-GT" "$PWD/deb"
+          bash installer/linux/altri-pacchetti.sh ${{ matrix.deb }} "$VER" "$PWD/deb/ya-gt_${VER}_${{ matrix.deb }}.deb" "$PWD/dist"
+          if [ ${{ matrix.deb }} = armhf ]; then
+            cp deb/*.deb dist/
+            tar -C publish -czf dist/YA-GT-$VER-linux-armv7l.tar.gz YA-GT
+          fi
+      - name: Prova dell'AppImage
+        if: matrix.deb && matrix.deb != 'armhf'
+        run: |
+          export HOME=$RUNNER_TEMP/casa; mkdir -p $HOME; chmod +x dist/*.AppImage
+          export APPIMAGE_EXTRACT_AND_RUN=1 $AMB
+          xvfb-run -a dist/*.AppImage > avvio.log 2>&1 & sleep 25
+          pgrep -f "$HOME/YA-GT/YA-GT" || { cat avvio.log; cat $HOME/YA-GT/errore-avvio.txt; exit 1; }
+          [ ! -f $HOME/YA-GT/errore-avvio.txt ]; pkill -f "$HOME/YA-GT/YA-GT"
+      - name: Prova del .rpm in Fedora e openSUSE
+        if: matrix.deb && matrix.deb != 'armhf'
+        run: |
+          cat > prova.sh <<'P'
+          set -e
+          if command -v dnf > /dev/null; then dnf install -y -q /d/*.rpm xorg-x11-server-Xvfb procps-ng dejavu-sans-fonts libicu > /dev/null
+          else zypper -nq --no-gpg-checks install --allow-unsigned-rpm /d/*.rpm xorg-x11-server-Xvfb procps dejavu-fonts libicu-devel > /dev/null; fi
+          Xvfb :9 -screen 0 1280x800x24 > /dev/null 2>&1 & sleep 3
+          DISPLAY=:9 ya-gt > /tmp/l 2>&1 & sleep 25
+          pgrep -f YA-GT/YA-GT > /dev/null || pgrep -x YA-GT || { cat /tmp/l; exit 1; }
+          P
+          for i in fedora:latest opensuse/tumbleweed; do echo "== $i"; docker run --rm $(printf -- '-e %s ' $AMB) -v $PWD/dist:/d -v $PWD/prova.sh:/p.sh $i bash /p.sh; done
+      - name: Prova a 32 bit ARM (emulata) e librerie
+        if: matrix.deb == 'armhf'
+        run: |
+          for f in publish/YA-GT/YA-GT publish/YA-GT/*.so; do readelf -h "$f" | grep -q 'Machine: *ARM$' || { echo "::error::$f non e' ARM a 32 bit"; exit 1; }; done
+          docker run --privileged --rm tonistiigi/binfmt --install arm > /dev/null
+          docker run --rm --platform linux/arm/v7 -v $PWD/dist:/d debian:trixie-slim sh -c 'apt-get update -qq; apt-get install -y -qq /d/*.deb > /dev/null 2>&1; for f in /opt/YA-GT/YA-GT /opt/YA-GT/*.so; do ldd $f | grep "not found" && exit 1; done; exit 0'
+      - name: Alpine (archivio e prova)
+        if: matrix.alpine
+        run: |
+          # l'aggiornamento automatico scaricherebbe la versione per glibc: con questo file il programma avvisa soltanto
+          touch publish/YA-GT/installato-da-pacchetto
+          tar -C publish -czf dist/YA-GT-$VER-alpine-${{ matrix.alpine }}.tar.gz YA-GT
+          docker run --rm $(printf -- '-e %s ' $AMB) -v $PWD/dist:/d alpine:latest sh -c '
+            apk add -q icu-libs fontconfig libx11 libice libsm libstdc++ font-dejavu xvfb && tar -C /opt -xzf /d/*.tar.gz &&
+            { Xvfb :9 -screen 0 1280x800x24 > /dev/null 2>&1 & sleep 3; DISPLAY=:9 /opt/YA-GT/YA-GT > /tmp/l 2>&1 & sleep 25; pgrep -f YA-GT/YA-GT > /dev/null || { cat /tmp/l; exit 1; }; }'
+      - name: Impronte
+        run: cd dist && for f in *; do sha256sum "$f" > "$f.sha256"; done; ls -la
+      - name: Pacchetti nella Release
+        if: env.PUBBLICA == 'si'
+        run: |
+          for i in $(seq 40); do gh release view "v$VER" > /dev/null 2>&1 && break; sleep 30; done
+          gh release upload "v$VER" dist/* --clobber
