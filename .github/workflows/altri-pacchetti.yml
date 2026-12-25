@@ -112,15 +112,16 @@ jobs:
           else zypper -nq --no-gpg-checks install --allow-unsigned-rpm /d/*.rpm xorg-x11-server-Xvfb procps dejavu-fonts libicu-devel > /dev/null; fi
           Xvfb :9 -screen 0 1280x800x24 > /dev/null 2>&1 & sleep 3
           DISPLAY=:9 ya-gt > /tmp/l 2>&1 & sleep 25
-          pgrep -f YA-GT/YA-GT > /dev/null || pgrep -x YA-GT || { cat /tmp/l; exit 1; }
+          pgrep -f YA-GT/YA-GT > /dev/null || pgrep -x YA-GT || { cat /tmp/l; echo "::error::$(tail -c 300 /tmp/l | tr "\n" " ")"; exit 1; }
           P
-          for i in fedora:latest opensuse/tumbleweed; do echo "== $i"; docker run --rm $(printf -- '-e %s ' $AMB) -v $PWD/dist:/d -v $PWD/prova.sh:/p.sh $i bash /p.sh; done
+          for i in fedora:latest opensuse/tumbleweed; do echo "== $i"; docker run --rm $(printf -- '-e %s ' $AMB) -v $PWD/dist:/d -v $PWD/prova.sh:/p.sh $i bash /p.sh || { echo "::error::prova fallita in $i"; exit 1; }; done
+      # libcoreclrtraceptprovider.so e' la diagnostica LTTng facoltativa di .NET: non conta
       - name: Prova a 32 bit ARM (emulata) e librerie
         if: matrix.deb == 'armhf'
         run: |
           for f in publish/YA-GT/YA-GT publish/YA-GT/*.so; do readelf -h "$f" | grep -q 'Machine: *ARM$' || { echo "::error::$f non e' ARM a 32 bit"; exit 1; }; done
           docker run --privileged --rm tonistiigi/binfmt --install arm > /dev/null
-          docker run --rm --platform linux/arm/v7 -v $PWD/dist:/d debian:trixie-slim sh -c 'apt-get update -qq; apt-get install -y -qq /d/*.deb > /dev/null 2>&1; for f in /opt/YA-GT/YA-GT /opt/YA-GT/*.so; do ldd $f | grep "not found" && exit 1; done; exit 0'
+          docker run --rm --platform linux/arm/v7 -v $PWD/dist:/d debian:trixie-slim sh -c 'apt-get update -qq; apt-get install -y -qq /d/*.deb > /dev/null 2>&1 || { echo "::error::installazione del .deb"; exit 1; }; for f in /opt/YA-GT/YA-GT /opt/YA-GT/*.so; do case $f in *traceptprovider*) continue;; esac; ldd $f | grep "not found" && { echo "::error::$f"; exit 1; }; done; exit 0'
       - name: Alpine (archivio e prova)
         if: matrix.alpine
         run: |
