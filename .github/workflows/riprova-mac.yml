@@ -1,0 +1,67 @@
+# Riprova dei Mac (25/12/2026, approvata dall'autore): ogni tanto GitHub non ha Mac liberi e la build resta senza
+# i pacchetti Mac. Si guarda l'ultima build di rilascio (ramo release o tag vX.Y.Z): se sono falliti solo
+# i Mac, e solo perche' GitHub non li ha assegnati, si rifanno solo quelli e il passo che pubblica.
+# Windows e Linux non si ricompilano. Al massimo 10 tentativi per build; un errore vero di compilazione non si riprova.
+name: riprova-mac
+
+# Parte 20 minuti dopo una build fallita, ogni ora (GitHub spesso ritarda) e con un push sul ramo riprova-mac (non compila nulla).
+on:
+  workflow_run:
+    workflows: [ build ]
+    types: [ completed ]
+  push:
+    branches: [ riprova-mac ]
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: riprova-mac
+  cancel-in-progress: false
+
+jobs:
+  riprova:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Venti minuti di pausa, perche' si liberi un Mac
+        if: github.event_name == 'workflow_run'
+        run: sleep 1200
+      - name: Rifa' i Mac mancanti dell'ultima build di rilascio
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > riprova.py <<'PY'
+          import json, os, re, subprocess
+          MASSIMO = 10
+          R = "repos/" + os.environ["GITHUB_REPOSITORY"] + "/actions"
+          def gh(*a):
+              return subprocess.run(["gh", "api", *a], check=True, stdout=subprocess.PIPE, text=True).stdout
+          build = json.loads(gh(R + "/workflows/build.yml/runs?event=push&per_page=50"))["workflow_runs"]
+          build = [b for b in build if b["head_branch"] == "release" or re.match(r"v[0-9]", b["head_branch"] or "")]
+          if not build:
+              print("nessuna build di rilascio"); raise SystemExit
+          b = max(build, key=lambda x: x["run_number"])
+          n, i = b["run_attempt"], b["id"]
+          print(f"ultima build di rilascio: {i} ({b['head_branch']}), {b['status']}, {b['conclusion']}, tentativo {n}")
+          if b["status"] != "completed" or b["conclusion"] != "failure":
+              print("niente da rifare"); raise SystemExit
+          mac, altri = [], []
+          for j in json.loads(gh(f"{R}/runs/{i}/jobs?filter=latest&per_page=100"))["jobs"]:
+              if j["conclusion"] not in ("failure", "cancelled", "timed_out"): continue
+              # Mac mai assegnato = nessun passo eseguito; la pubblicazione (release) si rifa' comunque dopo i Mac
+              if any(x.startswith("macos") for x in j["labels"]) and not j["steps"]: mac.append(j["name"])
+              elif j["name"] != "release": altri.append(j["name"])
+          print("Mac non assegnati:", mac, "- altri errori:", altri)
+          if altri: print(f"::warning::build {i}: ci sono errori veri, non si riprova")
+          elif not mac: print("nessun Mac da rifare")
+          elif n > MASSIMO: print(f"::warning::build {i}: gia' fatti {MASSIMO} tentativi, ci si ferma")
+          else:
+              gh("-X", "POST", f"{R}/runs/{i}/rerun-failed-jobs")
+              print(f"::notice::build {i}: rifaccio {len(mac)} Mac (tentativo {n} di {MASSIMO})")
+          PY
+          python3 riprova.py
