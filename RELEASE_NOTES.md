@@ -16,6 +16,8 @@
 Tutti i dati restano accanto al programma (`YA-GT.ini`, `CALL3.TXT`, cartella `Dati`): niente in AppData. La password LoTW non viene mai salvata.
 *All data stays next to the program: nothing in AppData. The LoTW password is never stored.*
 
+**1.5.0**: due idee di Paolo IK6BFH. **Banda «Auto»**: la mappa segue da sola la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP; con più programmi aperti segue l'ultimo che cambia banda. **Colore della banda sui fumetti**: quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto, con la legenda in basso; i colori dell'SNR non cambiano e i pallini si spengono con una casella. / *Two ideas by Paolo IK6BFH. **"Auto" band**: the map follows the band of NBMODES (or WSJT-X, JTDX, MSHV), read over UDP; with several programs open it follows the last one that changes band. **Band colour on the bubbles**: when all bands are shown, a coloured dot tells the band of each bubble, with a legend at the bottom; the SNR colours do not change and the dots can be turned off.*
+
 **1.4.2**: pulsanti **GitHub** (la pagina del programma) e **Ko-fi** nella finestra principale. / *GitHub and Ko-fi buttons in the main window.*
 
 **1.4.1**: **lingua slovena** (Slovenščina), 38 lingue in tutto; pacchetti nuovi per Linux: **.deb** (Debian, Ubuntu, Mint, Raspberry Pi OS a 64 bit) e **.pkg.tar.zst** (Arch, Manjaro, EndeavourOS). / *Slovenian language (38 in all); new Linux packages: .deb (Debian, Ubuntu, Mint, Raspberry Pi OS 64 bit) and .pkg.tar.zst (Arch, Manjaro, EndeavourOS).*
