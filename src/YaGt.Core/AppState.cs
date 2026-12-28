@@ -255,6 +255,35 @@ public sealed class AppState
 
     // --- filtri e aggiornamento
     public string BandFilter = "";
+    /// <summary>Voce «Auto» della tendina Banda: il filtro segue la banda di NBMODES (o WSJT-X, JTDX, MSHV) letta dal suo stato UDP.</summary>
+    public bool BandFollow;
+    /// <summary>Pallino col colore della banda sui fumetti, quando si vedono tutte le bande.</summary>
+    public bool BandColors = true;
+    public bool ShowBandColors => BandColors && BandFilter == "";
+
+    /// <summary>Voci della tendina Banda: Tutte, Auto e le bande.</summary>
+    public static readonly string[] BandChoices = new[] { "Tutte", "Auto" }.Concat(Bands.SpotFilter).ToArray();
+    public int BandChoice => BandFollow ? 1 : BandFilter == "" ? 0 : Math.Max(0, Array.IndexOf(BandChoices, BandFilter));
+
+    public void ChooseBand(int i)
+    {
+        BandFollow = i == 1;
+        if (i == 1) { if (Udp.CurrentBand != "") BandFilter = Udp.CurrentBand; }
+        else BandFilter = i <= 0 ? "" : BandChoices[i];
+        SaveSettings();
+        Rebuild();
+    }
+
+    /// <summary>Etichetta della tendina: con «Auto» dice anche la banda seguita.</summary>
+    public string BandLabel => L.T("Banda") + (BandFollow && BandFilter != "" ? " · " + BandFilter : "");
+
+    void OnProgramBand(string id, string band)
+    {
+        if (!BandFollow || band == BandFilter) return;
+        BandFilter = band;
+        SaveSettings();
+        Rebuild();
+    }
     public int AgeMin = 30;
     public int RefreshMin = 3;
     public static readonly int[] RefreshChoices = { 1, 3, 5, 10, 15, 30 };
@@ -343,6 +372,7 @@ public sealed class AppState
         LotwOnlyConfirmed = S.GetBool("lotw_only_confirmed", false);
         LotwOnlyEme = S.GetBool("lotw_only_eme", false);
         BubbleCalls = S.GetBool("bubble_calls", true);
+        BandColors = S.GetBool("band_colors", true);
         SrcPsk = S.GetBool("src_psk", true);
         SrcRbn = S.GetBool("src_rbn", true);
         SrcDm4x = S.GetBool("src_dm4x", true);
@@ -365,6 +395,7 @@ public sealed class AppState
             Udp.ForwardTo = string.Join(", ", old);
         }
         BandFilter = S.Get("band", "");
+        BandFollow = S.GetBool("band_follow", false);
         AgeMin = S.GetInt("age_min", 30);
         RefreshMin = S.GetInt("refresh_min", 3);
         if (Array.IndexOf(RefreshChoices, RefreshMin) < 0) RefreshMin = 3;
@@ -391,6 +422,8 @@ public sealed class AppState
         S.Set("kc2g_metric", Kc2gMetric); S.SetInt("kc2g_alpha", Kc2gAlpha); S.SetInt("aurora_alpha", AuroraAlpha);
         S.Set("lotw_tag", LotwTag); S.SetBool("lotw_tag_v2", true); S.SetBool("layer_stats", LayerStats); S.SetBool("lotw_only_confirmed", LotwOnlyConfirmed); S.SetBool("lotw_only_eme", LotwOnlyEme);
         S.SetBool("bubble_calls", BubbleCalls);
+        S.SetBool("band_colors", BandColors);
+        S.SetBool("band_follow", BandFollow);
         S.SetBool("src_psk", SrcPsk); S.SetBool("src_rbn", SrcRbn); S.SetBool("src_dm4x", SrcDm4x); S.SetBool("src_cl2", SrcCl2); S.SetBool("cl2_skimmer", Cl2Skimmer);
         S.SetBool("udp", UdpEnabled); S.Set("udp_addr", Udp.ListenAddress); S.SetInt("udp_port", Udp.ListenPort);
         S.SetBool("udp_forward", Udp.Forward); S.Set("udp_forward_host", Udp.ForwardHost); S.SetInt("udp_forward_port", Udp.ForwardPort); S.Set("udp_forward_to", Udp.ForwardTo);
@@ -439,6 +472,7 @@ public sealed class AppState
         Udp.Decoded += d => { Decodes.Add(d); };
         Udp.QsoLogged += q => { lock (_live) _live.Add(q); };
         Udp.StateChanged += () => ConnectionsChanged?.Invoke();
+        Udp.BandChanged += OnProgramBand;
         // cluster telnet: indirizzi fissi (DM4X come in LIVETROPOVHF; secondo cluster DXMAPS con la rete skimmer attivabile)
         AddFeed("rbn", "RBN", "telnet.reversebeacon.net", 7000, "");
         AddFeed("rbn2", "RBN", "telnet.reversebeacon.net", 7001, "");

@@ -55,6 +55,10 @@ public sealed class WsjtxUdp
     public long Packets, Forwarded, Returned, Decodes, Logged;
 
     public event Action StateChanged;
+    /// <summary>Un programma digitale (id, banda) ha cambiato banda, o si è fatto sentire per la prima volta.</summary>
+    public event Action<string, string> BandChanged;
+    /// <summary>Ultima banda di ogni programma: con più copie aperte su bande diverse conta solo chi cambia, senza rimbalzi.</summary>
+    readonly Dictionary<string, string> _bandOf = new Dictionary<string, string>(StringComparer.Ordinal);
     public event Action<Decode> Decoded;
     /// <summary>Un QSO appena registrato dal programma digitale (messaggio QSO Logged).</summary>
     public event Action<QsoRecord> QsoLogged;
@@ -281,6 +285,8 @@ public sealed class WsjtxUdp
                 ulong dial = r.U64();
                 string mode = r.Utf8();
                 DialHz = dial; DialMode = mode; ProgramId = id;
+                var band = CurrentBand;
+                if (band != "" && (!_bandOf.TryGetValue(id, out var was) || was != band)) { _bandOf[id] = band; BandChanged?.Invoke(id, band); }
                 StateChanged?.Invoke();
                 break;
             }

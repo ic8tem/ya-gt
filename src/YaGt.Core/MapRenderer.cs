@@ -628,6 +628,15 @@ public sealed class MapRenderer
         return new P2(cx, cy);
     }
 
+    /// <summary>Indicatore della banda: pallino con anello bianco, così si stacca dal colore dell'SNR sotto.</summary>
+    static void BandDot(ICanvas g, AppState st, string band, double x, double y, double r = 4)
+    {
+        if (!st.ShowBandColors || string.IsNullOrEmpty(band)) return;
+        g.FillEllipse(x, y, r + 1.4, r + 1.4, 0xFFFFFFFF);
+        g.FillEllipse(x, y, r, r, Bands.Color(band));
+        g.StrokeEllipse(x, y, r + 1.4, r + 1.4, 0xFF374151, 0.7);
+    }
+
     void DrawSpots(ICanvas g, AppState st, Frame f, List<SpotItem> spots, List<double> offs, List<(double x, double y, double w, double h)> placed)
     {
         // prima tutti i punti, poi i fumetti sopra
@@ -663,6 +672,7 @@ public sealed class MapRenderer
             tip += " · " + L.T("doppio clic: chiama la stazione");
             if (!FindSpot(placed, p, w, h, out var bx, out var by))
             {
+                BandDot(g, st, s.Band, p.X + 4, p.Y - 4, 2.2);
                 Hits.Add(new HitArea { X = p.X - 5, Y = p.Y - 5, W = 10, H = 10, Text = tip, Call = call, Grid = g4, Pos = s.Pos });
                 continue;
             }
@@ -686,6 +696,7 @@ public sealed class MapRenderer
             g.StrokeRoundRect(bx, by, w, h, 4, border, 1.8, s.PosApprox);
             g.DrawText(snr, bx + (w - sz1.X) / 2, by + 2, 12, fg, true);
             if (st.BubbleCalls) g.DrawText(call, bx + (w - sz2.X) / 2, by + 2 + sz1.Y - 1, 9, fg, false);
+            BandDot(g, st, s.Band, bx + 1, by + 1);
             Hits.Add(new HitArea { X = bx, Y = by, W = w, H = h, Text = tip, Call = call, Grid = g4, Pos = s.Pos });
             Hits.Add(new HitArea { X = p.X - 5, Y = p.Y - 5, W = 10, H = 10, Text = tip, Call = call, Grid = g4, Pos = s.Pos });
         }
@@ -717,6 +728,7 @@ public sealed class MapRenderer
                 tip += " · " + L.T("doppio clic: chiama la stazione");
                 if (!FindSpot(placed, p, w, h + 8, out var bx, out var by))
                 {
+                    BandDot(g, st, d.Band, p.X + 5, p.Y - 5, 2.2);
                     Hits.Add(new HitArea { X = p.X - 6, Y = p.Y - 6, W = 12, H = 12, Text = tip, Call = d.Call, Grid = g4, Pos = d.Pos });
                     continue;
                 }
@@ -742,6 +754,7 @@ public sealed class MapRenderer
                 g.StrokeEllipse(bx + w / 2, ey + h / 2, w / 2, h / 2, ColDecode, 1.8);
                 g.DrawText(snr, bx + (w - sz1.X) / 2, ey + 4, 12, fg, true);
                 if (st.BubbleCalls) g.DrawText(d.Call, bx + (w - sz2.X) / 2, ey + 3 + sz1.Y, 9, fg, false);
+                BandDot(g, st, d.Band, bx + w * 0.146, ey + h * 0.146);
                 Hits.Add(new HitArea { X = bx, Y = ey, W = w, H = h, Text = tip, Call = d.Call, Grid = g4, Pos = d.Pos });
                 Hits.Add(new HitArea { X = p.X - 6, Y = p.Y - 6, W = 12, H = 12, Text = tip, Call = d.Call, Grid = g4, Pos = d.Pos });
             }
@@ -761,10 +774,24 @@ public sealed class MapRenderer
         };
         double x = 10, y = height - 10;
         var cv = st.LayerCoverage ? st.Coverage : null;
-        double boxH = 16 + 16 + 18 + (st.LayerLotw ? 16 : 0) + (st.LayerCoverage ? 16 : 0);
+        // bande presenti sulla mappa, quando si vedono tutte
+        var bands = new List<string>();
+        if (st.ShowBandColors)
+        {
+            var fr = st.Current;
+            IEnumerable<string> bb = Enumerable.Empty<string>();
+            if (st.LayerHeardMe) bb = bb.Concat(fr.HeardMe.Select(s => s.Band));
+            if (st.LayerIHeard) bb = bb.Concat(fr.IHeard.Select(s => s.Band));
+            if (st.LayerDecodes) bb = bb.Concat(fr.Decodes.Select(d => d.Band));
+            bands = bb.Where(b => !string.IsNullOrEmpty(b)).Distinct().OrderBy(Bands.Order).ToList();
+        }
+        double boxH = (bands.Count > 0 ? 16 : 0) + 16 + 16 + 18 + (st.LayerLotw ? 16 : 0) + (st.LayerCoverage ? 16 : 0);
         double boxW = 8;
         foreach (var it in items) boxW += 14 + g.MeasureText(it.txt, 10, false).X + 8;
         boxW = Math.Max(boxW, 330);
+        double bandW = 8;
+        foreach (var b in bands) bandW += 13 + g.MeasureText(b, 10, false).X + 8;
+        boxW = Math.Max(boxW, bandW);
         string covText = "";
         if (st.LayerCoverage)
         {
@@ -798,6 +825,16 @@ public sealed class MapRenderer
         if (st.LayerHeardMe) Item(ColHeardMe, "mi sentono", false);
         if (st.LayerIHeard) Item(ColIHeard, "sento io", false);
         if (st.LayerDecodes) Item(ColDecode, "mie decodifiche (UDP)", true);
+        if (bands.Count > 0)
+        {
+            ly += 16; cx = x + 6;
+            foreach (var b in bands)
+            {
+                BandDot(g, st, b, cx + 5, ly + 6);
+                g.DrawText(b, cx + 13, ly - 1, 10, 0xFF111827, false);
+                cx += 13 + g.MeasureText(b, 10, false).X + 8;
+            }
+        }
         if (st.LayerLotw)
         {
             ly += 16; cx = x + 6;

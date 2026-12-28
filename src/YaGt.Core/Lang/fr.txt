@@ -448,3 +448,7 @@ Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antenna
 scegli l'antenna di VOACAP	choisissez l'antenne VOACAP
 Antenna di VOACAP	Antenne de VOACAP
 Riconnetti	Reconnecter
+Auto	Auto
+Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	Auto : le filtre suit la bande de NBMODES (ou de WSJT-X, JTDX, MSHV), lue par UDP : les décodages UDP doivent être activés. Avec plusieurs programmes ouverts, il suit le dernier qui change de bande.
+Colore della banda sui fumetti	Couleur de la bande sur les bulles
+Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	Quand toutes les bandes sont affichées, un point coloré indique la bande de chaque bulle ; les couleurs sont dans la légende en bas. Les couleurs du SNR ne changent pas.

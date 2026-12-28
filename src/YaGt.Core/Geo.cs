@@ -199,6 +199,30 @@ public static class Bands
     /// <summary>Bande proposte nel filtro degli spot.</summary>
     public static readonly string[] SpotFilter = { "160m", "80m", "60m", "40m", "30m", "20m", "17m", "15m", "12m", "10m", "6m", "4m", "2m", "70cm", "23cm" };
 
+    /// <summary>Colore della banda (pallino sui fumetti quando si vedono tutte le bande). 40, 20, 17 e 15 m come proposto da IK6BFH.</summary>
+    public static uint Color(string band)
+    {
+        switch (band)
+        {
+            case "160m": return 0xFF8B5A2B;   // marrone
+            case "80m": return 0xFF7E3FF2;    // viola
+            case "60m": return 0xFF1F2A78;    // blu notte
+            case "40m": return 0xFF1E9E3A;    // verde
+            case "30m": return 0xFFFF8C1A;    // arancio
+            case "20m": return 0xFFE0202B;    // rosso
+            case "17m": return 0xFFFFD400;    // giallo
+            case "15m": return 0xFF1E6BFF;    // blu
+            case "12m": return 0xFF00BCD4;    // celeste
+            case "10m": return 0xFFFF3DBB;    // fucsia
+            case "6m": return 0xFF4B5563;     // grigio scuro
+            case "4m": return 0xFF9AA81E;     // oliva
+            case "2m": return 0xFF111111;     // nero
+            case "70cm": return 0xFFB9A3FF;   // lilla
+            case "23cm": return 0xFFFF9E80;   // salmone
+            default: return 0xFF9CA3AF;       // altre: grigio
+        }
+    }
+
     public static bool IsGreyBand(string name) => Array.IndexOf(GreyBands, name) >= 0;
 
     public static string FromMHz(double mhz)

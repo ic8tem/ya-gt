@@ -40,6 +40,10 @@ Alla prima apertura si inseriscono **nominativo** e **locatore a 6 caratteri** (
 | Quadrati LoTW | Quadrati lavorati e confermati (vedi sotto) |
 | QSO dei log (QLog e altri) | Stazioni dei tuoi log (QLog, Log4OM, N1MM, ADIF…): verde = LoTW, blu = QSL, arancio = lavorato |
 
+**Banda «Auto»**: nella tendina Banda, oltre a «Tutte» e alle singole bande, c'è «Auto»: la mappa segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV) letta via UDP. Serve la fonte «Decodifiche UDP». Con più programmi aperti segue l'ultimo che cambia banda.
+
+**Colore della banda**: con «Tutte», un pallino colorato sul fumetto dice la banda (40 m verde, 20 m rosso, 17 m giallo, 15 m blu…); la legenda in basso elenca le bande presenti. Si spegne con la casella «Colore della banda sui fumetti». Idee di IK6BFH.
+
 La scala dei colori dell'SNR va dal rosso (forte) al blu (debole); per l'RBN in CW e RTTY l'SNR è in dB sopra il rumore. Un fumetto tratteggiato vuol dire che la posizione è solo quella del paese (cty.dat).
 
 ## Fonti degli spot

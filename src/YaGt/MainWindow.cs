@@ -167,9 +167,12 @@ public sealed class MainWindow : Window
         }, 120));
         bar.Children.Add(L("Aggiornamento"));
         bar.Children.Add(Ui.Combo(AppState.RefreshChoices.Select(m => m + " min"), Array.IndexOf(AppState.RefreshChoices, _st.RefreshMin), i => _st.SetRefresh(AppState.RefreshChoices[i]), 90));
-        bar.Children.Add(L("Banda"));
-        var bands = new[] { "Tutte" }.Concat(Bands.SpotFilter).ToList();
-        bar.Children.Add(Ui.Combo(bands, Math.Max(0, bands.IndexOf(_st.BandFilter)), i => { _st.BandFilter = i == 0 ? "" : bands[i]; _st.SaveSettings(); _st.Rebuild(); }, 90));
+        var bandLabel = L(_st.BandLabel);
+        bar.Children.Add(bandLabel);
+        var bandBox = Ui.Combo(AppState.BandChoices, _st.BandChoice, i => { _st.ChooseBand(i); bandLabel.Text = _st.BandLabel; }, 90);
+        ToolTip.SetTip(bandBox, YaGt.Core.L.T("Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda."));
+        _st.Updated += () => Dispatcher.UIThread.Post(() => bandLabel.Text = _st.BandLabel);
+        bar.Children.Add(bandBox);
         bar.Children.Add(L("Spot degli ultimi"));
         bar.Children.Add(Ui.Combo(AppState.AgeChoices.Select(m => m < 60 ? m + " min" : m / 60 + " h"), Array.IndexOf(AppState.AgeChoices, _st.AgeMin), i => { _st.AgeMin = AppState.AgeChoices[i]; _st.SaveSettings(); _st.Rebuild(); }, 85));
         bar.Children.Add(Ui.Button("Aggiorna ora", () => _st.RefreshNow(), true));
@@ -216,6 +219,7 @@ public sealed class MainWindow : Window
         p.Children.Add(Ui.Check("Chi sento io (spot)", _st.LayerIHeard, v => { _st.LayerIHeard = v; Redraw(); }, "Stazioni che tu ricevi (PSKReporter, tuo skimmer RBN): bordo viola"));
         p.Children.Add(Ui.Check("Le mie decodifiche (UDP)", _st.LayerDecodes, v => { _st.LayerDecodes = v; Redraw(); }, "Decodifiche di WSJT-X/JTDX/MSHV ricevute via UDP: nuvoletta ovale"));
         p.Children.Add(Ui.Check("Nominativo nei fumetti", _st.BubbleCalls, v => { _st.BubbleCalls = v; Redraw(); }));
+        p.Children.Add(Ui.Check("Colore della banda sui fumetti", _st.BandColors, v => { _st.BandColors = v; Redraw(); }, "Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano."));
         p.Children.Add(Ui.Check("Percorsi (cerchio massimo)", _st.LayerPaths, v => { _st.LayerPaths = v; Redraw(); }));
         p.Children.Add(Ui.Check("Clic sul fumetto: traiettoria SP e LP", _st.ClickPaths, v => { _st.ClickPaths = v; Redraw(); }));
         p.Children.Add(Ui.Check("Griglia Maidenhead", _st.LayerGrid, v => { _st.LayerGrid = v; Redraw(); }));

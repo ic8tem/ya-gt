@@ -318,9 +318,12 @@ public sealed class MainForm : Form
         bar.Controls.Add(W.Combo(new[] { "Mercatore", "Azimutale" }, _st.Proj == ProjKind.Azimuthal ? 1 : 0, i => { _st.Proj = i == 1 ? ProjKind.Azimuthal : ProjKind.Mercator; _st.SaveSettings(); _map.Invalidate(); }, 100));
         bar.Controls.Add(L("Aggiornamento"));
         bar.Controls.Add(W.Combo(AppState.RefreshChoices.Select(m => m + " min"), Array.IndexOf(AppState.RefreshChoices, _st.RefreshMin), i => _st.SetRefresh(AppState.RefreshChoices[i]), 70));
-        bar.Controls.Add(L("Banda"));
-        var bands = new[] { "Tutte" }.Concat(Bands.SpotFilter).ToList();
-        bar.Controls.Add(W.Combo(bands, Math.Max(0, bands.IndexOf(_st.BandFilter)), i => { _st.BandFilter = i == 0 ? "" : bands[i]; _st.SaveSettings(); _st.Rebuild(); }, 70));
+        var bandLabel = L(_st.BandLabel);
+        bar.Controls.Add(bandLabel);
+        var bandBox = W.Combo(AppState.BandChoices, _st.BandChoice, i => { _st.ChooseBand(i); bandLabel.Text = _st.BandLabel; }, 70);
+        _tips.SetToolTip(bandBox, YaGt.Core.L.T("Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda."));
+        _st.Updated += () => { try { BeginInvoke((Action)(() => bandLabel.Text = _st.BandLabel)); } catch { } };
+        bar.Controls.Add(bandBox);
         bar.Controls.Add(L("Spot degli ultimi"));
         bar.Controls.Add(W.Combo(AppState.AgeChoices.Select(m => m < 60 ? m + " min" : m / 60 + " h"), Array.IndexOf(AppState.AgeChoices, _st.AgeMin), i => { _st.AgeMin = AppState.AgeChoices[i]; _st.SaveSettings(); _st.Rebuild(); }, 70));
         bar.Controls.Add(W.Button("Aggiorna ora", () => _st.RefreshNow(), true));
@@ -367,6 +370,7 @@ public sealed class MainForm : Form
         p.Controls.Add(W.Check("Chi sento io (spot)", _st.LayerIHeard, v => { _st.LayerIHeard = v; Redraw(); }, _tips, "Stazioni che tu ricevi: bordo viola"));
         p.Controls.Add(W.Check("Le mie decodifiche (UDP)", _st.LayerDecodes, v => { _st.LayerDecodes = v; Redraw(); }, _tips, "Decodifiche di WSJT-X/JTDX/MSHV via UDP: nuvoletta ovale"));
         p.Controls.Add(W.Check("Nominativo nei fumetti", _st.BubbleCalls, v => { _st.BubbleCalls = v; Redraw(); }));
+        p.Controls.Add(W.Check("Colore della banda sui fumetti", _st.BandColors, v => { _st.BandColors = v; Redraw(); }, _tips, "Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano."));
         p.Controls.Add(W.Check("Percorsi (cerchio massimo)", _st.LayerPaths, v => { _st.LayerPaths = v; Redraw(); }));
         p.Controls.Add(W.Check("Clic sul fumetto: traiettoria SP e LP", _st.ClickPaths, v => { _st.ClickPaths = v; Redraw(); }));
         p.Controls.Add(W.Check("Griglia Maidenhead", _st.LayerGrid, v => { _st.LayerGrid = v; Redraw(); }));

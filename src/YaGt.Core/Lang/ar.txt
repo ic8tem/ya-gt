@@ -448,3 +448,7 @@ Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antenna
 scegli l'antenna di VOACAP	اختر هوائي VOACAP
 Antenna di VOACAP	هوائي VOACAP
 Riconnetti	إعادة الاتصال
+Auto	تلقائي
+Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	تلقائي: يتبع المرشح نطاق NBMODES (أو WSJT-X أو JTDX أو MSHV) المقروء عبر UDP: يجب تشغيل فك ترميز UDP. عند فتح عدة برامج يتبع آخر برنامج يغيّر النطاق.
+Colore della banda sui fumetti	لون النطاق على الفقاعات
+Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	عند عرض كل النطاقات تدل نقطة ملونة على نطاق كل فقاعة، والألوان في وسيلة الإيضاح بالأسفل. ألوان SNR لا تتغير.

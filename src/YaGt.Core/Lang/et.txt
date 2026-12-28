@@ -448,3 +448,7 @@ Le antenne che vengono con VOACAP (cartelle default e samples di itshfbc/antenna
 scegli l'antenna di VOACAP	vali VOACAP-i antenn
 Antenna di VOACAP	VOACAP-i antenn
 Riconnetti	Ühenda uuesti
+Auto	Auto
+Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	Auto: filter järgib NBMODES-i (või WSJT-X, JTDX, MSHV) laineala, mis loetakse UDP kaudu: UDP dekodeeringud peavad olema sees. Mitme avatud programmi korral järgib viimast, mis laineala vahetab.
+Colore della banda sui fumetti	Laineala värv mullidel
+Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	Kui näidatakse kõiki lainealasid, ütleb värviline täpp iga mulli laineala; värvid on all legendis. SNR-i värvid ei muutu.
