@@ -222,12 +222,14 @@ jobs:
           ALIVE=0; if kill -0 $PID 2>/dev/null; then ALIVE=1; echo "in esecuzione: True" > shots/stato.txt; kill $PID; else echo "in esecuzione: False" > shots/stato.txt; fi
           for f in errore-avvio.txt Dati/errori.txt; do [ -f "$D/$f" ] && cp "$D/$f" shots/ || true; done
           # 1.6.0: call area e strati tropo (previsione GFS e mappe Hepburn/F5LEN) accesi
-          printf 'call=IC8TEM\nloc=JN70cn\nsrc_rbn=0\nsrc_dm4x=0\nsrc_cl2=0\nrefresh_min=1\nlayer_callarea=1\nlayer_tropo_own=1\nlayer_tropo_ext=1\ntour_done=1\n' > $D/YA-GT.ini
+          printf 'call=IC8TEM\nloc=JN70cn\nsrc_rbn=0\nsrc_dm4x=0\nsrc_cl2=0\nrefresh_min=1\nlayer_callarea=1\nlayer_tropo_own=1\nlayer_tropo_ext=1\n' > $D/YA-GT.ini
           YAGT_SKIPSTART=1 YAGT_MAXIMIZED=1 $D/YA-GT > shots/console2.txt 2>&1 &
           PID2=$!
           sleep 25; import -window root shots/09-call-area.png
           sleep 120; import -window root shots/10-tropo.png
+          sleep 150; import -window root shots/11-tropo-dopo.png
           kill $PID2 2>/dev/null || true
+          ls -laR $D/Dati/Tropo > shots/tropo-cartella.txt 2>&1 || true
           for f in Dati/Tropo/previsioni-calcoli.log Dati/Tropo/errori.log; do [ -f "$D/$f" ] && tail -c 20000 "$D/$f" > "shots/$(basename $f)" || true; done
           git config user.name "IC8TEM"; git config user.email "ic8tem@users.noreply.github.com"
           git checkout --orphan ci-shot-linux

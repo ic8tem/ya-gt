@@ -308,7 +308,7 @@ public sealed class MapRenderer
         if (own) h += 30;
         if (ext) h += 30;
         if (sp) h += 16;
-        string busy = tr.Own.Busy ? tr.Own.Status : tr.ExtBusy ? L.T("Mappe Hepburn e F5LEN: lettura in corso…") : !own || tr.Own.HasData ? "" : tr.Own.Status;
+        string busy = tr.Own.Busy ? tr.Own.Status : tr.ExtBusy ? L.T("Mappe Hepburn e F5LEN: lettura in corso…") : own && !tr.Own.HasData ? tr.Own.Status : ext && !tr.Ext.HasData ? tr.Ext.Status : "";
         if (busy.Length > 0) { h += 16; w = Math.Max(w, Math.Min(420, g.MeasureText(busy, 10).X + 16)); }
         double x = width - w - 10, y = height - h - 10;
         g.FillRoundRect(x, y, w, h, 6, Theme.WithAlpha(th.Panel, 235));
