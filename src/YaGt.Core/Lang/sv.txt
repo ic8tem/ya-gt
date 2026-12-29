@@ -452,3 +452,48 @@ Auto	Auto
 Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	Auto: filtret följer bandet i NBMODES (eller WSJT-X, JTDX, MSHV), läst via UDP: UDP-avkodningar måste vara på. Med flera program öppna följer det den som senast byter band.
 Colore della banda sui fumetti	Bandfärg på bubblorna
 Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	När alla band visas anger en färgad prick bandet för varje bubbla; färgerna finns i teckenförklaringen längst ned. SNR-färgerna ändras inte.
+Call area dei prefissi	Prefixens anropsområden
+Tropo VHF/UHF (LIVETROPOVHF)	VHF/UHF tropo (LIVETROPOVHF)
+Previsione tropo propria (GFS)	Egen tropoprognos (GFS)
+Mappe Hepburn e F5LEN	Hepburn- och F5LEN-kartor
+Spot da 144 MHz in su (cluster)	Spottar från 144 MHz (kluster)
+Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore.	Tid för tropoprognosen: från nu upp till 3 dagar framåt, i steg om 3 timmar.
+Ora	Tid
+Tropo	Tropo
+Corrispondente	Motstation
+Dalla stazione cliccata	Från den klickade stationen
+Fai clic su un fumetto della mappa, poi torna qui.	Klicka på en bubbla på kartan och kom sedan tillbaka hit.
+Ora: quella della mappa tropo (cursore «Ora»)	Tid: tropokartans (reglaget «Tid»)
+Io	Jag
+antenna dal suolo (m)	antenn över marken (m)
+boom yagi (m)	yagibom (m)
+cavo (dB)	kabel (dB)
+potenza (W)	effekt (W)
+cifra di rumore (dB)	brusfaktor (dB)
+Tutti i dettagli	Alla detaljer
+Calcola	Beräkna
+Stop	Stoppa
+Calcolo in corso…	Beräknar…
+Calcolo completato.	Beräkningen klar.
+Interrotto.	Avbrutet.
+Calcolo interrotto.	Beräkningen avbröts.
+Errore: 	Fel: 
+Calcolo non riuscito: 	Beräkningen misslyckades: 
+Locatore della mia stazione non valido (4, 6, 8 o 10 caratteri).	Egen lokator ogiltig (4, 6, 8 eller 10 tecken).
+Locatore del corrispondente non valido (4, 6, 8 o 10 caratteri).	Motstationens lokator ogiltig (4, 6, 8 eller 10 tecken).
+GFS: scarico i profili lungo il percorso…	GFS: hämtar profiler längs vägen…
+Meteo approfondito: bassi strati e METAR…	Detaljerat väder: låga skikt och METAR…
+Previsione propria: corsa GFS {0:dd/MM HH} UTC, aggiornata alle {1:HH:mm} UTC	Egen prognos: GFS-körning {0:dd/MM HH} UTC, uppdaterad {1:HH:mm} UTC
+Previsione propria non riuscita: 	Egen prognos misslyckades: 
+Mappe Hepburn e F5LEN non lette: 	Hepburn- och F5LEN-kartor inte lästa: 
+Tropo {0} MHz · {1:dd/MM HH}:00 UTC	Tropo {0} MHz · {1:dd/MM HH}:00 UTC
+Mappe Hepburn e F5LEN: lettura in corso…	Hepburn- och F5LEN-kartor: läser…
+Previsione propria (GFS), guadagno in dB	Egen prognos (GFS), förstärkning i dB
+Hepburn e F5LEN, indice 0–10	Hepburn och F5LEN, index 0–10
+Spot da 144 MHz in su (cluster): {0}	Spottar från 144 MHz (kluster): {0}
+Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore.	Tropoförstärkning uppskattad från vertikala GFS-profiler (Bean och Duttons trösklar, dukter med Kerrs formel), som LIVETROPOVHF:s egen prognos. Område på cirka 2000×3000 km runt min station; uppdateras av sig själv vid varje ny GFS-körning. Ingen färg under 7 dB.
+Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su.	Index 0–10 från tropokartorna av W. R. Hepburn och F5LEN, lästa med LIVETROPOVHF:s kalibreringar (medel av de två källorna). Färgat från 3.
+Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min.	Förbindelser för alla stationer från 144 MHz sedda i de aktiva klustren (DM4X, DXMAPS, RBN), färgade per band; meteorscatter, EME, QO-100 och vägar under 30 km utelämnade. Varaktighet: den som valts upptill, högst 60 min.
+Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)	Motstationens lokator (4, 6, 8 eller 10 tecken; med 8-10 tecken kommer marken från 30 m-terrängen)
+Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza	Bomlängd: förstärkningen är den hos DL6WU-yagis av den längden
+Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	Signalberäkning mellan min station och motstationen med LIVETROPOVHF:s motor: vertikala GFS-profiler längs vägen, Copernicus GLO-30-terräng, diffraktion, troposcatter, dukter och brus. Första gången hämtas terrängrutorna (15-30 MB var): det kan ta några minuter. Prognoser är fingervisningar, inte garantier.

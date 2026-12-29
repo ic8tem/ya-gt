@@ -39,6 +39,11 @@
   </branding>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.6.0" date="2026-12-29">
+      <description>
+        <p>VHF/UHF tropo layers from LIVETROPOVHF (own GFS forecast, Hepburn and F5LEN maps, spots from 144 MHz up), a Tropo tab for the signal between two stations, and a call areas layer for every prefix. Ideas by IC8FAX.</p>
+      </description>
+    </release>
     <release version="1.5.0" date="2026-12-28">
       <description>
         <p>"Auto" band that follows NBMODES, WSJT-X, JTDX or MSHV over UDP; coloured band dots on the bubbles when all bands are shown.</p>

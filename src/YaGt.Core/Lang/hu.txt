@@ -452,3 +452,48 @@ Auto	Auto
 Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	Auto: a szűrő követi az NBMODES (vagy WSJT-X, JTDX, MSHV) UDP-n olvasott sávját: az UDP-dekódolásoknak bekapcsolva kell lenniük. Több nyitott program esetén azt követi, amelyik utoljára vált sávot.
 Colore della banda sui fumetti	A sáv színe a buborékokon
 Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	Ha minden sáv látszik, egy színes pont jelzi az egyes buborékok sávját; a színek az alsó jelmagyarázatban vannak. Az SNR színei nem változnak.
+Call area dei prefissi	Előtagok hívójel-körzetei
+Tropo VHF/UHF (LIVETROPOVHF)	VHF/UHF tropo (LIVETROPOVHF)
+Previsione tropo propria (GFS)	Saját tropo-előrejelzés (GFS)
+Mappe Hepburn e F5LEN	Hepburn és F5LEN térképek
+Spot da 144 MHz in su (cluster)	Spotok 144 MHz-től (klaszter)
+Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore.	A tropo-előrejelzés időpontja: mostantól 3 napig előre, 3 órás lépésekben.
+Ora	Idő
+Tropo	Tropo
+Corrispondente	Ellenállomás
+Dalla stazione cliccata	A kattintott állomásból
+Fai clic su un fumetto della mappa, poi torna qui.	Kattints egy buborékra a térképen, majd térj vissza ide.
+Ora: quella della mappa tropo (cursore «Ora»)	Idő: a tropo-térképé («Idő» csúszka)
+Io	Én
+antenna dal suolo (m)	antenna a talaj felett (m)
+boom yagi (m)	yagi gém (m)
+cavo (dB)	kábel (dB)
+potenza (W)	teljesítmény (W)
+cifra di rumore (dB)	zajtényező (dB)
+Tutti i dettagli	Minden részlet
+Calcola	Számítás
+Stop	Leállítás
+Calcolo in corso…	Számítás folyamatban…
+Calcolo completato.	A számítás kész.
+Interrotto.	Megszakítva.
+Calcolo interrotto.	A számítás megszakadt.
+Errore: 	Hiba: 
+Calcolo non riuscito: 	A számítás nem sikerült: 
+Locatore della mia stazione non valido (4, 6, 8 o 10 caratteri).	Érvénytelen saját lokátor (4, 6, 8 vagy 10 karakter).
+Locatore del corrispondente non valido (4, 6, 8 o 10 caratteri).	Érvénytelen ellenállomás-lokátor (4, 6, 8 vagy 10 karakter).
+GFS: scarico i profili lungo il percorso…	GFS: profilok letöltése az útvonal mentén…
+Meteo approfondito: bassi strati e METAR…	Részletes időjárás: alsó rétegek és METAR…
+Previsione propria: corsa GFS {0:dd/MM HH} UTC, aggiornata alle {1:HH:mm} UTC	Saját előrejelzés: GFS-futás {0:dd/MM HH} UTC, frissítve {1:HH:mm} UTC-kor
+Previsione propria non riuscita: 	A saját előrejelzés nem sikerült: 
+Mappe Hepburn e F5LEN non lette: 	Hepburn és F5LEN térképek nem olvashatók: 
+Tropo {0} MHz · {1:dd/MM HH}:00 UTC	Tropo {0} MHz · {1:dd/MM HH}:00 UTC
+Mappe Hepburn e F5LEN: lettura in corso…	Hepburn és F5LEN térképek: olvasás…
+Previsione propria (GFS), guadagno in dB	Saját előrejelzés (GFS), nyereség dB-ben
+Hepburn e F5LEN, indice 0–10	Hepburn és F5LEN, index 0–10
+Spot da 144 MHz in su (cluster): {0}	Spotok 144 MHz-től (klaszter): {0}
+Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore.	A GFS függőleges profiljaiból becsült tropo-nyereség (Bean és Dutton küszöbei, csatornák Kerr képletével), mint a LIVETROPOVHF saját előrejelzése. Körülbelül 2000×3000 km-es terület az állomásom körül; minden új GFS-futáskor magától frissül. 7 dB alatt nincs szín.
+Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su.	W. R. Hepburn és F5LEN tropo-térképeinek 0–10-es indexei, a LIVETROPOVHF kalibrációival olvasva (a két forrás átlaga). 3-tól színezve.
+Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min.	Minden állomás 144 MHz feletti összeköttetései a bekapcsolt klaszterekből (DM4X, DXMAPS, RBN), sávonként színezve; meteorszórás, EME, QO-100 és 30 km alatti utak nélkül. Időtartam: a fent választott, legfeljebb 60 perc.
+Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)	Az ellenállomás lokátora (4, 6, 8 vagy 10 karakter; 8-10 karakternél a talaj a 30 m-es domborzatból jön)
+Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza	Gémhossz: a nyereség az ilyen hosszú DL6WU yagik nyeresége
+Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	Jelszámítás az állomásom és az ellenállomás között a LIVETROPOVHF motorjával: GFS függőleges profilok az útvonal mentén, Copernicus GLO-30 domborzat, elhajlás, troposzórás, csatornák és zaj. Első alkalommal letöltődnek a domborzati csempék (egyenként 15-30 MB): ez néhány percig tarthat. Az előrejelzések iránymutatások, nem garanciák.

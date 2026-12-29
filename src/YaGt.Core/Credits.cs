@@ -31,6 +31,10 @@ public static class Credits
         ("Carattere Inter — Rasmus Andersson e Inter Project Authors (SIL Open Font License 1.1, licenza in licenses/Inter-OFL.txt)", "https://rsms.me/inter/"),
         ("Avalonia UI, MQTTnet, Microsoft.Data.Sqlite / SQLite", "https://avaloniaui.net"),
         ("Codice ripreso da LIVETROPOVHF e LoTW Grid Map v2 (IC8TEM)", ""),
+        ("Strati tropo e linguetta Tropo: motore di LIVETROPOVHF (IC8TEM) — mappe tropo di W. R. Hepburn (DX Info Centre) e F5LEN; meteo NOAA GFS (NOMADS) e Open-Meteo; clima radio ECMWF ERA5 via Open-Meteo (Copernicus Climate Change Service, CC BY 4.0); NTIA/ITS Irregular Terrain Model; ITU-R P.452, P.617, P.453; NBS TN101", "https://github.com/ic8tem/LIVETROPOVHF"),
+        ("Call area: confini amministrativi Natural Earth 10m admin-1 (pubblico dominio)", "https://www.naturalearthdata.com"),
+        ("Grazie a IC8FAX per le idee degli strati tropo da LIVETROPOVHF e delle call area di tutti i prefissi", ""),
+        ("Grazie a Paolo IK6BFH per le idee della banda «Auto» e del colore della banda sui fumetti", ""),
         ("Idee della base comune dei programmi IC8TEM (impostazioni che non perdono chiavi, controllo degli aggiornamenti, errori di rete nella barra, riconnessione, schermi piccoli) da JTDX-VU e MSHV per macOS di Manoj Kumar R VU2CPL (GPLv3): sono idee, il codice è scritto da capo", "https://github.com/vu2cpl"),
     };
 }

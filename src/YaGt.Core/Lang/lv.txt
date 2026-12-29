@@ -452,3 +452,48 @@ Auto	Auto
 Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	Auto: filtrs seko NBMODES (vai WSJT-X, JTDX, MSHV) diapazonam, ko nolasa pa UDP: UDP dekodējumiem jābūt ieslēgtiem. Ja atvērtas vairākas programmas, seko pēdējai, kas maina diapazonu.
 Colore della banda sui fumetti	Diapazona krāsa uz burbuļiem
 Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	Kad redzami visi diapazoni, krāsains punkts norāda katra burbuļa diapazonu; krāsas ir leģendā apakšā. SNR krāsas nemainās.
+Call area dei prefissi	Prefiksu izsaukuma apgabali
+Tropo VHF/UHF (LIVETROPOVHF)	VHF/UHF tropo (LIVETROPOVHF)
+Previsione tropo propria (GFS)	Pašu tropo prognoze (GFS)
+Mappe Hepburn e F5LEN	Hepburn un F5LEN kartes
+Spot da 144 MHz in su (cluster)	Spoti no 144 MHz (klasteris)
+Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore.	Tropo prognozes laiks: no tagad līdz 3 dienām uz priekšu, ar 3 stundu soli.
+Ora	Laiks
+Tropo	Tropo
+Corrispondente	Korespondents
+Dalla stazione cliccata	No noklikšķinātās stacijas
+Fai clic su un fumetto della mappa, poi torna qui.	Noklikšķiniet uz kartes burbuļa un tad atgriezieties šeit.
+Ora: quella della mappa tropo (cursore «Ora»)	Laiks: tropo kartes laiks (slīdnis «Laiks»)
+Io	Es
+antenna dal suolo (m)	antena virs zemes (m)
+boom yagi (m)	jagi strēle (m)
+cavo (dB)	kabelis (dB)
+potenza (W)	jauda (W)
+cifra di rumore (dB)	trokšņa koeficients (dB)
+Tutti i dettagli	Visas detaļas
+Calcola	Aprēķināt
+Stop	Apturēt
+Calcolo in corso…	Notiek aprēķins…
+Calcolo completato.	Aprēķins pabeigts.
+Interrotto.	Pārtraukts.
+Calcolo interrotto.	Aprēķins pārtraukts.
+Errore: 	Kļūda: 
+Calcolo non riuscito: 	Aprēķins neizdevās: 
+Locatore della mia stazione non valido (4, 6, 8 o 10 caratteri).	Savs lokators nav derīgs (4, 6, 8 vai 10 rakstzīmes).
+Locatore del corrispondente non valido (4, 6, 8 o 10 caratteri).	Korespondenta lokators nav derīgs (4, 6, 8 vai 10 rakstzīmes).
+GFS: scarico i profili lungo il percorso…	GFS: lejupielādē profilus gar ceļu…
+Meteo approfondito: bassi strati e METAR…	Detalizēti laikapstākļi: zemie slāņi un METAR…
+Previsione propria: corsa GFS {0:dd/MM HH} UTC, aggiornata alle {1:HH:mm} UTC	Pašu prognoze: GFS palaišana {0:dd/MM HH} UTC, atjaunināta {1:HH:mm} UTC
+Previsione propria non riuscita: 	Pašu prognoze neizdevās: 
+Mappe Hepburn e F5LEN non lette: 	Hepburn un F5LEN kartes nav nolasītas: 
+Tropo {0} MHz · {1:dd/MM HH}:00 UTC	Tropo {0} MHz · {1:dd/MM HH}:00 UTC
+Mappe Hepburn e F5LEN: lettura in corso…	Hepburn un F5LEN kartes: nolasa…
+Previsione propria (GFS), guadagno in dB	Pašu prognoze (GFS), pastiprinājums dB
+Hepburn e F5LEN, indice 0–10	Hepburn un F5LEN, indekss 0–10
+Spot da 144 MHz in su (cluster): {0}	Spoti no 144 MHz (klasteris): {0}
+Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore.	Tropo pastiprinājums, novērtēts no GFS vertikālajiem profiliem (Bīna un Datona sliekšņi, kanāli ar Kera formulu), kā LIVETROPOVHF pašu prognozē. Apgabals apmēram 2000×3000 km ap manu staciju; atjaunojas pats ar katru jaunu GFS palaišanu. Zem 7 dB krāsas nav.
+Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su.	W. R. Hepburn un F5LEN tropo karšu indeksi 0–10, nolasīti ar LIVETROPOVHF kalibrācijām (abu avotu vidējais). Iekrāsots no 3.
+Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min.	Visu staciju sakari no 144 MHz, redzami aktīvajos klasteros (DM4X, DXMAPS, RBN), iekrāsoti pēc diapazona; bez meteoru izkliedes, EME, QO-100 un ceļiem zem 30 km. Ilgums: augšā izvēlētais, ne vairāk kā 60 min.
+Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)	Korespondenta lokators (4, 6, 8 vai 10 rakstzīmes; ar 8-10 rakstzīmēm zeme ņemta no 30 m reljefa)
+Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza	Strēles garums: pastiprinājums ir tāds kā DL6WU jagi ar šo garumu
+Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	Signāla aprēķins starp manu staciju un korespondentu ar LIVETROPOVHF dzinēju: GFS vertikālie profili gar ceļu, Copernicus GLO-30 reljefs, difrakcija, troposcatter, kanāli un troksnis. Pirmo reizi tiek lejupielādētas reljefa flīzes (katra 15-30 MB): tas var aizņemt dažas minūtes. Prognozes ir norādes, nevis garantijas.

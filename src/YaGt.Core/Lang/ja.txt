@@ -452,3 +452,48 @@ Auto	自動
 Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	自動：フィルターは UDP で読み取った NBMODES（または WSJT-X、JTDX、MSHV）のバンドに追従します。UDP デコードをオンにしておく必要があります。複数のプログラムを開いているときは、最後にバンドを変えたものに追従します。
 Colore della banda sui fumetti	吹き出しにバンドの色
 Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	すべてのバンドを表示しているとき、色付きの点が各吹き出しのバンドを示します。色は下の凡例にあります。SNR の色は変わりません。
+Call area dei prefissi	プリフィックスのコールエリア
+Tropo VHF/UHF (LIVETROPOVHF)	VHF/UHF tropo (LIVETROPOVHF)
+Previsione tropo propria (GFS)	独自の対流圏予報 (GFS)
+Mappe Hepburn e F5LEN	Hepburn と F5LEN のマップ
+Spot da 144 MHz in su (cluster)	144 MHz 以上のスポット (クラスタ)
+Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore.	対流圏予報の時刻: 現在から 3 日先まで、3 時間ごと。
+Ora	時刻
+Tropo	Tropo
+Corrispondente	相手局
+Dalla stazione cliccata	クリックした局から
+Fai clic su un fumetto della mappa, poi torna qui.	マップの吹き出しをクリックしてから、ここに戻ってください。
+Ora: quella della mappa tropo (cursore «Ora»)	時刻: 対流圏マップの時刻 (「時刻」スライダー)
+Io	自局
+antenna dal suolo (m)	アンテナ地上高 (m)
+boom yagi (m)	八木ブーム長 (m)
+cavo (dB)	ケーブル (dB)
+potenza (W)	出力 (W)
+cifra di rumore (dB)	雑音指数 (dB)
+Tutti i dettagli	すべての詳細
+Calcola	計算
+Stop	停止
+Calcolo in corso…	計算中…
+Calcolo completato.	計算が完了しました。
+Interrotto.	中断しました。
+Calcolo interrotto.	計算を中断しました。
+Errore: 	エラー: 
+Calcolo non riuscito: 	計算に失敗しました: 
+Locatore della mia stazione non valido (4, 6, 8 o 10 caratteri).	自局のロケーターが無効です (4、6、8、10 文字)。
+Locatore del corrispondente non valido (4, 6, 8 o 10 caratteri).	相手局のロケーターが無効です (4、6、8、10 文字)。
+GFS: scarico i profili lungo il percorso…	GFS: 経路沿いのプロファイルをダウンロード中…
+Meteo approfondito: bassi strati e METAR…	詳細気象: 下層と METAR…
+Previsione propria: corsa GFS {0:dd/MM HH} UTC, aggiornata alle {1:HH:mm} UTC	独自予報: GFS 初期値 {0:dd/MM HH} UTC、{1:HH:mm} UTC 更新
+Previsione propria non riuscita: 	独自予報に失敗しました: 
+Mappe Hepburn e F5LEN non lette: 	Hepburn と F5LEN のマップを読めません: 
+Tropo {0} MHz · {1:dd/MM HH}:00 UTC	Tropo {0} MHz · {1:dd/MM HH}:00 UTC
+Mappe Hepburn e F5LEN: lettura in corso…	Hepburn と F5LEN のマップ: 読み込み中…
+Previsione propria (GFS), guadagno in dB	独自予報 (GFS)、利得 dB
+Hepburn e F5LEN, indice 0–10	Hepburn と F5LEN、指数 0–10
+Spot da 144 MHz in su (cluster): {0}	144 MHz 以上のスポット (クラスタ): {0}
+Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore.	GFS 鉛直プロファイルから推定した対流圏利得 (Bean と Dutton のしきい値、Kerr の式によるダクト)。LIVETROPOVHF の独自予報と同じです。自局周辺の約 2000×3000 km、新しい GFS 初期値ごとに自動更新。7 dB 未満は色なし。
+Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su.	W. R. Hepburn と F5LEN の対流圏マップの指数 0–10。LIVETROPOVHF の較正で読み取り (2 つの平均)。3 以上を着色。
+Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min.	有効なクラスタ (DM4X、DXMAPS、RBN) で見えた 144 MHz 以上の全局の交信、バンド別に色分け。流星散乱、EME、QO-100、30 km 未満の経路は除外。表示時間: 上で選んだもの、最大 60 分。
+Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)	相手局のロケーター (4、6、8、10 文字。8-10 文字なら地面は 30 m 地形から)
+Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza	ブーム長: 利得はその長さの DL6WU 八木と同じ
+Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	LIVETROPOVHF のエンジンで自局と相手局の間の信号を計算: 経路沿いの GFS 鉛直プロファイル、Copernicus GLO-30 地形、回折、対流圏散乱、ダクト、雑音。初回は地形タイル (各 15-30 MB) をダウンロードするため数分かかることがあります。予報は目安であり、保証ではありません。

@@ -199,6 +199,8 @@ public sealed class MainForm : Form
     readonly ToolTip _tips = new ToolTip();
     ComboBox _lotwTag;
     PropPage _prop;
+    TropoPage _tropo;
+    ComboBox _tropoBand;
     FlowLayoutPanel _left;
     List<string> _lotwTags = new List<string>();
 
@@ -243,6 +245,9 @@ public sealed class MainForm : Form
         var tMap = new TabPage("Mappa"); tMap.Controls.Add(_map);
         var tProp = new TabPage("Propagazione (sperimentale)"); tProp.Controls.Add(_prop);
         tabs.TabPages.Add(tMap); tabs.TabPages.Add(tProp);
+        _tropo = new TropoPage(st) { Dock = DockStyle.Fill };
+        var tTropo = new TabPage("Tropo"); tTropo.Controls.Add(_tropo);
+        tabs.TabPages.Add(tTropo);
         tabs.SelectedIndexChanged += (_, _) => { _prop.Active = tabs.SelectedIndex == 1; if (_prop.Active) st.RequestProp(); };
         Controls.Add(tabs);
         Controls.Add(left);
@@ -251,6 +256,7 @@ public sealed class MainForm : Form
         W.Translate(this);
 
         st.Updated += () => { try { BeginInvoke((Action)(() => { _map.Invalidate(); _status.Text = st.StatusText(); })); } catch { } };
+        st.Tropo.Changed += () => { try { BeginInvoke((Action)(() => _map.Invalidate())); } catch { } };
         st.ConnectionsChanged += () => { try { BeginInvoke((Action)(() => _conn.Text = st.ConnectionsText())); } catch { } };
         _tick = new Timer { Interval = 1000 };
         _tick.Tick += (_, _) => Tick();
@@ -288,6 +294,7 @@ public sealed class MainForm : Form
         if (now.Second == 0) _map.Invalidate();
         if (now.Second % 10 == 0) _conn.Text = _st.ConnectionsText();   // l'ora dell'ultimo dato invecchia
         _st.RequestCoverage();
+        _st.TickTropo();
     }
 
     /// <summary>Cambia la grandezza di tutte le scritte della finestra (si leggono prima tutte, poi si cambiano: niente doppio ingrandimento).</summary>
@@ -374,6 +381,7 @@ public sealed class MainForm : Form
         p.Controls.Add(W.Check("Percorsi (cerchio massimo)", _st.LayerPaths, v => { _st.LayerPaths = v; Redraw(); }));
         p.Controls.Add(W.Check("Clic sul fumetto: traiettoria SP e LP", _st.ClickPaths, v => { _st.ClickPaths = v; Redraw(); }));
         p.Controls.Add(W.Check("Griglia Maidenhead", _st.LayerGrid, v => { _st.LayerGrid = v; Redraw(); }));
+        p.Controls.Add(W.Check("Call area dei prefissi", _st.LayerCallArea, v => { _st.LayerCallArea = v; Redraw(); }));
         p.Controls.Add(W.Check("Greyline (giorno/notte)", _st.LayerGreyline, v => { _st.LayerGreyline = v; Redraw(); }));
         p.Controls.Add(W.Check("Propagazione KC2G", _st.LayerKc2g, v => { _st.LayerKc2g = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.Invalidate(); }, _tips, "prop.kc2g.com: curve della MUF(3000) o della foF2"));
         p.Controls.Add(Ind(W.Combo(new[] { "MUF(3000)", "foF2" }, _st.Kc2gMetric == "fof2" ? 1 : 0, i => { _st.Kc2gMetric = i == 1 ? "fof2" : "mufd"; _st.SaveSettings(); if (_st.LayerKc2g) _st.RefreshNow(); }, 110)));
@@ -383,6 +391,25 @@ public sealed class MainForm : Form
         p.Controls.Add(W.Check("Copertura VOACAP (banda in alto, ora attuale)", _st.LayerCoverage, v => { _st.LayerCoverage = v; _st.SaveSettings(); _st.RequestCoverage(); _map.Invalidate(); }, _tips,
             "SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte)."));
         p.Controls.Add(Ind(Track(_st.CoverageAlpha, v => { _st.CoverageAlpha = v; Redraw(); })));
+        // [Claude] strati tropo VHF/UHF ripresi da LIVETROPOVHF (idea di IC8FAX)
+        p.Controls.Add(Sec("Tropo VHF/UHF (LIVETROPOVHF)"));
+        p.Controls.Add(W.Check("Previsione tropo propria (GFS)", _st.LayerTropoOwn, v => { _st.LayerTropoOwn = v; _st.SaveSettings(); _st.TickTropo(); Redraw(); }, _tips,
+            "Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore."));
+        p.Controls.Add(W.Check("Mappe Hepburn e F5LEN", _st.LayerTropoExt, v => { _st.LayerTropoExt = v; _st.SaveSettings(); _st.TickTropo(); Redraw(); }, _tips,
+            "Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su."));
+        p.Controls.Add(W.Check("Spot da 144 MHz in su (cluster)", _st.LayerTropoSpots, v => { _st.LayerTropoSpots = v; _st.SaveSettings(); Redraw(); }, _tips,
+            "Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min."));
+        _tropoBand = W.Combo(TropoLayer.Bands.Select(b => b + " MHz"), _st.Tropo.BandIndex, i => { _st.Tropo.BandIndex = i; _st.SaveSettings(); Redraw(); _tropo?.SyncBand(); }, 100);
+        p.Controls.Add(Ind(_tropoBand));
+        p.Controls.Add(Ind(Track(_st.TropoAlpha, v => { _st.TropoAlpha = v; Redraw(); })));
+        var hrs = new FlowLayoutPanel { AutoSize = true, WrapContents = false };
+        var hrsLbl = W.Label("+" + _st.Tropo.Hours + " h");
+        var hrsBar = new TrackBar { Minimum = 0, Maximum = 24, TickFrequency = 1, Value = Math.Max(0, Math.Min(24, _st.Tropo.Hours / 3)), Width = 130, Height = 30, AutoSize = false };
+        W.GuardWheel(hrsBar);
+        _tips.SetToolTip(hrsBar, L.T("Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore."));
+        hrsBar.ValueChanged += (_, _) => { _st.Tropo.Hours = hrsBar.Value * 3; hrsLbl.Text = "+" + _st.Tropo.Hours + " h"; Redraw(); };
+        hrs.Controls.Add(W.Label("Ora")); hrs.Controls.Add(hrsBar); hrs.Controls.Add(hrsLbl);
+        p.Controls.Add(Ind(hrs));
         p.Controls.Add(W.Check("Quadrati (LoTW + log)", _st.LayerLotw, v => { _st.LayerLotw = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _st.Rebuild(); }, _tips, "Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)"));
         _lotwTag = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Width = 190 };
         FillLotwTags();

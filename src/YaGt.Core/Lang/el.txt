@@ -452,3 +452,48 @@ Auto	Αυτόμ.
 Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	Αυτόματα: το φίλτρο ακολουθεί την μπάντα του NBMODES (ή των WSJT-X, JTDX, MSHV), που διαβάζεται μέσω UDP: οι αποκωδικοποιήσεις UDP πρέπει να είναι ενεργές. Με πολλά ανοιχτά προγράμματα ακολουθεί το τελευταίο που αλλάζει μπάντα.
 Colore della banda sui fumetti	Χρώμα μπάντας στα συννεφάκια
 Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	Όταν φαίνονται όλες οι μπάντες, μια χρωματιστή κουκκίδα δείχνει την μπάντα κάθε συννεφιού· τα χρώματα είναι στο υπόμνημα κάτω. Τα χρώματα του SNR δεν αλλάζουν.
+Call area dei prefissi	Περιοχές διακριτικών των προθεμάτων
+Tropo VHF/UHF (LIVETROPOVHF)	VHF/UHF tropo (LIVETROPOVHF)
+Previsione tropo propria (GFS)	Δική μας πρόγνωση tropo (GFS)
+Mappe Hepburn e F5LEN	Χάρτες Hepburn και F5LEN
+Spot da 144 MHz in su (cluster)	Spots από 144 MHz και πάνω (cluster)
+Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore.	Ώρα της πρόγνωσης tropo: από τώρα έως 3 ημέρες μπροστά, ανά 3 ώρες.
+Ora	Ώρα
+Tropo	Tropo
+Corrispondente	Ανταποκριτής
+Dalla stazione cliccata	Από τον σταθμό που επιλέχθηκε
+Fai clic su un fumetto della mappa, poi torna qui.	Κάντε κλικ σε ένα συννεφάκι του χάρτη και επιστρέψτε εδώ.
+Ora: quella della mappa tropo (cursore «Ora»)	Ώρα: του χάρτη tropo (ρυθμιστικό «Ώρα»)
+Io	Εγώ
+antenna dal suolo (m)	κεραία από το έδαφος (m)
+boom yagi (m)	μπούμα yagi (m)
+cavo (dB)	καλώδιο (dB)
+potenza (W)	ισχύς (W)
+cifra di rumore (dB)	εικόνα θορύβου (dB)
+Tutti i dettagli	Όλες οι λεπτομέρειες
+Calcola	Υπολογισμός
+Stop	Διακοπή
+Calcolo in corso…	Υπολογισμός σε εξέλιξη…
+Calcolo completato.	Ο υπολογισμός ολοκληρώθηκε.
+Interrotto.	Διακόπηκε.
+Calcolo interrotto.	Ο υπολογισμός διακόπηκε.
+Errore: 	Σφάλμα: 
+Calcolo non riuscito: 	Ο υπολογισμός απέτυχε: 
+Locatore della mia stazione non valido (4, 6, 8 o 10 caratteri).	Μη έγκυρος δικός μου locator (4, 6, 8 ή 10 χαρακτήρες).
+Locatore del corrispondente non valido (4, 6, 8 o 10 caratteri).	Μη έγκυρος locator του ανταποκριτή (4, 6, 8 ή 10 χαρακτήρες).
+GFS: scarico i profili lungo il percorso…	GFS: λήψη προφίλ κατά μήκος της διαδρομής…
+Meteo approfondito: bassi strati e METAR…	Λεπτομερής καιρός: χαμηλά στρώματα και METAR…
+Previsione propria: corsa GFS {0:dd/MM HH} UTC, aggiornata alle {1:HH:mm} UTC	Δική μας πρόγνωση: εκτέλεση GFS {0:dd/MM HH} UTC, ενημέρωση {1:HH:mm} UTC
+Previsione propria non riuscita: 	Η δική μας πρόγνωση απέτυχε: 
+Mappe Hepburn e F5LEN non lette: 	Οι χάρτες Hepburn και F5LEN δεν διαβάστηκαν: 
+Tropo {0} MHz · {1:dd/MM HH}:00 UTC	Tropo {0} MHz · {1:dd/MM HH}:00 UTC
+Mappe Hepburn e F5LEN: lettura in corso…	Χάρτες Hepburn και F5LEN: ανάγνωση…
+Previsione propria (GFS), guadagno in dB	Δική μας πρόγνωση (GFS), κέρδος σε dB
+Hepburn e F5LEN, indice 0–10	Hepburn και F5LEN, δείκτης 0–10
+Spot da 144 MHz in su (cluster): {0}	Spots από 144 MHz και πάνω (cluster): {0}
+Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore.	Κέρδος tropo εκτιμώμενο από τα κατακόρυφα προφίλ GFS (κατώφλια Bean και Dutton, αγωγοί με τον τύπο του Kerr), όπως η δική πρόγνωση του LIVETROPOVHF. Περιοχή περίπου 2000×3000 km γύρω από τον σταθμό μου· ενημερώνεται μόνη της σε κάθε νέα εκτέλεση GFS. Κάτω από 7 dB χωρίς χρώμα.
+Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su.	Δείκτες 0–10 των χαρτών tropo του W. R. Hepburn και του F5LEN, διαβασμένοι με τις βαθμονομήσεις του LIVETROPOVHF (μέσος όρος των δύο πηγών). Χρωματίζεται από 3 και πάνω.
+Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min.	Επαφές όλων των σταθμών από 144 MHz και πάνω στα ενεργά cluster (DM4X, DXMAPS, RBN), χρωματισμένες ανά μπάντα· χωρίς meteor scatter, EME, QO-100 και διαδρομές κάτω από 30 km. Διάρκεια: αυτή που επιλέχθηκε επάνω, έως 60 λεπτά.
+Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)	Locator του ανταποκριτή (4, 6, 8 ή 10 χαρακτήρες· με 8-10 χαρακτήρες το έδαφος προέρχεται από το ανάγλυφο των 30 m)
+Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza	Μήκος μπούμας: το κέρδος είναι αυτό των yagi DL6WU αυτού του μήκους
+Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	Υπολογισμός του σήματος ανάμεσα στον σταθμό μου και τον ανταποκριτή με τη μηχανή του LIVETROPOVHF: κατακόρυφα προφίλ GFS κατά μήκος της διαδρομής, ανάγλυφο Copernicus GLO-30, περίθλαση, troposcatter, αγωγοί και θόρυβος. Την πρώτη φορά κατεβαίνουν τα πλακίδια του ανάγλυφου (15-30 MB το καθένα): μπορεί να πάρει λίγα λεπτά. Οι προγνώσεις είναι ενδείξεις, όχι εγγυήσεις.

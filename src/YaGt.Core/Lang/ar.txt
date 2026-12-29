@@ -452,3 +452,48 @@ Auto	تلقائي
 Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	تلقائي: يتبع المرشح نطاق NBMODES (أو WSJT-X أو JTDX أو MSHV) المقروء عبر UDP: يجب تشغيل فك ترميز UDP. عند فتح عدة برامج يتبع آخر برنامج يغيّر النطاق.
 Colore della banda sui fumetti	لون النطاق على الفقاعات
 Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	عند عرض كل النطاقات تدل نقطة ملونة على نطاق كل فقاعة، والألوان في وسيلة الإيضاح بالأسفل. ألوان SNR لا تتغير.
+Call area dei prefissi	مناطق النداء للبادئات
+Tropo VHF/UHF (LIVETROPOVHF)	VHF/UHF tropo (LIVETROPOVHF)
+Previsione tropo propria (GFS)	توقع تروبو خاص (GFS)
+Mappe Hepburn e F5LEN	خرائط Hepburn وF5LEN
+Spot da 144 MHz in su (cluster)	سبوتات من 144 ميغاهرتز فما فوق (كلستر)
+Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore.	وقت توقع التروبو: من الآن حتى 3 أيام قادمة، بخطوات 3 ساعات.
+Ora	الوقت
+Tropo	Tropo
+Corrispondente	المحطة المقابلة
+Dalla stazione cliccata	من المحطة التي نُقر عليها
+Fai clic su un fumetto della mappa, poi torna qui.	انقر على فقاعة في الخريطة ثم عد إلى هنا.
+Ora: quella della mappa tropo (cursore «Ora»)	الوقت: وقت خريطة التروبو (منزلق «الوقت»)
+Io	أنا
+antenna dal suolo (m)	الهوائي فوق الأرض (م)
+boom yagi (m)	ذراع الياغي (م)
+cavo (dB)	الكابل (dB)
+potenza (W)	القدرة (واط)
+cifra di rumore (dB)	معامل الضوضاء (dB)
+Tutti i dettagli	كل التفاصيل
+Calcola	احسب
+Stop	إيقاف
+Calcolo in corso…	جارٍ الحساب…
+Calcolo completato.	اكتمل الحساب.
+Interrotto.	توقّف.
+Calcolo interrotto.	توقف الحساب.
+Errore: 	خطأ: 
+Calcolo non riuscito: 	فشل الحساب: 
+Locatore della mia stazione non valido (4, 6, 8 o 10 caratteri).	محدِّد موقع محطتي غير صالح (4 أو 6 أو 8 أو 10 أحرف).
+Locatore del corrispondente non valido (4, 6, 8 o 10 caratteri).	محدِّد موقع المحطة المقابلة غير صالح (4 أو 6 أو 8 أو 10 أحرف).
+GFS: scarico i profili lungo il percorso…	GFS: تنزيل المقاطع على طول المسار…
+Meteo approfondito: bassi strati e METAR…	طقس تفصيلي: الطبقات المنخفضة وMETAR…
+Previsione propria: corsa GFS {0:dd/MM HH} UTC, aggiornata alle {1:HH:mm} UTC	التوقع الخاص: تشغيل GFS {0:dd/MM HH} UTC، حُدّث الساعة {1:HH:mm} UTC
+Previsione propria non riuscita: 	فشل التوقع الخاص: 
+Mappe Hepburn e F5LEN non lette: 	لم تُقرأ خرائط Hepburn وF5LEN: 
+Tropo {0} MHz · {1:dd/MM HH}:00 UTC	Tropo {0} MHz · {1:dd/MM HH}:00 UTC
+Mappe Hepburn e F5LEN: lettura in corso…	خرائط Hepburn وF5LEN: جارٍ القراءة…
+Previsione propria (GFS), guadagno in dB	التوقع الخاص (GFS)، الكسب بالديسيبل
+Hepburn e F5LEN, indice 0–10	Hepburn وF5LEN، المؤشر 0–10
+Spot da 144 MHz in su (cluster): {0}	سبوتات من 144 ميغاهرتز فما فوق (كلستر): {0}
+Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore.	كسب التروبو المقدَّر من المقاطع الرأسية لـGFS (عتبات Bean وDutton، والقنوات بمعادلة Kerr)، مثل التوقع الخاص في LIVETROPOVHF. منطقة نحو 2000×3000 كم حول محطتي؛ تتحدّث تلقائيًا مع كل تشغيل جديد لـGFS. لا لون تحت 7 dB.
+Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su.	مؤشرات 0–10 لخرائط التروبو لـW. R. Hepburn وF5LEN، مقروءة بمعايرات LIVETROPOVHF (متوسط المصدرين). ملوّنة من 3 فما فوق.
+Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min.	اتصالات كل المحطات من 144 ميغاهرتز فما فوق المرئية في الكلسترات المفعّلة (DM4X وDXMAPS وRBN)، ملوّنة حسب الحزمة؛ دون التشتت النيزكي وEME وQO-100 والمسارات الأقل من 30 كم. المدة: المختارة في الأعلى، 60 دقيقة على الأكثر.
+Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)	محدِّد موقع المحطة المقابلة (4 أو 6 أو 8 أو 10 أحرف؛ مع 8-10 أحرف تُؤخذ الأرض من تضاريس 30 م)
+Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza	طول الذراع: الكسب هو كسب هوائيات ياغي DL6WU بهذا الطول
+Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	حساب الإشارة بين محطتي والمحطة المقابلة بمحرك LIVETROPOVHF: مقاطع GFS الرأسية على طول المسار، وتضاريس Copernicus GLO-30، والحيود، والتشتت التروبوسفيري، والقنوات، والضوضاء. في المرة الأولى تُنزَّل مربعات التضاريس (15-30 ميغابايت لكل منها): قد يستغرق ذلك بضع دقائق. التوقعات مؤشرات لا ضمانات.

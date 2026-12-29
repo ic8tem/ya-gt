@@ -452,3 +452,48 @@ Auto	Auto
 Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	Auto: het filter volgt de band van NBMODES (of WSJT-X, JTDX, MSHV), gelezen via UDP: UDP-decodes moeten aan staan. Met meer programma's open volgt het de laatste die van band wisselt.
 Colore della banda sui fumetti	Bandkleur op de ballonnen
 Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	Als alle banden zichtbaar zijn, geeft een gekleurde stip de band van elke ballon aan; de kleuren staan onderaan in de legenda. De SNR-kleuren veranderen niet.
+Call area dei prefissi	Roepnaamgebieden van de prefixen
+Tropo VHF/UHF (LIVETROPOVHF)	VHF/UHF tropo (LIVETROPOVHF)
+Previsione tropo propria (GFS)	Eigen tropoverwachting (GFS)
+Mappe Hepburn e F5LEN	Hepburn- en F5LEN-kaarten
+Spot da 144 MHz in su (cluster)	Spots vanaf 144 MHz (cluster)
+Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore.	Tijd van de tropoverwachting: van nu tot 3 dagen vooruit, in stappen van 3 uur.
+Ora	Tijd
+Tropo	Tropo
+Corrispondente	Tegenstation
+Dalla stazione cliccata	Van het aangeklikte station
+Fai clic su un fumetto della mappa, poi torna qui.	Klik op een ballon op de kaart en kom dan hier terug.
+Ora: quella della mappa tropo (cursore «Ora»)	Tijd: die van de tropokaart (schuif «Tijd»)
+Io	Ik
+antenna dal suolo (m)	antenne boven de grond (m)
+boom yagi (m)	yagiboom (m)
+cavo (dB)	kabel (dB)
+potenza (W)	vermogen (W)
+cifra di rumore (dB)	ruisgetal (dB)
+Tutti i dettagli	Alle details
+Calcola	Berekenen
+Stop	Stoppen
+Calcolo in corso…	Bezig met berekenen…
+Calcolo completato.	Berekening voltooid.
+Interrotto.	Onderbroken.
+Calcolo interrotto.	Berekening onderbroken.
+Errore: 	Fout: 
+Calcolo non riuscito: 	Berekening mislukt: 
+Locatore della mia stazione non valido (4, 6, 8 o 10 caratteri).	Eigen locator ongeldig (4, 6, 8 of 10 tekens).
+Locatore del corrispondente non valido (4, 6, 8 o 10 caratteri).	Locator van de tegenstation ongeldig (4, 6, 8 of 10 tekens).
+GFS: scarico i profili lungo il percorso…	GFS: profielen langs het pad downloaden…
+Meteo approfondito: bassi strati e METAR…	Gedetailleerd weer: lage lagen en METAR…
+Previsione propria: corsa GFS {0:dd/MM HH} UTC, aggiornata alle {1:HH:mm} UTC	Eigen verwachting: GFS-run {0:dd/MM HH} UTC, bijgewerkt om {1:HH:mm} UTC
+Previsione propria non riuscita: 	Eigen verwachting mislukt: 
+Mappe Hepburn e F5LEN non lette: 	Hepburn- en F5LEN-kaarten niet gelezen: 
+Tropo {0} MHz · {1:dd/MM HH}:00 UTC	Tropo {0} MHz · {1:dd/MM HH}:00 UTC
+Mappe Hepburn e F5LEN: lettura in corso…	Hepburn- en F5LEN-kaarten: bezig met lezen…
+Previsione propria (GFS), guadagno in dB	Eigen verwachting (GFS), winst in dB
+Hepburn e F5LEN, indice 0–10	Hepburn en F5LEN, index 0–10
+Spot da 144 MHz in su (cluster): {0}	Spots vanaf 144 MHz (cluster): {0}
+Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore.	Tropowinst geschat uit verticale GFS-profielen (drempels van Bean en Dutton, ducts met de formule van Kerr), zoals de eigen verwachting van LIVETROPOVHF. Gebied van ongeveer 2000×3000 km rond mijn station; werkt zichzelf bij bij elke nieuwe GFS-run. Onder 7 dB geen kleur.
+Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su.	Indexen 0–10 van de tropokaarten van W. R. Hepburn en F5LEN, gelezen met de kalibraties van LIVETROPOVHF (gemiddelde van beide bronnen). Gekleurd vanaf 3.
+Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min.	Verbindingen van alle stations vanaf 144 MHz gezien op de actieve clusters (DM4X, DXMAPS, RBN), gekleurd per band; zonder meteorscatter, EME, QO-100 en paden onder 30 km. Duur: die bovenaan gekozen, hoogstens 60 min.
+Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)	Locator van de tegenstation (4, 6, 8 of 10 tekens; met 8-10 tekens komt de grond uit het 30 m-terrein)
+Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza	Boomlengte: de winst is die van DL6WU-yagi's van die lengte
+Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	Signaalberekening tussen mijn station en de tegenstation met de engine van LIVETROPOVHF: verticale GFS-profielen langs het pad, Copernicus GLO-30-terrein, diffractie, troposcatter, ducts en ruis. De eerste keer worden de terreintegels gedownload (15-30 MB elk): dat kan enkele minuten duren. Verwachtingen zijn aanwijzingen, geen garanties.

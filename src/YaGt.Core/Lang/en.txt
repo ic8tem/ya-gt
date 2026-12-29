@@ -452,3 +452,48 @@ Auto	Auto
 Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	Auto: the filter follows the band of NBMODES (or WSJT-X, JTDX, MSHV), read over UDP: UDP decodes must be on. With several programs open it follows the last one that changes band.
 Colore della banda sui fumetti	Band colour on the bubbles
 Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	When all bands are shown, a coloured dot tells the band of each bubble; the colours are in the legend at the bottom. The SNR colours do not change.
+Call area dei prefissi	Prefix call areas
+Tropo VHF/UHF (LIVETROPOVHF)	VHF/UHF tropo (LIVETROPOVHF)
+Previsione tropo propria (GFS)	Own tropo forecast (GFS)
+Mappe Hepburn e F5LEN	Hepburn and F5LEN maps
+Spot da 144 MHz in su (cluster)	Spots from 144 MHz up (cluster)
+Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore.	Tropo forecast time: from now up to 3 days ahead, in 3-hour steps.
+Ora	Time
+Tropo	Tropo
+Corrispondente	Other station
+Dalla stazione cliccata	From the clicked station
+Fai clic su un fumetto della mappa, poi torna qui.	Click a bubble on the map, then come back here.
+Ora: quella della mappa tropo (cursore «Ora»)	Time: the tropo map one («Time» slider)
+Io	Me
+antenna dal suolo (m)	antenna above ground (m)
+boom yagi (m)	yagi boom (m)
+cavo (dB)	cable (dB)
+potenza (W)	power (W)
+cifra di rumore (dB)	noise figure (dB)
+Tutti i dettagli	All details
+Calcola	Compute
+Stop	Stop
+Calcolo in corso…	Computing…
+Calcolo completato.	Done.
+Interrotto.	Stopped.
+Calcolo interrotto.	Computation stopped.
+Errore: 	Error: 
+Calcolo non riuscito: 	Computation failed: 
+Locatore della mia stazione non valido (4, 6, 8 o 10 caratteri).	Invalid own locator (4, 6, 8 or 10 characters).
+Locatore del corrispondente non valido (4, 6, 8 o 10 caratteri).	Invalid locator of the other station (4, 6, 8 or 10 characters).
+GFS: scarico i profili lungo il percorso…	GFS: downloading profiles along the path…
+Meteo approfondito: bassi strati e METAR…	Detailed weather: low levels and METAR…
+Previsione propria: corsa GFS {0:dd/MM HH} UTC, aggiornata alle {1:HH:mm} UTC	Own forecast: GFS run {0:dd/MM HH} UTC, updated at {1:HH:mm} UTC
+Previsione propria non riuscita: 	Own forecast failed: 
+Mappe Hepburn e F5LEN non lette: 	Hepburn and F5LEN maps not read: 
+Tropo {0} MHz · {1:dd/MM HH}:00 UTC	Tropo {0} MHz · {1:dd/MM HH}:00 UTC
+Mappe Hepburn e F5LEN: lettura in corso…	Hepburn and F5LEN maps: reading…
+Previsione propria (GFS), guadagno in dB	Own forecast (GFS), gain in dB
+Hepburn e F5LEN, indice 0–10	Hepburn and F5LEN, index 0–10
+Spot da 144 MHz in su (cluster): {0}	Spots from 144 MHz up (cluster): {0}
+Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore.	Tropo gain estimated from GFS vertical profiles (Bean and Dutton thresholds, ducts with Kerr's formula), like LIVETROPOVHF's own forecast. Area of about 2000×3000 km around my station; it updates by itself at every new GFS run. No colour below 7 dB.
+Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su.	0–10 indices of the tropo maps by W. R. Hepburn and F5LEN, read with LIVETROPOVHF's calibrations (average of the two sources). Coloured from 3 up.
+Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min.	Contacts of all stations from 144 MHz up seen on the active clusters (DM4X, DXMAPS, RBN), coloured by band; meteor scatter, EME, QO-100 and paths under 30 km left out. Duration: the one chosen at the top, 60 min at most.
+Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)	Locator of the other station (4, 6, 8 or 10 characters; with 8-10 characters the ground comes from the 30 m terrain)
+Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza	Boom length: the gain is that of DL6WU yagis of that length
+Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	Signal computation between my station and the other station with LIVETROPOVHF's engine: GFS vertical profiles along the path, Copernicus GLO-30 terrain, diffraction, troposcatter, ducts and noise. The first time the terrain tiles are downloaded (15-30 MB each): it may take a few minutes. Forecasts are indications, not guarantees.

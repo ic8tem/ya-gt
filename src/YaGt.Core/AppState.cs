@@ -96,6 +96,14 @@ public sealed class AppState
     }
 
     /// <summary>Ricalcola la copertura se il livello è acceso ed è cambiata la banda, l'ora o un'impostazione (si chiama ogni secondo).</summary>
+    /// <summary>[Claude] Strati tropo: scarica previsione e mappe quando servono (chiamata ogni secondo dalla finestra).</summary>
+    public void TickTropo()
+    {
+        if (!LayerTropoOwn && !LayerTropoExt) return;
+        if (!Locator.TryToLatLon(MyLoc, out var home)) return;
+        Tropo.Tick(home, LayerTropoOwn, LayerTropoExt);
+    }
+
     public void RequestCoverage()
     {
         if (!LayerCoverage || CoverageBusy || !Locator.TryToLatLon(MyLoc, out var home)) return;
@@ -239,7 +247,11 @@ public sealed class AppState
     // --- livelli (tutti attivabili a scelta)
     public bool LayerCoverage;
     public int CoverageAlpha = 60;
-    public bool LayerStats, LayerGrid, LayerGreyline, LayerKc2g, LayerAurora, LayerHeardMe, LayerIHeard, LayerDecodes, LayerLotw, LayerQLog, LayerPaths;
+    public bool LayerStats, LayerGrid, LayerGreyline, LayerKc2g, LayerAurora, LayerHeardMe, LayerIHeard, LayerDecodes, LayerLotw, LayerQLog, LayerPaths, LayerCallArea;
+    // [Claude] strati tropo da LIVETROPOVHF (idea di IC8FAX)
+    public bool LayerTropoOwn, LayerTropoExt, LayerTropoSpots;
+    public int TropoAlpha = 70;
+    public readonly TropoLayer Tropo = new TropoLayer();
     public string Kc2gMetric = "mufd";
     public int Kc2gAlpha = 85, AuroraAlpha = 70;   // percento
     public string LotwTag = "BAND";   // BAND = la banda scelta in alto
@@ -352,6 +364,10 @@ public sealed class AppState
         MyLoc = S.Get("loc", "");
         Locator.TryToLatLon(MyLoc, out Home);
         LayerGrid = S.GetBool("layer_grid", true);
+        LayerCallArea = S.GetBool("layer_callarea", false);
+        LayerTropoOwn = S.GetBool("layer_tropo_own", false); LayerTropoExt = S.GetBool("layer_tropo_ext", false); LayerTropoSpots = S.GetBool("layer_tropo_spots", false);
+        TropoAlpha = Math.Max(10, Math.Min(100, S.GetInt("tropo_alpha", 70)));
+        Tropo.BandIndex = Math.Max(0, Array.IndexOf(TropoLayer.Bands, S.Get("tropo_band", "144")));
         LayerGreyline = S.GetBool("layer_greyline", true);
         LayerKc2g = S.GetBool("layer_kc2g", false);
         LayerAurora = S.GetBool("layer_aurora", false);
@@ -416,7 +432,9 @@ public sealed class AppState
     public void SaveSettings()
     {
         S.Set("call", MyCall); S.Set("loc", MyLoc);
-        S.SetBool("layer_grid", LayerGrid); S.SetBool("layer_greyline", LayerGreyline); S.SetBool("layer_kc2g", LayerKc2g);
+        S.SetBool("layer_grid", LayerGrid); S.SetBool("layer_callarea", LayerCallArea);
+        S.SetBool("layer_tropo_own", LayerTropoOwn); S.SetBool("layer_tropo_ext", LayerTropoExt); S.SetBool("layer_tropo_spots", LayerTropoSpots);
+        S.SetInt("tropo_alpha", TropoAlpha); S.Set("tropo_band", TropoLayer.Bands[Tropo.BandIndex]); S.SetBool("layer_greyline", LayerGreyline); S.SetBool("layer_kc2g", LayerKc2g);
         S.SetBool("layer_aurora", LayerAurora); S.SetBool("layer_coverage", LayerCoverage); S.SetInt("coverage_alpha", CoverageAlpha); S.SetBool("layer_heardme", LayerHeardMe); S.SetBool("layer_iheard", LayerIHeard);
         S.SetBool("layer_decodes", LayerDecodes); S.SetBool("layer_lotw", LayerLotw); S.SetBool("layer_qlog", LayerQLog); S.SetBool("layer_paths", LayerPaths); S.SetBool("click_paths", ClickPaths);
         S.Set("kc2g_metric", Kc2gMetric); S.SetInt("kc2g_alpha", Kc2gAlpha); S.SetInt("aurora_alpha", AuroraAlpha);
@@ -519,6 +537,11 @@ public sealed class AppState
     {
         try
         {
+            if (LayerTropoSpots)
+            {
+                var a = ClusterParser.Parse(line, src, MyCall, DateTime.UtcNow, true);
+                if (a != null && a.FreqKHz >= 143040) Tropo.AddVhf(a, (c, g) => Resolve(c, g, out var p, out var ap, out _) && !ap ? (true, p) : (false, default(LatLon)));
+            }
             var s = ClusterParser.Parse(line, src, MyCall, DateTime.UtcNow);
             if (s == null) return;
             // DM4X/RBN: il locatore di chi spotta, a 6 caratteri, è dichiarato dalla stazione stessa → correzione in CALL3.TXT

@@ -452,3 +452,48 @@ Auto	ऑटो
 Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	ऑटो: फ़िल्टर NBMODES (या WSJT-X, JTDX, MSHV) के बैंड का अनुसरण करता है, जो UDP से पढ़ा जाता है: UDP डिकोड चालू होने चाहिए। कई प्रोग्राम खुले हों तो आख़िरी बार बैंड बदलने वाले का अनुसरण करता है।
 Colore della banda sui fumetti	बुलबुलों पर बैंड का रंग
 Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	जब सभी बैंड दिखते हैं, रंगीन बिंदु हर बुलबुले का बैंड बताता है; रंग नीचे सूची में हैं। SNR के रंग नहीं बदलते।
+Call area dei prefissi	उपसर्गों के कॉल क्षेत्र
+Tropo VHF/UHF (LIVETROPOVHF)	VHF/UHF tropo (LIVETROPOVHF)
+Previsione tropo propria (GFS)	अपना ट्रोपो पूर्वानुमान (GFS)
+Mappe Hepburn e F5LEN	Hepburn और F5LEN मानचित्र
+Spot da 144 MHz in su (cluster)	144 MHz और ऊपर के स्पॉट (क्लस्टर)
+Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore.	ट्रोपो पूर्वानुमान का समय: अभी से 3 दिन आगे तक, 3 घंटे के चरणों में।
+Ora	समय
+Tropo	Tropo
+Corrispondente	दूसरा स्टेशन
+Dalla stazione cliccata	क्लिक किए गए स्टेशन से
+Fai clic su un fumetto della mappa, poi torna qui.	मानचित्र पर किसी बबल पर क्लिक करें, फिर यहाँ लौटें।
+Ora: quella della mappa tropo (cursore «Ora»)	समय: ट्रोपो मानचित्र वाला («समय» स्लाइडर)
+Io	मैं
+antenna dal suolo (m)	ज़मीन से एंटीना (मी)
+boom yagi (m)	यागी बूम (मी)
+cavo (dB)	केबल (dB)
+potenza (W)	शक्ति (W)
+cifra di rumore (dB)	नॉइज़ फ़िगर (dB)
+Tutti i dettagli	सभी विवरण
+Calcola	गणना करें
+Stop	रोकें
+Calcolo in corso…	गणना हो रही है…
+Calcolo completato.	गणना पूरी हुई।
+Interrotto.	रोका गया।
+Calcolo interrotto.	गणना रोकी गई।
+Errore: 	त्रुटि: 
+Calcolo non riuscito: 	गणना विफल: 
+Locatore della mia stazione non valido (4, 6, 8 o 10 caratteri).	मेरा लोकेटर अमान्य है (4, 6, 8 या 10 अक्षर)।
+Locatore del corrispondente non valido (4, 6, 8 o 10 caratteri).	दूसरे स्टेशन का लोकेटर अमान्य है (4, 6, 8 या 10 अक्षर)।
+GFS: scarico i profili lungo il percorso…	GFS: पथ के साथ प्रोफ़ाइल डाउनलोड हो रहे हैं…
+Meteo approfondito: bassi strati e METAR…	विस्तृत मौसम: निचली परतें और METAR…
+Previsione propria: corsa GFS {0:dd/MM HH} UTC, aggiornata alle {1:HH:mm} UTC	अपना पूर्वानुमान: GFS रन {0:dd/MM HH} UTC, {1:HH:mm} UTC पर अद्यतन
+Previsione propria non riuscita: 	अपना पूर्वानुमान विफल: 
+Mappe Hepburn e F5LEN non lette: 	Hepburn और F5LEN मानचित्र नहीं पढ़े गए: 
+Tropo {0} MHz · {1:dd/MM HH}:00 UTC	Tropo {0} MHz · {1:dd/MM HH}:00 UTC
+Mappe Hepburn e F5LEN: lettura in corso…	Hepburn और F5LEN मानचित्र: पढ़े जा रहे हैं…
+Previsione propria (GFS), guadagno in dB	अपना पूर्वानुमान (GFS), लाभ dB में
+Hepburn e F5LEN, indice 0–10	Hepburn और F5LEN, सूचकांक 0–10
+Spot da 144 MHz in su (cluster): {0}	144 MHz और ऊपर के स्पॉट (क्लस्टर): {0}
+Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore.	GFS ऊर्ध्वाधर प्रोफ़ाइलों से अनुमानित ट्रोपो लाभ (Bean और Dutton सीमाएँ, Kerr सूत्र से डक्ट), LIVETROPOVHF के अपने पूर्वानुमान की तरह। मेरे स्टेशन के आसपास लगभग 2000×3000 किमी का क्षेत्र; हर नए GFS रन पर अपने आप अद्यतन होता है। 7 dB से नीचे कोई रंग नहीं।
+Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su.	W. R. Hepburn और F5LEN के ट्रोपो मानचित्रों के 0–10 सूचकांक, LIVETROPOVHF के अंशांकन से पढ़े गए (दोनों स्रोतों का औसत)। 3 से ऊपर रंगीन।
+Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min.	सक्रिय क्लस्टरों (DM4X, DXMAPS, RBN) में दिखे 144 MHz और ऊपर के सभी स्टेशनों के संपर्क, बैंड के अनुसार रंगीन; मीटियर स्कैटर, EME, QO-100 और 30 किमी से कम पथ छोड़े गए। अवधि: ऊपर चुनी गई, अधिकतम 60 मिनट।
+Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)	दूसरे स्टेशन का लोकेटर (4, 6, 8 या 10 अक्षर; 8-10 अक्षरों पर ज़मीन 30 मी भू-भाग से ली जाती है)
+Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza	बूम की लंबाई: लाभ उसी लंबाई के DL6WU यागी का है
+Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	LIVETROPOVHF के इंजन से मेरे स्टेशन और दूसरे स्टेशन के बीच सिग्नल की गणना: पथ के साथ GFS ऊर्ध्वाधर प्रोफ़ाइल, Copernicus GLO-30 भू-भाग, विवर्तन, ट्रोपोस्कैटर, डक्ट और शोर। पहली बार भू-भाग की टाइलें डाउनलोड होती हैं (प्रत्येक 15-30 MB): कुछ मिनट लग सकते हैं। पूर्वानुमान संकेत हैं, गारंटी नहीं।

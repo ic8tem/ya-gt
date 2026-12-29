@@ -452,3 +452,48 @@ Auto	Auto
 Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	Auto: filtrul urmează banda din NBMODES (sau WSJT-X, JTDX, MSHV), citită prin UDP: decodările UDP trebuie să fie pornite. Cu mai multe programe deschise îl urmează pe ultimul care schimbă banda.
 Colore della banda sui fumetti	Culoarea benzii pe baloane
 Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	Când se văd toate benzile, un punct colorat arată banda fiecărui balon; culorile sunt în legenda de jos. Culorile SNR nu se schimbă.
+Call area dei prefissi	Zone de indicative ale prefixelor
+Tropo VHF/UHF (LIVETROPOVHF)	VHF/UHF tropo (LIVETROPOVHF)
+Previsione tropo propria (GFS)	Prognoză tropo proprie (GFS)
+Mappe Hepburn e F5LEN	Hărți Hepburn și F5LEN
+Spot da 144 MHz in su (cluster)	Spoturi de la 144 MHz în sus (cluster)
+Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore.	Ora prognozei tropo: de acum până la 3 zile înainte, în pași de 3 ore.
+Ora	Ora
+Tropo	Tropo
+Corrispondente	Corespondent
+Dalla stazione cliccata	Din stația pe care s-a făcut clic
+Fai clic su un fumetto della mappa, poi torna qui.	Faceți clic pe un balon de pe hartă, apoi reveniți aici.
+Ora: quella della mappa tropo (cursore «Ora»)	Ora: cea a hărții tropo (cursorul «Ora»)
+Io	Eu
+antenna dal suolo (m)	antena deasupra solului (m)
+boom yagi (m)	boom yagi (m)
+cavo (dB)	cablu (dB)
+potenza (W)	putere (W)
+cifra di rumore (dB)	factor de zgomot (dB)
+Tutti i dettagli	Toate detaliile
+Calcola	Calculează
+Stop	Oprește
+Calcolo in corso…	Se calculează…
+Calcolo completato.	Calcul finalizat.
+Interrotto.	Întrerupt.
+Calcolo interrotto.	Calcul întrerupt.
+Errore: 	Eroare: 
+Calcolo non riuscito: 	Calcul eșuat: 
+Locatore della mia stazione non valido (4, 6, 8 o 10 caratteri).	Locator propriu nevalid (4, 6, 8 sau 10 caractere).
+Locatore del corrispondente non valido (4, 6, 8 o 10 caratteri).	Locatorul corespondentului nevalid (4, 6, 8 sau 10 caractere).
+GFS: scarico i profili lungo il percorso…	GFS: se descarcă profilele de-a lungul traseului…
+Meteo approfondito: bassi strati e METAR…	Vreme detaliată: straturile joase și METAR…
+Previsione propria: corsa GFS {0:dd/MM HH} UTC, aggiornata alle {1:HH:mm} UTC	Prognoză proprie: rularea GFS {0:dd/MM HH} UTC, actualizată la {1:HH:mm} UTC
+Previsione propria non riuscita: 	Prognoza proprie a eșuat: 
+Mappe Hepburn e F5LEN non lette: 	Hărțile Hepburn și F5LEN necitite: 
+Tropo {0} MHz · {1:dd/MM HH}:00 UTC	Tropo {0} MHz · {1:dd/MM HH}:00 UTC
+Mappe Hepburn e F5LEN: lettura in corso…	Hărțile Hepburn și F5LEN: se citesc…
+Previsione propria (GFS), guadagno in dB	Prognoză proprie (GFS), câștig în dB
+Hepburn e F5LEN, indice 0–10	Hepburn și F5LEN, indice 0–10
+Spot da 144 MHz in su (cluster): {0}	Spoturi de la 144 MHz în sus (cluster): {0}
+Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore.	Câștig tropo estimat din profilele verticale GFS (pragurile Bean și Dutton, ducte cu formula lui Kerr), ca prognoza proprie a LIVETROPOVHF. Zonă de circa 2000×3000 km în jurul stației mele; se actualizează singură la fiecare nouă rulare GFS. Fără culoare sub 7 dB.
+Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su.	Indicii 0–10 ai hărților tropo de W. R. Hepburn și F5LEN, citiți cu calibrările LIVETROPOVHF (media celor două surse). Colorat de la 3 în sus.
+Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min.	Legăturile tuturor stațiilor de la 144 MHz în sus văzute în clusterele active (DM4X, DXMAPS, RBN), colorate pe bandă; fără meteor scatter, EME, QO-100 și trasee sub 30 km. Durata: cea aleasă sus, cel mult 60 min.
+Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)	Locatorul corespondentului (4, 6, 8 sau 10 caractere; cu 8-10 caractere solul vine din terenul de 30 m)
+Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza	Lungimea boom-ului: câștigul este cel al antenelor yagi DL6WU de acea lungime
+Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	Calculul semnalului între stația mea și corespondent cu motorul LIVETROPOVHF: profile verticale GFS de-a lungul traseului, teren Copernicus GLO-30, difracție, troposcatter, ducte și zgomot. Prima dată se descarcă plăcile de teren (15-30 MB fiecare): poate dura câteva minute. Prognozele sunt indicații, nu garanții.

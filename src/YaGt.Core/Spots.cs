@@ -97,7 +97,7 @@ public static class ClusterParser
     /// Legge una riga di cluster. Restituisce lo spot solo se riguarda myCall: come DX (mi hanno sentito) o come chi spotta
     /// (ho sentito io, con il proprio skimmer). Il primo locatore del commento è quello di chi spotta (stile DM4X "KN09tp&lt;&gt;JN70").
     /// </summary>
-    public static SpotItem Parse(string line, string source, string myCall, DateTime nowUtc)
+    public static SpotItem Parse(string line, string source, string myCall, DateTime nowUtc, bool any = false)
     {
         var m = ReSpot.Match((line ?? "").Trim());
         if (!m.Success) return null;
@@ -107,7 +107,7 @@ public static class ClusterParser
         var me = (myCall ?? "").ToUpperInvariant();
         bool heardMe = dx == me;
         bool iHeard = !heardMe && SkimmerBase(spotter) == me;
-        if (!heardMe && !iHeard) return null;
+        if (!heardMe && !iHeard && !any) return null;   // any: tutti gli spot (strato tropo VHF/UHF)
         var comment = m.Groups[4].Value.Trim();
         var s = new SpotItem
         {

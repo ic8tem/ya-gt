@@ -452,3 +452,48 @@ Auto	Auto
 Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	Auto : le filtre suit la bande de NBMODES (ou de WSJT-X, JTDX, MSHV), lue par UDP : les décodages UDP doivent être activés. Avec plusieurs programmes ouverts, il suit le dernier qui change de bande.
 Colore della banda sui fumetti	Couleur de la bande sur les bulles
 Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	Quand toutes les bandes sont affichées, un point coloré indique la bande de chaque bulle ; les couleurs sont dans la légende en bas. Les couleurs du SNR ne changent pas.
+Call area dei prefissi	Zones d'indicatifs des préfixes
+Tropo VHF/UHF (LIVETROPOVHF)	VHF/UHF tropo (LIVETROPOVHF)
+Previsione tropo propria (GFS)	Prévision tropo propre (GFS)
+Mappe Hepburn e F5LEN	Cartes Hepburn et F5LEN
+Spot da 144 MHz in su (cluster)	Spots à partir de 144 MHz (cluster)
+Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore.	Heure de la prévision tropo : de maintenant jusqu'à 3 jours, par pas de 3 heures.
+Ora	Heure
+Tropo	Tropo
+Corrispondente	Correspondant
+Dalla stazione cliccata	Depuis la station cliquée
+Fai clic su un fumetto della mappa, poi torna qui.	Cliquez sur une bulle de la carte, puis revenez ici.
+Ora: quella della mappa tropo (cursore «Ora»)	Heure : celle de la carte tropo (curseur « Heure »)
+Io	Moi
+antenna dal suolo (m)	antenne au-dessus du sol (m)
+boom yagi (m)	boom de la yagi (m)
+cavo (dB)	câble (dB)
+potenza (W)	puissance (W)
+cifra di rumore (dB)	facteur de bruit (dB)
+Tutti i dettagli	Tous les détails
+Calcola	Calculer
+Stop	Arrêter
+Calcolo in corso…	Calcul en cours…
+Calcolo completato.	Calcul terminé.
+Interrotto.	Interrompu.
+Calcolo interrotto.	Calcul interrompu.
+Errore: 	Erreur : 
+Calcolo non riuscito: 	Échec du calcul : 
+Locatore della mia stazione non valido (4, 6, 8 o 10 caratteri).	Locator de ma station non valide (4, 6, 8 ou 10 caractères).
+Locatore del corrispondente non valido (4, 6, 8 o 10 caratteri).	Locator du correspondant non valide (4, 6, 8 ou 10 caractères).
+GFS: scarico i profili lungo il percorso…	GFS : téléchargement des profils le long du trajet…
+Meteo approfondito: bassi strati e METAR…	Météo détaillée : basses couches et METAR…
+Previsione propria: corsa GFS {0:dd/MM HH} UTC, aggiornata alle {1:HH:mm} UTC	Prévision propre : run GFS {0:dd/MM HH} UTC, mise à jour à {1:HH:mm} UTC
+Previsione propria non riuscita: 	Échec de la prévision propre : 
+Mappe Hepburn e F5LEN non lette: 	Cartes Hepburn et F5LEN non lues : 
+Tropo {0} MHz · {1:dd/MM HH}:00 UTC	Tropo {0} MHz · {1:dd/MM HH}:00 UTC
+Mappe Hepburn e F5LEN: lettura in corso…	Cartes Hepburn et F5LEN : lecture en cours…
+Previsione propria (GFS), guadagno in dB	Prévision propre (GFS), gain en dB
+Hepburn e F5LEN, indice 0–10	Hepburn et F5LEN, indice 0–10
+Spot da 144 MHz in su (cluster): {0}	Spots à partir de 144 MHz (cluster) : {0}
+Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore.	Gain tropo estimé à partir des profils verticaux GFS (seuils de Bean et Dutton, conduits avec la formule de Kerr), comme la prévision propre de LIVETROPOVHF. Zone d'environ 2000×3000 km autour de ma station ; se met à jour toute seule à chaque nouveau run GFS. Aucune couleur sous 7 dB.
+Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su.	Indices 0–10 des cartes tropo de W. R. Hepburn et F5LEN, lus avec les étalonnages de LIVETROPOVHF (moyenne des deux sources). Coloré à partir de 3.
+Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min.	Liaisons de toutes les stations à partir de 144 MHz vues sur les clusters actifs (DM4X, DXMAPS, RBN), colorées par bande ; meteor scatter, EME, QO-100 et trajets de moins de 30 km exclus. Durée : celle choisie en haut, 60 min au plus.
+Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)	Locator du correspondant (4, 6, 8 ou 10 caractères ; avec 8-10 caractères le sol vient du terrain à 30 m)
+Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza	Longueur du boom : le gain est celui des yagis DL6WU de cette longueur
+Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	Calcul du signal entre ma station et le correspondant avec le moteur de LIVETROPOVHF : profils verticaux GFS le long du trajet, terrain Copernicus GLO-30, diffraction, troposcatter, conduits et bruit. La première fois, les dalles du terrain sont téléchargées (15-30 Mo chacune) : cela peut prendre quelques minutes. Les prévisions sont des indications, pas des garanties.

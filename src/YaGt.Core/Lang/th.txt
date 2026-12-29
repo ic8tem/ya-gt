@@ -452,3 +452,48 @@ Auto	อัตโนมัติ
 Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	อัตโนมัติ: ตัวกรองจะตามแบนด์ของ NBMODES (หรือ WSJT-X, JTDX, MSHV) ที่อ่านผ่าน UDP: ต้องเปิดการถอดรหัส UDP ไว้ หากเปิดหลายโปรแกรมจะตามโปรแกรมที่เปลี่ยนแบนด์ล่าสุด
 Colore della banda sui fumetti	สีของแบนด์บนบอลลูน
 Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	เมื่อแสดงทุกแบนด์ จุดสีจะบอกแบนด์ของแต่ละบอลลูน สีต่าง ๆ อยู่ในคำอธิบายด้านล่าง สีของ SNR ไม่เปลี่ยน
+Call area dei prefissi	พื้นที่สัญญาณเรียกขานของคำนำหน้า
+Tropo VHF/UHF (LIVETROPOVHF)	VHF/UHF tropo (LIVETROPOVHF)
+Previsione tropo propria (GFS)	พยากรณ์โทรโปของตนเอง (GFS)
+Mappe Hepburn e F5LEN	แผนที่ Hepburn และ F5LEN
+Spot da 144 MHz in su (cluster)	สปอตตั้งแต่ 144 MHz ขึ้นไป (คลัสเตอร์)
+Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore.	เวลาของพยากรณ์โทรโป: ตั้งแต่ตอนนี้ไปจนถึง 3 วันข้างหน้า ทีละ 3 ชั่วโมง
+Ora	เวลา
+Tropo	Tropo
+Corrispondente	สถานีคู่สนทนา
+Dalla stazione cliccata	จากสถานีที่คลิก
+Fai clic su un fumetto della mappa, poi torna qui.	คลิกที่ฟองบนแผนที่ แล้วกลับมาที่นี่
+Ora: quella della mappa tropo (cursore «Ora»)	เวลา: ตามแผนที่โทรโป (แถบเลื่อน «เวลา»)
+Io	ฉัน
+antenna dal suolo (m)	เสาอากาศสูงจากพื้น (ม.)
+boom yagi (m)	บูมยากิ (ม.)
+cavo (dB)	สายนำสัญญาณ (dB)
+potenza (W)	กำลัง (W)
+cifra di rumore (dB)	ค่าสัญญาณรบกวน (dB)
+Tutti i dettagli	รายละเอียดทั้งหมด
+Calcola	คำนวณ
+Stop	หยุด
+Calcolo in corso…	กำลังคำนวณ…
+Calcolo completato.	คำนวณเสร็จแล้ว
+Interrotto.	หยุดแล้ว
+Calcolo interrotto.	หยุดการคำนวณแล้ว
+Errore: 	ข้อผิดพลาด: 
+Calcolo non riuscito: 	คำนวณไม่สำเร็จ: 
+Locatore della mia stazione non valido (4, 6, 8 o 10 caratteri).	โลเคเตอร์ของสถานีฉันไม่ถูกต้อง (4, 6, 8 หรือ 10 ตัวอักษร)
+Locatore del corrispondente non valido (4, 6, 8 o 10 caratteri).	โลเคเตอร์ของสถานีคู่สนทนาไม่ถูกต้อง (4, 6, 8 หรือ 10 ตัวอักษร)
+GFS: scarico i profili lungo il percorso…	GFS: กำลังดาวน์โหลดโปรไฟล์ตามเส้นทาง…
+Meteo approfondito: bassi strati e METAR…	สภาพอากาศละเอียด: ชั้นล่างและ METAR…
+Previsione propria: corsa GFS {0:dd/MM HH} UTC, aggiornata alle {1:HH:mm} UTC	พยากรณ์ของตนเอง: รอบ GFS {0:dd/MM HH} UTC อัปเดตเมื่อ {1:HH:mm} UTC
+Previsione propria non riuscita: 	พยากรณ์ของตนเองไม่สำเร็จ: 
+Mappe Hepburn e F5LEN non lette: 	อ่านแผนที่ Hepburn และ F5LEN ไม่ได้: 
+Tropo {0} MHz · {1:dd/MM HH}:00 UTC	Tropo {0} MHz · {1:dd/MM HH}:00 UTC
+Mappe Hepburn e F5LEN: lettura in corso…	แผนที่ Hepburn และ F5LEN: กำลังอ่าน…
+Previsione propria (GFS), guadagno in dB	พยากรณ์ของตนเอง (GFS) อัตราขยายเป็น dB
+Hepburn e F5LEN, indice 0–10	Hepburn และ F5LEN ดัชนี 0–10
+Spot da 144 MHz in su (cluster): {0}	สปอตตั้งแต่ 144 MHz ขึ้นไป (คลัสเตอร์): {0}
+Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore.	อัตราขยายโทรโปที่ประเมินจากโปรไฟล์แนวตั้งของ GFS (เกณฑ์ของ Bean และ Dutton ท่อนำคลื่นตามสูตรของ Kerr) เหมือนพยากรณ์ของ LIVETROPOVHF พื้นที่ประมาณ 2000×3000 กม. รอบสถานีของฉัน อัปเดตเองทุกครั้งที่มีรอบ GFS ใหม่ ต่ำกว่า 7 dB ไม่มีสี
+Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su.	ดัชนี 0–10 ของแผนที่โทรโปของ W. R. Hepburn และ F5LEN อ่านด้วยการปรับเทียบของ LIVETROPOVHF (ค่าเฉลี่ยของสองแหล่ง) ใส่สีตั้งแต่ 3 ขึ้นไป
+Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min.	การติดต่อของทุกสถานีตั้งแต่ 144 MHz ขึ้นไปที่เห็นในคลัสเตอร์ที่เปิดอยู่ (DM4X, DXMAPS, RBN) ใส่สีตามย่านความถี่ ไม่รวมเมทิเออร์สแกตเตอร์ EME QO-100 และเส้นทางสั้นกว่า 30 กม. ระยะเวลา: ตามที่เลือกด้านบน ไม่เกิน 60 นาที
+Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)	โลเคเตอร์ของสถานีคู่สนทนา (4, 6, 8 หรือ 10 ตัวอักษร; ถ้า 8-10 ตัวอักษร พื้นดินมาจากภูมิประเทศ 30 ม.)
+Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza	ความยาวบูม: อัตราขยายเท่ากับยากิ DL6WU ที่ยาวเท่านั้น
+Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	คำนวณสัญญาณระหว่างสถานีของฉันกับสถานีคู่สนทนาด้วยเอนจินของ LIVETROPOVHF: โปรไฟล์แนวตั้ง GFS ตามเส้นทาง ภูมิประเทศ Copernicus GLO-30 การเลี้ยวเบน โทรโปสแกตเตอร์ ท่อนำคลื่น และสัญญาณรบกวน ครั้งแรกจะดาวน์โหลดไทล์ภูมิประเทศ (ไทล์ละ 15-30 MB) อาจใช้เวลาหลายนาที พยากรณ์เป็นเพียงข้อบ่งชี้ ไม่ใช่การรับประกัน

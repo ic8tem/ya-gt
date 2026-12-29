@@ -20,6 +20,8 @@ public sealed class Cty
     readonly Dictionary<string, (Entity e, double lat, double lon)> _exact = new Dictionary<string, (Entity, double, double)>(StringComparer.Ordinal);
     int _maxLen;
     public bool Loaded { get; private set; }
+    /// <summary>Paesi DXCC nell'ordine del file (etichette dei prefissi sulla mappa).</summary>
+    public IReadOnlyList<Entity> Entities { get; private set; } = new List<Entity>();
 
     static readonly Regex ReLatLon = new Regex(@"<([-0-9.]+)/([-0-9.]+)>", RegexOptions.Compiled);
     static readonly Regex ReMods = new Regex(@"\([0-9]+\)|\[[0-9]+\]|<[^>]*>|\{[^}]*\}|~[^~]*~", RegexOptions.Compiled);
@@ -28,6 +30,7 @@ public sealed class Cty
     {
         if (!File.Exists(path)) return;
         Entity cur = null;
+        var ents = new List<Entity>();
         var text = File.ReadAllText(path, Compat.Latin1);
         var pending = "";
         foreach (var raw in text.Split('\n'))
@@ -43,6 +46,7 @@ public sealed class Cty
                     double.TryParse(p[4].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out cur.Lat);
                     double.TryParse(p[5].Trim(), NumberStyles.Float, CultureInfo.InvariantCulture, out var w);
                     cur.Lon = -w;   // in cty.dat la longitudine è positiva verso ovest
+                    ents.Add(cur);
                     pending = "";
                 }
                 continue;
@@ -69,6 +73,7 @@ public sealed class Cty
             }
             pending = "";
         }
+        Entities = ents;
         Loaded = _prefix.Count > 0;
     }
 

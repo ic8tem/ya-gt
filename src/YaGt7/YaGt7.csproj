@@ -49,9 +49,11 @@
   <ItemGroup>
     <Compile Include="..\YaGt.Core\*.cs" Link="Core\%(Filename)%(Extension)" />
     <Compile Include="..\YaGt.Core\Prop\*.cs" Link="Core\Prop\%(Filename)%(Extension)" />
+    <Compile Include="..\YaGt.Core\Tropo\*.cs" Link="Core\Tropo\%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\YaGt.Core\Lang\*.txt" Link="Lang\%(Filename)%(Extension)" LogicalName="YaGt.Lang.%(Filename).txt" />
     <EmbeddedResource Include="..\YaGt.Core\Assets\*.txt" Link="Assets\%(Filename)%(Extension)" LogicalName="YaGt.Assets.%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\..\assets\fonts\*.ttf" Link="Fonts\%(Filename)%(Extension)" LogicalName="YaGt.Fonts.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\YaGt.Core\Tropo\Tarature\*.json" Link="Tarature\%(Filename)%(Extension)" LogicalName="YaGt.Tarature.%(Filename)%(Extension)" WithCulture="false" />
     <EmbeddedResource Include="..\YaGt.Core\Assets\voacap-dati.gz" Link="Assets\voacap-dati.gz" LogicalName="YaGt.Assets.voacap.bin.gz" WithCulture="false" />
     <EmbeddedResource Condition="Exists('..\YaGt.Core\Assets\voacap-antenne.gz')" Include="..\YaGt.Core\Assets\voacap-antenne.gz" Link="Assets\voacap-antenne.gz" LogicalName="YaGt.Assets.voacap-antenne.gz" WithCulture="false" />
     <EmbeddedResource Include="..\..\assets\ya-gt-256.png;..\..\assets\ya-gt.ico" Link="Assets\%(Filename)%(Extension)" LogicalName="YaGt.Assets.%(Filename)%(Extension)" />

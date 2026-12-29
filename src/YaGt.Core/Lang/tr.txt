@@ -452,3 +452,48 @@ Auto	Otom.
 Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	Otomatik: filtre, UDP ile okunan NBMODES (veya WSJT-X, JTDX, MSHV) bandını izler: UDP çözümlemeleri açık olmalıdır. Birden çok program açıksa bandı en son değiştireni izler.
 Colore della banda sui fumetti	Baloncuklarda bant rengi
 Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	Tüm bantlar görünürken renkli bir nokta her baloncuğun bandını gösterir; renkler alttaki göstergededir. SNR renkleri değişmez.
+Call area dei prefissi	Ön eklerin çağrı bölgeleri
+Tropo VHF/UHF (LIVETROPOVHF)	VHF/UHF tropo (LIVETROPOVHF)
+Previsione tropo propria (GFS)	Kendi tropo tahmini (GFS)
+Mappe Hepburn e F5LEN	Hepburn ve F5LEN haritaları
+Spot da 144 MHz in su (cluster)	144 MHz ve üzeri spotlar (cluster)
+Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore.	Tropo tahmininin saati: şimdiden 3 gün sonrasına kadar, 3 saatlik adımlarla.
+Ora	Saat
+Tropo	Tropo
+Corrispondente	Karşı istasyon
+Dalla stazione cliccata	Tıklanan istasyondan
+Fai clic su un fumetto della mappa, poi torna qui.	Haritada bir balona tıklayın, sonra buraya dönün.
+Ora: quella della mappa tropo (cursore «Ora»)	Saat: tropo haritasınınki («Saat» kaydırıcısı)
+Io	Ben
+antenna dal suolo (m)	antenin yerden yüksekliği (m)
+boom yagi (m)	yagi bumu (m)
+cavo (dB)	kablo (dB)
+potenza (W)	güç (W)
+cifra di rumore (dB)	gürültü faktörü (dB)
+Tutti i dettagli	Tüm ayrıntılar
+Calcola	Hesapla
+Stop	Durdur
+Calcolo in corso…	Hesaplanıyor…
+Calcolo completato.	Hesaplama tamamlandı.
+Interrotto.	Durduruldu.
+Calcolo interrotto.	Hesaplama durduruldu.
+Errore: 	Hata: 
+Calcolo non riuscito: 	Hesaplama başarısız: 
+Locatore della mia stazione non valido (4, 6, 8 o 10 caratteri).	Kendi lokatörüm geçersiz (4, 6, 8 veya 10 karakter).
+Locatore del corrispondente non valido (4, 6, 8 o 10 caratteri).	Karşı istasyonun lokatörü geçersiz (4, 6, 8 veya 10 karakter).
+GFS: scarico i profili lungo il percorso…	GFS: yol boyunca profiller indiriliyor…
+Meteo approfondito: bassi strati e METAR…	Ayrıntılı hava: alçak katmanlar ve METAR…
+Previsione propria: corsa GFS {0:dd/MM HH} UTC, aggiornata alle {1:HH:mm} UTC	Kendi tahmin: GFS çalıştırması {0:dd/MM HH} UTC, {1:HH:mm} UTC'de güncellendi
+Previsione propria non riuscita: 	Kendi tahmin başarısız: 
+Mappe Hepburn e F5LEN non lette: 	Hepburn ve F5LEN haritaları okunamadı: 
+Tropo {0} MHz · {1:dd/MM HH}:00 UTC	Tropo {0} MHz · {1:dd/MM HH}:00 UTC
+Mappe Hepburn e F5LEN: lettura in corso…	Hepburn ve F5LEN haritaları: okunuyor…
+Previsione propria (GFS), guadagno in dB	Kendi tahmin (GFS), kazanç dB
+Hepburn e F5LEN, indice 0–10	Hepburn ve F5LEN, indeks 0–10
+Spot da 144 MHz in su (cluster): {0}	144 MHz ve üzeri spotlar (cluster): {0}
+Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore.	GFS dikey profillerinden tahmin edilen tropo kazancı (Bean ve Dutton eşikleri, Kerr formülüyle kanallar), LIVETROPOVHF'in kendi tahmini gibi. İstasyonumun çevresinde yaklaşık 2000×3000 km'lik alan; her yeni GFS çalıştırmasında kendiliğinden güncellenir. 7 dB'nin altında renk yok.
+Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su.	W. R. Hepburn ve F5LEN tropo haritalarının 0–10 indeksleri, LIVETROPOVHF kalibrasyonlarıyla okunur (iki kaynağın ortalaması). 3'ten itibaren renkli.
+Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min.	Açık cluster'larda (DM4X, DXMAPS, RBN) görülen 144 MHz ve üzerindeki tüm istasyonların bağlantıları, banda göre renkli; meteor scatter, EME, QO-100 ve 30 km altı yollar hariç. Süre: üstte seçilen, en fazla 60 dk.
+Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)	Karşı istasyonun lokatörü (4, 6, 8 veya 10 karakter; 8-10 karakterde zemin 30 m arazi modelinden gelir)
+Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza	Bum uzunluğu: kazanç, bu uzunluktaki DL6WU yagilerinin kazancıdır
+Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	İstasyonum ile karşı istasyon arasındaki sinyalin LIVETROPOVHF motoruyla hesaplanması: yol boyunca GFS dikey profilleri, Copernicus GLO-30 arazisi, kırınım, troposcatter, kanallar ve gürültü. İlk seferde arazi karoları indirilir (her biri 15-30 MB): birkaç dakika sürebilir. Tahminler garanti değil, işarettir.

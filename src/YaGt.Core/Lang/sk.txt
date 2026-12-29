@@ -452,3 +452,48 @@ Auto	Auto
 Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	Auto: filter sleduje pásmo NBMODES (alebo WSJT-X, JTDX, MSHV) čítané cez UDP: dekódovania UDP musia byť zapnuté. Pri viacerých otvorených programoch sleduje ten, ktorý naposledy zmenil pásmo.
 Colore della banda sui fumetti	Farba pásma na bublinách
 Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	Keď sú zobrazené všetky pásma, farebná bodka udáva pásmo každej bubliny; farby sú v legende dole. Farby SNR sa nemenia.
+Call area dei prefissi	Oblasti volacích značiek prefixov
+Tropo VHF/UHF (LIVETROPOVHF)	VHF/UHF tropo (LIVETROPOVHF)
+Previsione tropo propria (GFS)	Vlastná predpoveď tropo (GFS)
+Mappe Hepburn e F5LEN	Mapy Hepburn a F5LEN
+Spot da 144 MHz in su (cluster)	Spoty od 144 MHz (cluster)
+Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore.	Čas predpovede tropo: od teraz až 3 dni dopredu, po 3 hodinách.
+Ora	Čas
+Tropo	Tropo
+Corrispondente	Protistanica
+Dalla stazione cliccata	Z kliknutej stanice
+Fai clic su un fumetto della mappa, poi torna qui.	Kliknite na bublinu na mape a potom sa vráťte sem.
+Ora: quella della mappa tropo (cursore «Ora»)	Čas: ten z mapy tropo (posúvač «Čas»)
+Io	Ja
+antenna dal suolo (m)	anténa nad zemou (m)
+boom yagi (m)	rahno yagi (m)
+cavo (dB)	kábel (dB)
+potenza (W)	výkon (W)
+cifra di rumore (dB)	šumové číslo (dB)
+Tutti i dettagli	Všetky podrobnosti
+Calcola	Vypočítať
+Stop	Zastaviť
+Calcolo in corso…	Prebieha výpočet…
+Calcolo completato.	Výpočet dokončený.
+Interrotto.	Prerušené.
+Calcolo interrotto.	Výpočet prerušený.
+Errore: 	Chyba: 
+Calcolo non riuscito: 	Výpočet zlyhal: 
+Locatore della mia stazione non valido (4, 6, 8 o 10 caratteri).	Neplatný vlastný lokátor (4, 6, 8 alebo 10 znakov).
+Locatore del corrispondente non valido (4, 6, 8 o 10 caratteri).	Neplatný lokátor protistanice (4, 6, 8 alebo 10 znakov).
+GFS: scarico i profili lungo il percorso…	GFS: sťahujem profily pozdĺž trasy…
+Meteo approfondito: bassi strati e METAR…	Podrobné počasie: nízke vrstvy a METAR…
+Previsione propria: corsa GFS {0:dd/MM HH} UTC, aggiornata alle {1:HH:mm} UTC	Vlastná predpoveď: beh GFS {0:dd/MM HH} UTC, aktualizované o {1:HH:mm} UTC
+Previsione propria non riuscita: 	Vlastná predpoveď zlyhala: 
+Mappe Hepburn e F5LEN non lette: 	Mapy Hepburn a F5LEN nenačítané: 
+Tropo {0} MHz · {1:dd/MM HH}:00 UTC	Tropo {0} MHz · {1:dd/MM HH}:00 UTC
+Mappe Hepburn e F5LEN: lettura in corso…	Mapy Hepburn a F5LEN: načítavam…
+Previsione propria (GFS), guadagno in dB	Vlastná predpoveď (GFS), zisk v dB
+Hepburn e F5LEN, indice 0–10	Hepburn a F5LEN, index 0–10
+Spot da 144 MHz in su (cluster): {0}	Spoty od 144 MHz (cluster): {0}
+Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore.	Zisk tropo odhadnutý z vertikálnych profilov GFS (prahy podľa Beana a Duttona, dukty podľa Kerrovho vzorca), ako vlastná predpoveď LIVETROPOVHF. Oblasť asi 2000×3000 km okolo mojej stanice; aktualizuje sa sama pri každom novom behu GFS. Pod 7 dB bez farby.
+Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su.	Indexy 0–10 z tropo máp W. R. Hepburna a F5LEN, načítané s kalibráciami LIVETROPOVHF (priemer oboch zdrojov). Farebne od 3.
+Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min.	Spojenia všetkých staníc od 144 MHz videné v zapnutých clusteroch (DM4X, DXMAPS, RBN), farebne podľa pásma; bez meteor scatteru, EME, QO-100 a trás pod 30 km. Doba: zvolená hore, najviac 60 min.
+Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)	Lokátor protistanice (4, 6, 8 alebo 10 znakov; s 8-10 znakmi sa zem berie z terénu 30 m)
+Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza	Dĺžka rahna: zisk je ako pri yagi DL6WU tej dĺžky
+Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	Výpočet signálu medzi mojou stanicou a protistanicou motorom LIVETROPOVHF: vertikálne profily GFS pozdĺž trasy, terén Copernicus GLO-30, difrakcia, troposcatter, dukty a šum. Prvýkrát sa sťahujú dlaždice terénu (každá 15-30 MB): môže to trvať niekoľko minút. Predpovede sú orientačné, nie záruky.

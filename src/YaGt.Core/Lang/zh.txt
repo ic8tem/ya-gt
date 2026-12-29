@@ -452,3 +452,48 @@ Auto	自动
 Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	自动：筛选跟随 NBMODES（或 WSJT-X、JTDX、MSHV）的波段，通过 UDP 读取：必须开启 UDP 解码。打开多个程序时，跟随最后一个切换波段的程序。
 Colore della banda sui fumetti	气泡上的波段颜色
 Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	显示所有波段时，彩色圆点表示每个气泡的波段；颜色见下方图例。SNR 颜色不变。
+Call area dei prefissi	前缀呼号分区
+Tropo VHF/UHF (LIVETROPOVHF)	VHF/UHF tropo (LIVETROPOVHF)
+Previsione tropo propria (GFS)	自有对流层预报 (GFS)
+Mappe Hepburn e F5LEN	Hepburn 和 F5LEN 地图
+Spot da 144 MHz in su (cluster)	144 MHz 及以上的报告 (集群)
+Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore.	对流层预报时间：从现在起至 3 天后，每步 3 小时。
+Ora	时间
+Tropo	Tropo
+Corrispondente	对方电台
+Dalla stazione cliccata	取自点击的电台
+Fai clic su un fumetto della mappa, poi torna qui.	请点击地图上的气泡，然后回到这里。
+Ora: quella della mappa tropo (cursore «Ora»)	时间：对流层地图的时间（“时间”滑块）
+Io	我
+antenna dal suolo (m)	天线离地高度 (m)
+boom yagi (m)	八木天线横梁 (m)
+cavo (dB)	馈线 (dB)
+potenza (W)	功率 (W)
+cifra di rumore (dB)	噪声系数 (dB)
+Tutti i dettagli	全部详细信息
+Calcola	计算
+Stop	停止
+Calcolo in corso…	正在计算…
+Calcolo completato.	计算完成。
+Interrotto.	已中断。
+Calcolo interrotto.	计算已中断。
+Errore: 	错误：
+Calcolo non riuscito: 	计算失败：
+Locatore della mia stazione non valido (4, 6, 8 o 10 caratteri).	本台网格定位无效（4、6、8 或 10 个字符）。
+Locatore del corrispondente non valido (4, 6, 8 o 10 caratteri).	对方电台网格定位无效（4、6、8 或 10 个字符）。
+GFS: scarico i profili lungo il percorso…	GFS：正在下载路径上的廓线…
+Meteo approfondito: bassi strati e METAR…	详细气象：低层与 METAR…
+Previsione propria: corsa GFS {0:dd/MM HH} UTC, aggiornata alle {1:HH:mm} UTC	自有预报：GFS 起报 {0:dd/MM HH} UTC，更新于 {1:HH:mm} UTC
+Previsione propria non riuscita: 	自有预报失败：
+Mappe Hepburn e F5LEN non lette: 	未读取 Hepburn 和 F5LEN 地图：
+Tropo {0} MHz · {1:dd/MM HH}:00 UTC	Tropo {0} MHz · {1:dd/MM HH}:00 UTC
+Mappe Hepburn e F5LEN: lettura in corso…	Hepburn 和 F5LEN 地图：读取中…
+Previsione propria (GFS), guadagno in dB	自有预报 (GFS)，增益 dB
+Hepburn e F5LEN, indice 0–10	Hepburn 和 F5LEN，指数 0–10
+Spot da 144 MHz in su (cluster): {0}	144 MHz 及以上的报告 (集群)：{0}
+Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore.	由 GFS 垂直廓线估算的对流层增益（Bean 和 Dutton 阈值，Kerr 公式计算波导），与 LIVETROPOVHF 的自有预报相同。范围为本台周围约 2000×3000 km；每次新的 GFS 起报时自动更新。低于 7 dB 不着色。
+Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su.	W. R. Hepburn 和 F5LEN 对流层地图的 0–10 指数，用 LIVETROPOVHF 的校准读取（两个来源的平均值）。3 及以上着色。
+Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min.	在已开启的集群（DM4X、DXMAPS、RBN）中看到的所有 144 MHz 及以上电台的通联，按波段着色；不含流星散射、EME、QO-100 和 30 km 以下的路径。时长：顶部所选，最多 60 分钟。
+Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)	对方电台网格定位（4、6、8 或 10 个字符；8-10 个字符时地面取自 30 m 地形）
+Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza	横梁长度：增益按该长度的 DL6WU 八木天线计算
+Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	用 LIVETROPOVHF 的引擎计算本台与对方电台之间的信号：沿路径的 GFS 垂直廓线、Copernicus GLO-30 地形、绕射、对流层散射、波导和噪声。首次会下载地形图块（每块 15-30 MB），可能需要几分钟。预报仅供参考，不作保证。

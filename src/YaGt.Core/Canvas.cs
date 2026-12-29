@@ -58,6 +58,9 @@ public static class BaseMap
 {
     public static List<LatLon[]> Land = new List<LatLon[]>();
     public static List<LatLon[]> Borders = new List<LatLon[]>();
+    // [Claude] call area (idea di IC8FAX): confini interni tra le zone numerate e posizione delle etichette (tools/callarea/genera.py)
+    public static List<LatLon[]> CallAreaLines = new List<LatLon[]>();
+    public static List<(string label, LatLon pos)> CallAreaLabels = new List<(string, LatLon)>();
     static bool _loaded;
 
     public static void Load()
@@ -66,6 +69,31 @@ public static class BaseMap
         _loaded = true;
         Land = Read("land50.txt");
         Borders = Read("borders50.txt");
+        CallAreaLines = Read("callarea.txt");
+        CallAreaLabels = ReadLabels("callarea.txt");
+    }
+
+    static List<(string, LatLon)> ReadLabels(string name)
+    {
+        var res = new List<(string, LatLon)>();
+        var asm = typeof(BaseMap).Assembly;
+        var res0 = asm.GetManifestResourceNames().FirstOrDefault(n => n.EndsWith(name, StringComparison.OrdinalIgnoreCase));
+        if (res0 == null) return res;
+        using (var s = asm.GetManifestResourceStream(res0))
+        using (var r = new StreamReader(s))
+        {
+            string line;
+            while ((line = r.ReadLine()) != null)
+            {
+                if (!line.StartsWith("A;")) continue;
+                var p = line.Split(';');
+                if (p.Length >= 4 &&
+                    double.TryParse(p[2], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var lat) &&
+                    double.TryParse(p[3], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var lon))
+                    res.Add((p[1], new LatLon(lat, lon)));
+            }
+        }
+        return res;
     }
 
     static List<LatLon[]> Read(string name)

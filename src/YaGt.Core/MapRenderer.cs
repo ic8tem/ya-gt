@@ -62,6 +62,7 @@ public sealed class MapRenderer
     readonly List<(P2[] ring, double x0, double y0, double x1, double y1)> _land = new List<(P2[], double, double, double, double)>();
     readonly List<(P2[] line, double x0, double y0, double x1, double y1)> _coast = new List<(P2[], double, double, double, double)>();
     readonly List<(P2[] line, double x0, double y0, double x1, double y1)> _borders = new List<(P2[], double, double, double, double)>();
+    readonly List<(P2[] line, double x0, double y0, double x1, double y1)> _areas = new List<(P2[], double, double, double, double)>();
 
     // --- cache del raster (notte + aurora)
     uint[] _raster; int _rw, _rh; string _rasterKey = "";
@@ -77,7 +78,7 @@ public sealed class MapRenderer
     {
         if (_cacheKind == Proj.Kind && _cacheHome.Lat == Proj.Home.Lat && _cacheHome.Lon == Proj.Home.Lon) return;
         _cacheKind = Proj.Kind; _cacheHome = Proj.Home;
-        _land.Clear(); _coast.Clear(); _borders.Clear();
+        _land.Clear(); _coast.Clear(); _borders.Clear(); _areas.Clear();
         foreach (var ring in BaseMap.Land)
         {
             var r = Proj.ProjectRing(ring);
@@ -86,6 +87,8 @@ public sealed class MapRenderer
         }
         foreach (var line in BaseMap.Borders)
             foreach (var seg in Proj.ProjectLine(line)) { var a = seg.ToArray(); var b = Box(a); _borders.Add((a, b.Item1, b.Item2, b.Item3, b.Item4)); }
+        foreach (var line in BaseMap.CallAreaLines)
+            foreach (var seg in Proj.ProjectLine(line)) { var a = seg.ToArray(); var b = Box(a); _areas.Add((a, b.Item1, b.Item2, b.Item3, b.Item4)); }
     }
 
     bool Visible(double x0, double y0, double x1, double y1, double off)
@@ -137,11 +140,15 @@ public sealed class MapRenderer
         // --- 2. raster: notte (greyline) e aurora
         if (st.LayerGreyline || st.LayerAurora && st.Aurora.Valid || st.LayerCoverage && st.Coverage != null) DrawRaster(g, st, th, f.Utc);
 
+        // --- 2b. tropo VHF/UHF (LIVETROPOVHF)
+        if (st.LayerTropoExt || st.LayerTropoOwn) DrawTropo(g, st, offs);
+
         // --- 3. KC2G
         if (st.LayerKc2g) DrawKc2g(g, st, th, offs);
 
         // --- 4. griglia Maidenhead
         if (st.LayerGrid) DrawGrid(g, th, offs);
+        if (st.LayerCallArea) DrawCallAreas(g, st, th, offs);
 
         // --- 5. quadrati LoTW
         if (st.LayerLotw) DrawSquares(g, st, f, offs);
@@ -193,8 +200,147 @@ public sealed class MapRenderer
             g.DrawText(lbl, h.X + 13, h.Y - sz.Y / 2, 11, 0xFF111827, true);
         }
 
+        if (st.LayerTropoSpots) DrawTropoSpots(g, st, th, offs);
         DrawLegend(g, st, th, width, height);
+        if (st.LayerTropoOwn || st.LayerTropoExt || st.LayerTropoSpots) DrawTropoLegend(g, st, th, width, height);
         if (st.LayerStats) DrawStats(g, st, f, width);
+    }
+
+    // ------------------------------------------------------------------ [Claude] strati tropo da LIVETROPOVHF (idea di IC8FAX)
+
+    P2[] CellPoly(double la, double lo, double step, double off)
+    {
+        var pts = new P2[4];
+        double[] las = { la, la, la + step, la + step }, los = { lo, lo + step, lo + step, lo };
+        for (int i = 0; i < 4; i++)
+        {
+            if (!Proj.Forward(las[i], los[i], out var x, out var y)) return null;
+            pts[i] = Proj.ToScreen(x + off, y);
+        }
+        // in azimutale una casella a cavallo del bordo del disco si allunga a dismisura: si salta
+        double w = Math.Abs(pts[1].X - pts[0].X) + Math.Abs(pts[2].Y - pts[1].Y);
+        if (w > Proj.Width) return null;
+        return pts;
+    }
+
+    bool OnScreen(P2[] p)
+    {
+        if (p == null) return false;
+        double x0 = double.MaxValue, y0 = double.MaxValue, x1 = double.MinValue, y1 = double.MinValue;
+        foreach (var q in p) { x0 = Math.Min(x0, q.X); y0 = Math.Min(y0, q.Y); x1 = Math.Max(x1, q.X); y1 = Math.Max(y1, q.Y); }
+        return !(x1 < 0 || x0 > Proj.Width || y1 < 0 || y0 > Proj.Height);
+    }
+
+    void DrawTropo(ICanvas g, AppState st, List<double> offs)
+    {
+        var tr = st.Tropo; var t = tr.Time;
+        int a = (int)(255 * st.TropoAlpha / 100.0);
+        if (st.LayerTropoExt && tr.Ext.HasData && Locator.TryToLatLon(st.MyLoc, out var home))
+        {
+            // Hepburn e F5LEN: indice 0…10, colorato da 3 in su, a caselle di mezzo grado
+            var b = TropoLayer.Box(home);
+            double step = 0.5;
+            for (double la = Math.Floor((b.la1 - 8) / step) * step; la < b.la2 + 8; la += step)
+                for (double lo = Math.Floor((b.lo1 - 12) / step) * step; lo < b.lo2 + 12; lo += step)
+                {
+                    if (la < -80 || la > 80) continue;
+                    double v = tr.ExtIndex(la + step / 2, lo + step / 2, t);
+                    if (double.IsNaN(v) || v < 3) continue;
+                    var col = Theme.WithAlpha(TropoLayer.IndexColor(v), a * 3 / 4);
+                    foreach (var off in offs) { var p = CellPoly(la, lo, step, off); if (OnScreen(p)) g.FillPolygon(p, col); }
+                }
+        }
+        if (st.LayerTropoOwn && tr.Own.HasData)
+        {
+            var o = tr.Own;
+            double step = Math.Max(0.25, o.Step);
+            for (double la = o.LatMin; la < o.LatMax; la += step)
+                for (double lo = o.LonMin; lo < o.LonMax; lo += step)
+                {
+                    double db = tr.GainDb(la + step / 2, lo + step / 2, t);
+                    if (double.IsNaN(db) || !(TropoLayer.GainColor(db) is uint c)) continue;
+                    var col = Theme.WithAlpha(c, a);
+                    foreach (var off in offs) { var p = CellPoly(la, lo, step, off); if (OnScreen(p)) g.FillPolygon(p, col); }
+                }
+            // bordo della zona calcolata: una mappa vuota "perché va tutto normale" si distingue da una senza dati
+            var ring = SquareRing(o.LonMin, o.LatMin, o.LonMax - o.LonMin, o.LatMax - o.LatMin);
+            var dense = new List<LatLon>();
+            for (int i = 0; i < ring.Count - 1; i++)
+                for (int k = 0; k < 8; k++)
+                    dense.Add(new LatLon(ring[i].Lat + (ring[i + 1].Lat - ring[i].Lat) * k / 8, ring[i].Lon + (ring[i + 1].Lon - ring[i].Lon) * k / 8));
+            dense.Add(ring[ring.Count - 1]); dense.Add(ring[0]);
+            foreach (var seg in Proj.ProjectLine(dense)) foreach (var off in offs) g.DrawPolyline(Proj.ToScreen(seg, off), 0xA0555555, 1, true);
+        }
+    }
+
+    void DrawTropoSpots(ICanvas g, AppState st, Theme th, List<double> offs)
+    {
+        foreach (var v in st.Tropo.VhfSpots(Math.Max(15, Math.Min(60, st.AgeMin))))
+        {
+            var col = Theme.WithAlpha(Bands.Color(v.Band), 210);
+            DrawPath(g, v.TxPos, v.RxPos, col, offs);
+            foreach (var off in offs)
+            {
+                foreach (var pos in new[] { v.TxPos, v.RxPos })
+                {
+                    if (!Proj.Forward(pos.Lat, pos.Lon, out var x, out var y)) continue;
+                    var p = Proj.ToScreen(x + off, y);
+                    if (p.X < -5 || p.Y < -5 || p.X > Proj.Width + 5 || p.Y > Proj.Height + 5) continue;
+                    g.FillEllipse(p.X, p.Y, 3, 3, col);
+                    g.StrokeEllipse(p.X, p.Y, 3, 3, 0xFF000000, 0.6);
+                }
+                if (Proj.Forward(v.TxPos.Lat, v.TxPos.Lon, out var tx, out var ty))
+                {
+                    var p = Proj.ToScreen(tx + off, ty);
+                    Hits.Add(new HitArea { X = p.X - 5, Y = p.Y - 5, W = 10, H = 10, Text = $"{v.Tx} → {v.Rx} · {v.FreqKHz / 1000:0.000} MHz {v.Mode} · {v.Km:0} km · {v.Time:HH:mm} UTC", Call = v.Tx, Pos = v.TxPos });
+                }
+            }
+        }
+    }
+
+    void DrawTropoLegend(ICanvas g, AppState st, Theme th, double width, double height)
+    {
+        var tr = st.Tropo;
+        var lines = new List<string>();
+        string head = L.F("Tropo {0} MHz · {1:dd/MM HH}:00 UTC", TropoLayer.Bands[tr.BandIndex], tr.Time);
+        double w = Math.Max(230, g.MeasureText(head, 11, true).X + 16), h = 22;
+        bool own = st.LayerTropoOwn, ext = st.LayerTropoExt, sp = st.LayerTropoSpots;
+        if (own) h += 30;
+        if (ext) h += 30;
+        if (sp) h += 16;
+        string busy = tr.Own.Busy ? tr.Own.Status : tr.ExtBusy ? L.T("Mappe Hepburn e F5LEN: lettura in corso…") : !own || tr.Own.HasData ? "" : tr.Own.Status;
+        if (busy.Length > 0) { h += 16; w = Math.Max(w, Math.Min(420, g.MeasureText(busy, 10).X + 16)); }
+        double x = width - w - 10, y = height - h - 10;
+        g.FillRoundRect(x, y, w, h, 6, Theme.WithAlpha(th.Panel, 235));
+        g.StrokeRoundRect(x, y, w, h, 6, th.Line, 1);
+        g.DrawText(head, x + 8, y + 5, 11, th.Text, true);
+        double yy = y + 22;
+        if (own)
+        {
+            g.DrawText(L.T("Previsione propria (GFS), guadagno in dB"), x + 8, yy, 10, th.Muted); yy += 13;
+            double cx = x + 8;
+            foreach (var b in TropoLayer.GainBands)
+            {
+                g.FillRect(cx, yy, 30, 12, b.col);
+                g.DrawText(b.lo.ToString("0.#", System.Globalization.CultureInfo.CurrentCulture), cx + 2, yy, 9, 0xFF111111);
+                cx += 32;
+            }
+            yy += 17;
+        }
+        if (ext)
+        {
+            g.DrawText(L.T("Hepburn e F5LEN, indice 0–10"), x + 8, yy, 10, th.Muted); yy += 13;
+            double cx = x + 8;
+            foreach (var v in new[] { 3.0, 4.0, 6.0, 7.0, 8.5 })
+            {
+                g.FillRect(cx, yy, 30, 12, TropoLayer.IndexColor(v));
+                g.DrawText(v.ToString("0.#", System.Globalization.CultureInfo.CurrentCulture), cx + 2, yy, 9, 0xFF111111);
+                cx += 32;
+            }
+            yy += 17;
+        }
+        if (sp) { g.DrawText(L.F("Spot da 144 MHz in su (cluster): {0}", tr.VhfSpots(Math.Max(15, Math.Min(60, st.AgeMin))).Count), x + 8, yy, 10, th.Muted); yy += 16; }
+        if (busy.Length > 0) g.DrawText(busy.Length > 70 ? busy.Substring(0, 70) + "…" : busy, x + 8, yy, 10, th.Muted);
     }
 
     // ------------------------------------------------------------------ riquadro delle statistiche (in alto a destra)
@@ -468,6 +614,46 @@ public sealed class MapRenderer
                     g.DrawText(lbl, p.X - sz.X / 2, p.Y - sz.Y / 2, 11, Theme.WithAlpha(th.MapGridLabel, 150), true);
                 }
             }
+    }
+
+    // [Claude] call area di tutti i prefissi (idea di IC8FAX): zone numerate (W1…W0, VE1…, JA1…, VK1…, I0…I9, EA1…, PY1…, UA1…UA0, BY1…,
+    // XE1…, ZL1…, G/GM/GW/GI) con i confini interni tratteggiati, e il prefisso principale degli altri paesi DXCC (cty.dat)
+    public const uint ColCallArea = 0xFFB4532A;
+    static readonly HashSet<string> AreaCountries = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+    {
+        "United States", "Canada", "Japan", "Australia", "Brazil", "European Russia", "Asiatic Russia", "Kaliningrad", "China", "Spain",
+        "Balearic Islands", "Canary Islands", "Ceuta & Melilla", "Italy", "Sardinia", "Mexico", "New Zealand", "England", "Scotland", "Wales", "Northern Ireland"
+    };
+
+    void DrawCallAreas(ICanvas g, AppState st, Theme th, List<double> offs)
+    {
+        var line = Theme.WithAlpha(ColCallArea, 200);
+        foreach (var off in offs)
+            foreach (var l in _areas)
+                if (Visible(l.x0, l.y0, l.x1, l.y1, off)) g.DrawPolyline(Proj.ToScreen(l.line, off), line, 1.0, true);
+        var placed = new List<(double x, double y, double w, double h)>();
+        bool Free(double x, double y, double w, double h)
+        {
+            foreach (var r in placed) if (x < r.x + r.w && x + w > r.x && y < r.y + r.h && y + h > r.y) return false;
+            return true;
+        }
+        void Label(string text, LatLon pos, double size, bool bold, uint col)
+        {
+            if (!Proj.Forward(pos.Lat, pos.Lon, out var wx, out var wy)) return;
+            foreach (var off in offs)
+            {
+                var p = Proj.ToScreen(wx + off, wy);
+                var sz = g.MeasureText(text, size, bold);
+                double x = p.X - sz.X / 2, y = p.Y - sz.Y / 2;
+                if (x < 0 || y < 0 || x + sz.X > Proj.Width || y + sz.Y > Proj.Height || !Free(x - 2, y - 1, sz.X + 4, sz.Y + 2)) continue;
+                placed.Add((x - 2, y - 1, sz.X + 4, sz.Y + 2));
+                g.FillRoundRect(x - 2, y - 1, sz.X + 4, sz.Y + 2, 3, Theme.WithAlpha(th.Page, 170));
+                g.DrawText(text, x, y, size, col, bold);
+            }
+        }
+        foreach (var a in BaseMap.CallAreaLabels) Label(a.label, a.pos, 10, true, ColCallArea);
+        foreach (var e in st.Cty.Entities)
+            if (e.Prefix.Length > 0 && !AreaCountries.Contains(e.Name)) Label(e.Prefix, new LatLon(e.Lat, e.Lon), 9, false, Theme.WithAlpha(th.Text, 200));
     }
 
     static List<LatLon> SquareRing(double lon0, double lat0, double w, double h)

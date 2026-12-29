@@ -17,6 +17,7 @@ public sealed class MainWindow : Window
     readonly DispatcherTimer _tick;
     ComboBox _lotwTag;
     PropView _propView;
+    TropoView _tropoView;
     TabControl _tabs;
     Window _tourWin;
     LayoutTransformControl _scale;
@@ -60,6 +61,8 @@ public sealed class MainWindow : Window
         var tabs = _tabs = new TabControl { Padding = new Thickness(0), Margin = new Thickness(0) };
         tabs.Items.Add(new TabItem { Header = L.T("Mappa"), FontSize = 13, Content = new Border { Child = _map, BorderBrush = Ui.B(Ui.Th.Line), BorderThickness = new Thickness(0) } });
         tabs.Items.Add(new TabItem { Header = L.T("Propagazione (sperimentale)"), FontSize = 13, Content = prop });
+        _tropoView = new TropoView(st);
+        tabs.Items.Add(new TabItem { Header = L.T("Tropo"), FontSize = 13, Content = _tropoView });
         tabs.SelectionChanged += (_, _) => { prop.Active = tabs.SelectedIndex == 1; if (prop.Active) st.RequestProp(); };
         _propView = prop;
         root.Children.Add(tabs);
@@ -68,6 +71,7 @@ public sealed class MainWindow : Window
         Content = _scale;
 
         st.Updated += () => Dispatcher.UIThread.Post(() => { _map.InvalidateVisual(); _status.Text = st.StatusText(); });
+        st.Tropo.Changed += () => Dispatcher.UIThread.Post(() => _map.InvalidateVisual());
         st.ConnectionsChanged += () => Dispatcher.UIThread.Post(() => _conn.Text = st.ConnectionsText());
         _tick = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         _tick.Tick += (_, _) => Tick();
@@ -144,6 +148,7 @@ public sealed class MainWindow : Window
         if (now.Second == 0) _map.InvalidateVisual();     // greyline: un ridisegno al minuto
         if (now.Second % 10 == 0) _conn.Text = _st.ConnectionsText();   // l'ora dell'ultimo dato invecchia
         _st.RequestCoverage();
+        _st.TickTropo();
     }
 
     // ------------------------------------------------------------------ barra in alto
@@ -223,6 +228,7 @@ public sealed class MainWindow : Window
         p.Children.Add(Ui.Check("Percorsi (cerchio massimo)", _st.LayerPaths, v => { _st.LayerPaths = v; Redraw(); }));
         p.Children.Add(Ui.Check("Clic sul fumetto: traiettoria SP e LP", _st.ClickPaths, v => { _st.ClickPaths = v; Redraw(); }));
         p.Children.Add(Ui.Check("Griglia Maidenhead", _st.LayerGrid, v => { _st.LayerGrid = v; Redraw(); }));
+        p.Children.Add(Ui.Check("Call area dei prefissi", _st.LayerCallArea, v => { _st.LayerCallArea = v; Redraw(); }));
         p.Children.Add(Ui.Check("Greyline (giorno/notte)", _st.LayerGreyline, v => { _st.LayerGreyline = v; Redraw(); }));
 
         p.Children.Add(Ui.Check("Propagazione KC2G", _st.LayerKc2g, v => { _st.LayerKc2g = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _map.InvalidateVisual(); }, "prop.kc2g.com: curve della MUF(3000) o della foF2 e valori delle ionosonde"));
@@ -241,6 +247,30 @@ public sealed class MainWindow : Window
         p.Children.Add(Ui.Check("Copertura VOACAP (banda in alto, ora attuale)", _st.LayerCoverage, v => { _st.LayerCoverage = v; _st.SaveSettings(); _st.RequestCoverage(); _map.InvalidateVisual(); },
             "SNR previsto da VOACAP dalla mia stazione a tutto il mondo (o verso di me, se nella linguetta Propagazione ricevo io), con le impostazioni della linguetta Propagazione: modo, potenza, antenna, rumore. Colori come i fumetti; senza colore dove non si arriva al SNR richiesto. Banda: quella scelta in alto (20 m se sono tutte)."));
         p.Children.Add(Indent(new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Opacità", 11, false, Ui.Th.Muted), Slider(_st.CoverageAlpha, v => { _st.CoverageAlpha = v; Redraw(); }) } }));
+
+        // [Claude] strati tropo VHF/UHF ripresi da LIVETROPOVHF (idea di IC8FAX)
+        p.Children.Add(Ui.Section("Tropo VHF/UHF (LIVETROPOVHF)"));
+        p.Children.Add(Ui.Check("Previsione tropo propria (GFS)", _st.LayerTropoOwn, v => { _st.LayerTropoOwn = v; _st.SaveSettings(); _st.TickTropo(); Redraw(); },
+            "Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore."));
+        p.Children.Add(Ui.Check("Mappe Hepburn e F5LEN", _st.LayerTropoExt, v => { _st.LayerTropoExt = v; _st.SaveSettings(); _st.TickTropo(); Redraw(); },
+            "Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su."));
+        p.Children.Add(Ui.Check("Spot da 144 MHz in su (cluster)", _st.LayerTropoSpots, v => { _st.LayerTropoSpots = v; _st.SaveSettings(); Redraw(); },
+            "Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min."));
+        p.Children.Add(Indent(new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            Children =
+            {
+                Ui.Combo(TropoLayer.Bands.Select(b => b + " MHz"), _st.Tropo.BandIndex, i => { _st.Tropo.BandIndex = i; _st.SaveSettings(); Redraw(); _tropoView?.SyncBand(); }, 105),
+                Slider(_st.TropoAlpha, v => { _st.TropoAlpha = v; Redraw(); }),
+            }
+        }));
+        var hours = new Slider { Minimum = 0, Maximum = 72, TickFrequency = 3, IsSnapToTickEnabled = true, Value = _st.Tropo.Hours, Width = 150, Margin = new Thickness(6, -6, 0, -6) };
+        var hoursLbl = Ui.Label("+0 h", 11, false, Ui.Th.Muted);
+        hoursLbl.Text = "+" + _st.Tropo.Hours + " h";
+        ToolTip.SetTip(hours, L.T("Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore."));
+        hours.PropertyChanged += (_, e) => { if (e.Property == RangeBase.ValueProperty) { _st.Tropo.Hours = (int)hours.Value; hoursLbl.Text = "+" + _st.Tropo.Hours + " h"; Redraw(); } };
+        p.Children.Add(Indent(new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Ora", 11, false, Ui.Th.Muted), hours, hoursLbl } }));
 
         p.Children.Add(Ui.Check("Quadrati (LoTW + log)", _st.LayerLotw, v => { _st.LayerLotw = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _st.Rebuild(); }, "Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)"));
         _lotwTag = new ComboBox { FontSize = 12, Width = 190, Margin = new Thickness(2) };

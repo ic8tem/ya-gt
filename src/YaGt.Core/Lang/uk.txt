@@ -452,3 +452,48 @@ Auto	Авто
 Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	Авто: фільтр іде за діапазоном NBMODES (або WSJT-X, JTDX, MSHV), який читається через UDP: декодування UDP мають бути ввімкнені. Якщо відкрито кілька програм, іде за тією, що останньою змінила діапазон.
 Colore della banda sui fumetti	Колір діапазону на позначках
 Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	Коли показано всі діапазони, кольорова крапка вказує діапазон кожної позначки; кольори наведено в легенді внизу. Кольори SNR не змінюються.
+Call area dei prefissi	Райони позивних за префіксами
+Tropo VHF/UHF (LIVETROPOVHF)	VHF/UHF tropo (LIVETROPOVHF)
+Previsione tropo propria (GFS)	Власний тропо-прогноз (GFS)
+Mappe Hepburn e F5LEN	Карти Hepburn і F5LEN
+Spot da 144 MHz in su (cluster)	Споти від 144 МГц і вище (кластер)
+Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore.	Час тропо-прогнозу: від зараз до 3 діб уперед, з кроком 3 години.
+Ora	Час
+Tropo	Tropo
+Corrispondente	Кореспондент
+Dalla stazione cliccata	Зі станції, на яку клацнули
+Fai clic su un fumetto della mappa, poi torna qui.	Клацніть на виносці на карті й поверніться сюди.
+Ora: quella della mappa tropo (cursore «Ora»)	Час: як на тропо-карті (повзунок «Час»)
+Io	Я
+antenna dal suolo (m)	антена над землею (м)
+boom yagi (m)	бум яги (м)
+cavo (dB)	кабель (дБ)
+potenza (W)	потужність (Вт)
+cifra di rumore (dB)	коефіцієнт шуму (дБ)
+Tutti i dettagli	Усі подробиці
+Calcola	Розрахувати
+Stop	Стоп
+Calcolo in corso…	Триває розрахунок…
+Calcolo completato.	Розрахунок завершено.
+Interrotto.	Перервано.
+Calcolo interrotto.	Розрахунок перервано.
+Errore: 	Помилка: 
+Calcolo non riuscito: 	Розрахунок не вдався: 
+Locatore della mia stazione non valido (4, 6, 8 o 10 caratteri).	Невірний власний локатор (4, 6, 8 або 10 символів).
+Locatore del corrispondente non valido (4, 6, 8 o 10 caratteri).	Невірний локатор кореспондента (4, 6, 8 або 10 символів).
+GFS: scarico i profili lungo il percorso…	GFS: завантаження профілів уздовж траси…
+Meteo approfondito: bassi strati e METAR…	Детальна погода: нижні шари та METAR…
+Previsione propria: corsa GFS {0:dd/MM HH} UTC, aggiornata alle {1:HH:mm} UTC	Власний прогноз: розрахунок GFS {0:dd/MM HH} UTC, оновлено о {1:HH:mm} UTC
+Previsione propria non riuscita: 	Власний прогноз не вдався: 
+Mappe Hepburn e F5LEN non lette: 	Карти Hepburn і F5LEN не прочитано: 
+Tropo {0} MHz · {1:dd/MM HH}:00 UTC	Tropo {0} MHz · {1:dd/MM HH}:00 UTC
+Mappe Hepburn e F5LEN: lettura in corso…	Карти Hepburn і F5LEN: читання…
+Previsione propria (GFS), guadagno in dB	Власний прогноз (GFS), підсилення в дБ
+Hepburn e F5LEN, indice 0–10	Hepburn і F5LEN, індекс 0–10
+Spot da 144 MHz in su (cluster): {0}	Споти від 144 МГц і вище (кластер): {0}
+Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore.	Тропо-підсилення, оцінене за вертикальними профілями GFS (пороги Біна і Даттона, хвилеводи за формулою Керра), як у власному прогнозі LIVETROPOVHF. Область близько 2000×3000 км навколо моєї станції; оновлюється сама при кожному новому розрахунку GFS. Нижче 7 дБ без кольору.
+Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su.	Індекси 0–10 тропо-карт W. R. Hepburn і F5LEN, прочитані з калібруваннями LIVETROPOVHF (середнє двох джерел). Забарвлено від 3 і вище.
+Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min.	Зв'язки всіх станцій від 144 МГц і вище з увімкнених кластерів (DM4X, DXMAPS, RBN), забарвлені за діапазонами; без метеорного розсіювання, EME, QO-100 і трас коротших за 30 км. Тривалість: обрана вгорі, не більше 60 хв.
+Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)	Локатор кореспондента (4, 6, 8 або 10 символів; при 8-10 символах земля береться з рельєфу 30 м)
+Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza	Довжина бума: підсилення як у яги DL6WU такої довжини
+Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	Розрахунок сигналу між моєю станцією та кореспондентом рушієм LIVETROPOVHF: вертикальні профілі GFS уздовж траси, рельєф Copernicus GLO-30, дифракція, тропосферне розсіювання, хвилеводи та шум. Першого разу завантажуються тайли рельєфу (по 15-30 МБ): це може тривати кілька хвилин. Прогнози — орієнтир, а не гарантія.

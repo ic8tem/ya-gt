@@ -452,3 +452,48 @@ Auto
 Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.
 Colore della banda sui fumetti
 Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.
+Call area dei prefissi
+Tropo VHF/UHF (LIVETROPOVHF)
+Previsione tropo propria (GFS)
+Mappe Hepburn e F5LEN
+Spot da 144 MHz in su (cluster)
+Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore.
+Ora
+Tropo
+Corrispondente
+Dalla stazione cliccata
+Fai clic su un fumetto della mappa, poi torna qui.
+Ora: quella della mappa tropo (cursore «Ora»)
+Io
+antenna dal suolo (m)
+boom yagi (m)
+cavo (dB)
+potenza (W)
+cifra di rumore (dB)
+Tutti i dettagli
+Calcola
+Stop
+Calcolo in corso…
+Calcolo completato.
+Interrotto.
+Calcolo interrotto.
+Errore: 
+Calcolo non riuscito: 
+Locatore della mia stazione non valido (4, 6, 8 o 10 caratteri).
+Locatore del corrispondente non valido (4, 6, 8 o 10 caratteri).
+GFS: scarico i profili lungo il percorso…
+Meteo approfondito: bassi strati e METAR…
+Previsione propria: corsa GFS {0:dd/MM HH} UTC, aggiornata alle {1:HH:mm} UTC
+Previsione propria non riuscita: 
+Mappe Hepburn e F5LEN non lette: 
+Tropo {0} MHz · {1:dd/MM HH}:00 UTC
+Mappe Hepburn e F5LEN: lettura in corso…
+Previsione propria (GFS), guadagno in dB
+Hepburn e F5LEN, indice 0–10
+Spot da 144 MHz in su (cluster): {0}
+Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore.
+Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su.
+Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min.
+Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)
+Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza
+Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.

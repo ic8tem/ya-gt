@@ -452,3 +452,48 @@ Auto	자동
 Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	자동: 필터가 UDP로 읽은 NBMODES(또는 WSJT-X, JTDX, MSHV)의 밴드를 따라갑니다. UDP 디코드가 켜져 있어야 합니다. 여러 프로그램이 열려 있으면 마지막으로 밴드를 바꾼 프로그램을 따라갑니다.
 Colore della banda sui fumetti	말풍선에 밴드 색 표시
 Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	모든 밴드를 표시할 때 색 점이 각 말풍선의 밴드를 알려 줍니다. 색은 아래 범례에 있습니다. SNR 색은 바뀌지 않습니다.
+Call area dei prefissi	프리픽스 콜 지역
+Tropo VHF/UHF (LIVETROPOVHF)	VHF/UHF tropo (LIVETROPOVHF)
+Previsione tropo propria (GFS)	자체 대류권 예보 (GFS)
+Mappe Hepburn e F5LEN	Hepburn 및 F5LEN 지도
+Spot da 144 MHz in su (cluster)	144 MHz 이상 스폿 (클러스터)
+Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore.	대류권 예보 시각: 지금부터 3일 후까지, 3시간 간격.
+Ora	시각
+Tropo	Tropo
+Corrispondente	상대국
+Dalla stazione cliccata	클릭한 국에서
+Fai clic su un fumetto della mappa, poi torna qui.	지도의 말풍선을 클릭한 다음 여기로 돌아오세요.
+Ora: quella della mappa tropo (cursore «Ora»)	시각: 대류권 지도의 시각 («시각» 슬라이더)
+Io	나
+antenna dal suolo (m)	안테나 지상고 (m)
+boom yagi (m)	야기 붐 (m)
+cavo (dB)	케이블 (dB)
+potenza (W)	출력 (W)
+cifra di rumore (dB)	잡음 지수 (dB)
+Tutti i dettagli	모든 세부 정보
+Calcola	계산
+Stop	중지
+Calcolo in corso…	계산 중…
+Calcolo completato.	계산이 완료되었습니다.
+Interrotto.	중단되었습니다.
+Calcolo interrotto.	계산이 중단되었습니다.
+Errore: 	오류: 
+Calcolo non riuscito: 	계산 실패: 
+Locatore della mia stazione non valido (4, 6, 8 o 10 caratteri).	내 로케이터가 잘못되었습니다 (4, 6, 8 또는 10자).
+Locatore del corrispondente non valido (4, 6, 8 o 10 caratteri).	상대국 로케이터가 잘못되었습니다 (4, 6, 8 또는 10자).
+GFS: scarico i profili lungo il percorso…	GFS: 경로를 따라 프로파일 다운로드 중…
+Meteo approfondito: bassi strati e METAR…	상세 기상: 하층과 METAR…
+Previsione propria: corsa GFS {0:dd/MM HH} UTC, aggiornata alle {1:HH:mm} UTC	자체 예보: GFS 실행 {0:dd/MM HH} UTC, {1:HH:mm} UTC 갱신
+Previsione propria non riuscita: 	자체 예보 실패: 
+Mappe Hepburn e F5LEN non lette: 	Hepburn 및 F5LEN 지도를 읽지 못함: 
+Tropo {0} MHz · {1:dd/MM HH}:00 UTC	Tropo {0} MHz · {1:dd/MM HH}:00 UTC
+Mappe Hepburn e F5LEN: lettura in corso…	Hepburn 및 F5LEN 지도: 읽는 중…
+Previsione propria (GFS), guadagno in dB	자체 예보 (GFS), 이득 dB
+Hepburn e F5LEN, indice 0–10	Hepburn 및 F5LEN, 지수 0–10
+Spot da 144 MHz in su (cluster): {0}	144 MHz 이상 스폿 (클러스터): {0}
+Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore.	GFS 연직 프로파일로 추정한 대류권 이득 (Bean과 Dutton 임계값, Kerr 공식의 덕트), LIVETROPOVHF 자체 예보와 같음. 내 국 주변 약 2000×3000 km 영역; 새 GFS 실행마다 자동 갱신. 7 dB 미만은 색 없음.
+Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su.	W. R. Hepburn과 F5LEN 대류권 지도의 0–10 지수, LIVETROPOVHF 보정으로 읽음 (두 출처의 평균). 3 이상 색칠.
+Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min.	켜진 클러스터 (DM4X, DXMAPS, RBN)에서 본 144 MHz 이상 모든 국의 교신, 밴드별 색; 유성 산란, EME, QO-100, 30 km 미만 경로 제외. 기간: 위에서 고른 값, 최대 60분.
+Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)	상대국 로케이터 (4, 6, 8 또는 10자; 8-10자이면 지면은 30 m 지형에서)
+Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza	붐 길이: 이득은 그 길이의 DL6WU 야기 이득
+Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	LIVETROPOVHF 엔진으로 내 국과 상대국 사이 신호 계산: 경로를 따른 GFS 연직 프로파일, Copernicus GLO-30 지형, 회절, 대류권 산란, 덕트, 잡음. 처음에는 지형 타일(각 15-30 MB)을 내려받아 몇 분 걸릴 수 있습니다. 예보는 참고일 뿐 보장이 아닙니다.

@@ -452,3 +452,48 @@ Auto	Sjálfv.
 Auto: il filtro segue la banda di NBMODES (o di WSJT-X, JTDX, MSHV), letta via UDP: le decodifiche UDP devono essere accese. Con più programmi aperti segue l'ultimo che cambia banda.	Sjálfvirkt: sían fylgir bandinu í NBMODES (eða WSJT-X, JTDX, MSHV) sem er lesið um UDP: kveikt þarf að vera á UDP-afkóðunum. Ef fleiri forrit eru opin fylgir hún því sem síðast skiptir um band.
 Colore della banda sui fumetti	Litur bands á bólunum
 Quando si vedono tutte le bande, un pallino colorato dice la banda di ogni fumetto; i colori sono nella legenda in basso. I colori dell'SNR non cambiano.	Þegar öll bönd eru sýnd segir litaður punktur til um band hverrar bólu; litirnir eru í skýringunum neðst. SNR-litirnir breytast ekki.
+Call area dei prefissi	Kallmerkjasvæði forskeyta
+Tropo VHF/UHF (LIVETROPOVHF)	VHF/UHF tropo (LIVETROPOVHF)
+Previsione tropo propria (GFS)	Eigin tropóspá (GFS)
+Mappe Hepburn e F5LEN	Hepburn- og F5LEN-kort
+Spot da 144 MHz in su (cluster)	Spottar frá 144 MHz (klasi)
+Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore.	Tími tróspár: frá núna og allt að 3 daga fram í tímann, í 3 klst. skrefum.
+Ora	Tími
+Tropo	Tropo
+Corrispondente	Mótstöð
+Dalla stazione cliccata	Frá stöðinni sem smellt var á
+Fai clic su un fumetto della mappa, poi torna qui.	Smelltu á blöðru á kortinu og komdu svo hingað aftur.
+Ora: quella della mappa tropo (cursore «Ora»)	Tími: tími tróspákortsins (sleðinn «Tími»)
+Io	Ég
+antenna dal suolo (m)	loftnet yfir jörðu (m)
+boom yagi (m)	yagi-bóma (m)
+cavo (dB)	kapall (dB)
+potenza (W)	afl (W)
+cifra di rumore (dB)	suðtala (dB)
+Tutti i dettagli	Öll smáatriði
+Calcola	Reikna
+Stop	Stöðva
+Calcolo in corso…	Reikna…
+Calcolo completato.	Útreikningi lokið.
+Interrotto.	Stöðvað.
+Calcolo interrotto.	Útreikningur stöðvaður.
+Errore: 	Villa: 
+Calcolo non riuscito: 	Útreikningur mistókst: 
+Locatore della mia stazione non valido (4, 6, 8 o 10 caratteri).	Eigin reitur ógildur (4, 6, 8 eða 10 stafir).
+Locatore del corrispondente non valido (4, 6, 8 o 10 caratteri).	Reitur mótstöðvar ógildur (4, 6, 8 eða 10 stafir).
+GFS: scarico i profili lungo il percorso…	GFS: sæki snið eftir leiðinni…
+Meteo approfondito: bassi strati e METAR…	Ítarlegt veður: neðri lög og METAR…
+Previsione propria: corsa GFS {0:dd/MM HH} UTC, aggiornata alle {1:HH:mm} UTC	Eigin spá: GFS-keyrsla {0:dd/MM HH} UTC, uppfærð kl. {1:HH:mm} UTC
+Previsione propria non riuscita: 	Eigin spá mistókst: 
+Mappe Hepburn e F5LEN non lette: 	Hepburn- og F5LEN-kort ekki lesin: 
+Tropo {0} MHz · {1:dd/MM HH}:00 UTC	Tropo {0} MHz · {1:dd/MM HH}:00 UTC
+Mappe Hepburn e F5LEN: lettura in corso…	Hepburn- og F5LEN-kort: les…
+Previsione propria (GFS), guadagno in dB	Eigin spá (GFS), ávinningur í dB
+Hepburn e F5LEN, indice 0–10	Hepburn og F5LEN, vísitala 0–10
+Spot da 144 MHz in su (cluster): {0}	Spottar frá 144 MHz (klasi): {0}
+Guadagno tropo stimato dai profili verticali GFS (soglie di Bean e Dutton, condotti con la formula di Kerr), come la previsione propria di LIVETROPOVHF. Zona di circa 2000×3000 km attorno alla mia stazione; si aggiorna da sola a ogni nuova corsa GFS. Sotto 7 dB nessun colore.	Tróp-ávinningur metinn út frá lóðréttum GFS-sniðum (þröskuldar Bean og Dutton, rásir með formúlu Kerrs), eins og eigin spá LIVETROPOVHF. Svæði um 2000×3000 km umhverfis stöðina mína; uppfærist sjálft við hverja nýja GFS-keyrslu. Enginn litur undir 7 dB.
+Indici 0–10 delle mappe tropo di W. R. Hepburn e F5LEN, letti con le tarature di LIVETROPOVHF (media delle due fonti). Colorato da 3 in su.	Vísitölur 0–10 úr tróspákortum W. R. Hepburn og F5LEN, lesnar með kvörðunum LIVETROPOVHF (meðaltal beggja heimilda). Litað frá 3.
+Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4X, DXMAPS, RBN), colorati per banda; esclusi meteor scatter, EME, QO-100 e percorsi sotto 30 km. Durata: quella scelta in alto, al massimo 60 min.	Sambönd allra stöðva frá 144 MHz sem sjást á virkum klösum (DM4X, DXMAPS, RBN), lituð eftir bandi; án loftsteinadreifingar, EME, QO-100 og leiða undir 30 km. Tímalengd: sú sem valin er efst, mest 60 mín.
+Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)	Reitur mótstöðvar (4, 6, 8 eða 10 stafir; með 8-10 stöfum kemur jörðin úr 30 m landlíkaninu)
+Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza	Bómulengd: ávinningurinn er sá sem DL6WU-yagi af þeirri lengd hefur
+Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	Útreikningur merkis milli stöðvarinnar minnar og mótstöðvar með vél LIVETROPOVHF: lóðrétt GFS-snið eftir leiðinni, Copernicus GLO-30-landlíkan, bognun, tróp-dreifing, rásir og suð. Í fyrsta sinn eru landreitirnir sóttir (15-30 MB hver): það getur tekið nokkrar mínútur. Spár eru vísbendingar, ekki tryggingar.
