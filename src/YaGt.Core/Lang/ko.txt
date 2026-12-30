@@ -497,3 +497,11 @@ Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4
 Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)	상대국 로케이터 (4, 6, 8 또는 10자; 8-10자이면 지면은 30 m 지형에서)
 Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza	붐 길이: 이득은 그 길이의 DL6WU 야기 이득
 Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	LIVETROPOVHF 엔진으로 내 국과 상대국 사이 신호 계산: 경로를 따른 GFS 연직 프로파일, Copernicus GLO-30 지형, 회절, 대류권 산란, 덕트, 잡음. 처음에는 지형 타일(각 15-30 MB)을 내려받아 몇 분 걸릴 수 있습니다. 예보는 참고일 뿐 보장이 아닙니다.
+previsione propria {0:0.0} dB	자체 예보 {0:0.0} dB
+Previsione propria lungo il percorso, prossime 72 ore (clic = ora della mappa)	경로를 따른 자체 예보, 향후 72시간 (클릭 = 지도 시각)
+Previsione propria alla mia stazione, prossime 72 ore (clic = ora della mappa)	내 국의 자체 예보, 향후 72시간 (클릭 = 지도 시각)
+Calcola la zona visibile	보이는 영역 계산
+Zona attorno a me	내 주변 영역
+Vista della zona	영역 보기
+Previsione propria: calcolo della zona visibile (al massimo 40° × 60°)…	자체 예보: 보이는 영역 계산 중 (최대 40° × 60°)…
+Clic sulla mappa: sceglie il corrispondente. Rotella: zoom; trascina: sposta. La previsione propria copre la zona attorno alla tua stazione o quella calcolata con «Calcola la zona visibile». Il calcolo del segnale usa il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	지도 클릭: 상대국 선택. 휠: 확대/축소, 끌기: 이동. 자체 예보는 내 국 주변 또는 «보이는 영역 계산»으로 계산한 영역을 덮습니다. LIVETROPOVHF 엔진으로 내 국과 상대국 사이 신호 계산: 경로를 따른 GFS 연직 프로파일, Copernicus GLO-30 지형, 회절, 대류권 산란, 덕트, 잡음. 처음에는 지형 타일(각 15-30 MB)을 내려받아 몇 분 걸릴 수 있습니다. 예보는 참고일 뿐 보장이 아닙니다.

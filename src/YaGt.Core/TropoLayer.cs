@@ -14,8 +14,15 @@ public sealed class TropoLayer
     public readonly TropoIndex Ext = new TropoIndex();
     public static readonly string[] Bands = { "144", "222", "432", "1296", "2320" };
     public static readonly double[] BandMHz = { 144.3, 222.1, 432.2, 1296.2, 2320.2 };
-    /// <summary>Ore avanti rispetto all'ora attuale (0…72, passi di 3).</summary>
+    /// <summary>Ore avanti rispetto all'ora attuale (0…72, passi di 3). Cambiarle con SetHours, così i cursori restano allineati.</summary>
     public int Hours;
+    public event Action HoursChanged;
+    public void SetHours(int h)
+    {
+        h = Math.Max(0, Math.Min(72, h / 3 * 3));
+        if (h == Hours) return;
+        Hours = h; HoursChanged?.Invoke(); Changed?.Invoke();
+    }
     public int BandIndex;
     public double FreqMHz => BandMHz[Math.Max(0, Math.Min(BandMHz.Length - 1, BandIndex))];
     public volatile bool ExtBusy;
@@ -40,6 +47,36 @@ public sealed class TropoLayer
         get { var n = DateTime.UtcNow; return new DateTime(n.Year, n.Month, n.Day, n.Hour, 0, 0, DateTimeKind.Utc).AddHours(Hours); }
     }
 
+    /// <summary>Zona scelta nella linguetta Tropo («Calcola la zona visibile»); null = quella attorno alla mia stazione.</summary>
+    public (double la1, double la2, double lo1, double lo2)? Area;
+
+    /// <summary>Calcola subito la previsione propria su una zona scelta (al massimo 40° × 60°, come LIVETROPOVHF).</summary>
+    public void UpdateArea(double la1, double la2, double lo1, double lo2)
+    {
+        la1 = Math.Max(-75, la1); la2 = Math.Min(75, la2);
+        double cla = (la1 + la2) / 2, clo = (lo1 + lo2) / 2;
+        double hla = Math.Min(20, (la2 - la1) / 2), hlo = Math.Min(30, (lo2 - lo1) / 2);
+        var b = (cla - hla, cla + hla, clo - hlo, clo + hlo);
+        Area = b;
+        Start(b);
+    }
+
+    /// <summary>Torna alla zona attorno alla mia stazione e la ricalcola subito.</summary>
+    public void ResetArea(LatLon home) { Area = null; Start(Box(home)); }
+
+    void Start((double la1, double la2, double lo1, double lo2) b)
+    {
+        if (Own.Busy) return;
+        _cts?.Cancel(); _cts = new CancellationTokenSource();
+        var ct = _cts.Token;
+        Task.Run(async () =>
+        {
+            try { await Own.UpdateAsync(_http, b.la1, b.la2, b.lo1, b.lo2, () => { Version++; Changed?.Invoke(); }, ct); }
+            catch (Exception ex) { Own.Status = L.T("Previsione propria non riuscita: ") + ex.Message; }
+            Version++; Changed?.Invoke();
+        });
+    }
+
     /// <summary>Zona della previsione propria attorno alla mia stazione (circa 2000 km in latitudine e 3000 in longitudine).</summary>
     public static (double la1, double la2, double lo1, double lo2) Box(LatLon home)
     {
@@ -62,7 +99,7 @@ public sealed class TropoLayer
     {
         if (own)
         {
-            var b = Box(home);
+            var b = Area ?? Box(home);
             if (!Own.Busy && Own.NeedsAutoUpdate(b.la1, b.la2, b.lo1, b.lo2))
             {
                 _cts?.Cancel(); _cts = new CancellationTokenSource();

@@ -20,6 +20,9 @@ public sealed class MapControl : Control
 
     /// <summary>Esito della richiesta di chiamata (doppio clic su un fumetto), da mostrare nella barra in basso.</summary>
     public event Action<string> CallRequested;
+    /// <summary>[Claude] Mappa della linguetta Tropo: clic su un punto (corrispondente) e sulla barra dell'andamento (ore).</summary>
+    public event Action<LatLon> PointClicked;
+    public event Action<int> TimelineClicked;
     readonly Avalonia.Threading.DispatcherTimer _blink;
 
     public MapControl()
@@ -53,7 +56,7 @@ public sealed class MapControl : Control
     public void ResetView()
     {
         Renderer.Proj.Width = Bounds.Width; Renderer.Proj.Height = Bounds.Height;
-        Renderer.Proj.Fit();
+        if (Renderer.TropoMap != null) Renderer.RequestTropoFit(); else Renderer.Proj.Fit();
         InvalidateVisual();
     }
 
@@ -98,6 +101,13 @@ public sealed class MapControl : Control
     void Select(double x, double y)
     {
         if (State == null) return;
+        if (Renderer.TropoMap != null)
+        {
+            var hrs = Renderer.TimelineHours(x, y);
+            if (hrs.HasValue) { TimelineClicked?.Invoke(hrs.Value); return; }
+            if (WorldAt(x, y, out var ll)) PointClicked?.Invoke(ll);
+            return;
+        }
         HitArea h = null;
         for (int i = Renderer.Hits.Count - 1; i >= 0; i--)
             if (Renderer.Hits[i].Pos.HasValue && Renderer.Hits[i].Contains(x, y)) { h = Renderer.Hits[i]; break; }
@@ -114,6 +124,17 @@ public sealed class MapControl : Control
         e.Pointer.Capture(null);
     }
 
+    bool WorldAt(double x, double y, out LatLon ll)
+    {
+        var p = Renderer.Proj;
+        p.ToWorld(x, y, out var wx, out var wy);
+        if (p.Kind == ProjKind.Mercator) wx = ((wx + 1) % 2 + 2) % 2 - 1;
+        ll = default;
+        if (!p.Inverse(wx, wy, out var lat, out var lon)) return false;
+        ll = new LatLon(lat, lon);
+        return true;
+    }
+
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
@@ -128,7 +149,9 @@ public sealed class MapControl : Control
         string text = "";
         for (int i = Renderer.Hits.Count - 1; i >= 0; i--)
             if (Renderer.Hits[i].Contains(pt.X, pt.Y)) { text = Renderer.Hits[i].Text; break; }
-        if (text == "" && State != null)
+        if (text == "" && State != null && Renderer.TropoMap != null && WorldAt(pt.X, pt.Y, out var tl))
+            text = Renderer.TropoPointText(State, tl.Lat, tl.Lon);
+        else if (text == "" && State != null)
         {
             var p = Renderer.Proj;
             p.ToWorld(pt.X, pt.Y, out var wx, out var wy);

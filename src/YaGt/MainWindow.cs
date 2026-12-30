@@ -63,9 +63,16 @@ public sealed class MainWindow : Window
         tabs.Items.Add(new TabItem { Header = L.T("Propagazione (sperimentale)"), FontSize = 13, Content = prop });
         _tropoView = new TropoView(st);
         tabs.Items.Add(new TabItem { Header = L.T("Tropo"), FontSize = 13, Content = _tropoView });
-        tabs.SelectionChanged += (_, _) => { prop.Active = tabs.SelectedIndex == 1; if (prop.Active) st.RequestProp(); };
+        tabs.SelectionChanged += (_, _) =>
+        {
+            prop.Active = tabs.SelectedIndex == 1; if (prop.Active) st.RequestProp();
+            st.TropoTabVisible = tabs.SelectedIndex == 2; if (st.TropoTabVisible) _tropoView?.Shown();
+        };
         _propView = prop;
         root.Children.Add(tabs);
+        // prove automatiche: linguetta da aprire all'avvio (YAGT_TAB=2 = Tropo)
+        if (int.TryParse(Environment.GetEnvironmentVariable("YAGT_TAB"), out var startTab) && startTab >= 0 && startTab < tabs.ItemCount)
+            Dispatcher.UIThread.Post(() => tabs.SelectedIndex = startTab, DispatcherPriority.Background);
         // grandezza dell'interfaccia (80-150%, Inter a 8 punti al 100%): tutta la finestra in scala, mappa compresa
         _scale = new LayoutTransformControl { LayoutTransform = new ScaleTransform(st.UiFactor, st.UiFactor), Child = root };
         Content = _scale;
@@ -269,7 +276,8 @@ public sealed class MainWindow : Window
         var hoursLbl = Ui.Label("+0 h", 11, false, Ui.Th.Muted);
         hoursLbl.Text = "+" + _st.Tropo.Hours + " h";
         ToolTip.SetTip(hours, L.T("Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore."));
-        hours.PropertyChanged += (_, e) => { if (e.Property == RangeBase.ValueProperty) { _st.Tropo.Hours = (int)hours.Value; hoursLbl.Text = "+" + _st.Tropo.Hours + " h"; Redraw(); } };
+        hours.PropertyChanged += (_, e) => { if (e.Property == RangeBase.ValueProperty) { _st.Tropo.SetHours((int)hours.Value); hoursLbl.Text = "+" + _st.Tropo.Hours + " h"; Redraw(); } };
+        _st.Tropo.HoursChanged += () => Dispatcher.UIThread.Post(() => { if ((int)hours.Value != _st.Tropo.Hours) hours.Value = _st.Tropo.Hours; hoursLbl.Text = "+" + _st.Tropo.Hours + " h"; Redraw(); });
         p.Children.Add(Indent(new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Label("Ora", 11, false, Ui.Th.Muted), hours, hoursLbl } }));
 
         p.Children.Add(Ui.Check("Quadrati (LoTW + log)", _st.LayerLotw, v => { _st.LayerLotw = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _st.Rebuild(); }, "Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)"));
@@ -300,7 +308,7 @@ public sealed class MainWindow : Window
         p.Children.Add(Ui.Check("Decodifiche UDP (WSJT-X/MSHV)", _st.UdpEnabled, v => { _st.UdpEnabled = v; _st.SaveSettings(); _st.ApplySources(); }, "Porta e inoltro UDP in Impostazioni"));
 
         p.Children.Add(Ui.Section("Tema"));
-        p.Children.Add(Ui.Combo(new[] { "Chiaro (YA-NEC)", "Notte" }, _st.ThemeKey == "notte" ? 1 : 0, i => { _st.ThemeKey = i == 1 ? "notte" : "chiaro"; _map.MapTheme = YaGt.Core.Theme.Get(_st.ThemeKey); _propView?.SetTheme(_map.MapTheme); Redraw(); }, 170));
+        p.Children.Add(Ui.Combo(new[] { "Chiaro (YA-NEC)", "Notte" }, _st.ThemeKey == "notte" ? 1 : 0, i => { _st.ThemeKey = i == 1 ? "notte" : "chiaro"; _map.MapTheme = YaGt.Core.Theme.Get(_st.ThemeKey); _propView?.SetTheme(_map.MapTheme); _tropoView?.SetTheme(_map.MapTheme); Redraw(); }, 170));
         return p;
     }
 

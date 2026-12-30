@@ -47,8 +47,23 @@ public sealed class MapPanel : Control
     public void ResetView()
     {
         Renderer.Proj.Width = ClientSize.Width; Renderer.Proj.Height = ClientSize.Height;
-        Renderer.Proj.Fit();
+        if (Renderer.TropoMap != null) Renderer.RequestTropoFit(); else Renderer.Proj.Fit();
         Invalidate();
+    }
+
+    /// <summary>[Claude] Mappa della linguetta Tropo: clic su un punto (corrispondente) e sulla barra dell'andamento (ore).</summary>
+    public event Action<LatLon> PointClicked;
+    public event Action<int> TimelineClicked;
+
+    bool WorldAt(double x, double y, out LatLon ll)
+    {
+        var p = Renderer.Proj;
+        p.ToWorld(x, y, out var wx, out var wy);
+        if (p.Kind == ProjKind.Mercator) wx = ((wx + 1) % 2 + 2) % 2 - 1;
+        ll = default;
+        if (!p.Inverse(wx, wy, out var lat, out var lon)) return false;
+        ll = new LatLon(lat, lon);
+        return true;
     }
 
     protected override void OnResize(EventArgs e)
@@ -87,7 +102,13 @@ public sealed class MapPanel : Control
     protected override void OnMouseUp(MouseEventArgs e)
     {
         base.OnMouseUp(e);
-        if (_drag && e.Button == MouseButtons.Left && Math.Abs(e.X - _down.X) < 4 && Math.Abs(e.Y - _down.Y) < 4 && State != null)
+        if (_drag && e.Button == MouseButtons.Left && Math.Abs(e.X - _down.X) < 4 && Math.Abs(e.Y - _down.Y) < 4 && State != null && Renderer.TropoMap != null)
+        {
+            var hrs = Renderer.TimelineHours(e.X, e.Y);
+            if (hrs.HasValue) TimelineClicked?.Invoke(hrs.Value);
+            else if (WorldAt(e.X, e.Y, out var ll)) PointClicked?.Invoke(ll);
+        }
+        else if (_drag && e.Button == MouseButtons.Left && Math.Abs(e.X - _down.X) < 4 && Math.Abs(e.Y - _down.Y) < 4 && State != null)
         {
             // clic senza trascinare: sul fumetto sceglie la stazione per la traiettoria SP/LP, fuori la toglie
             HitArea h = null;
@@ -112,7 +133,9 @@ public sealed class MapPanel : Control
         string text = ""; bool hit = false;
         for (int i = Renderer.Hits.Count - 1; i >= 0; i--)
             if (Renderer.Hits[i].Contains(e.X, e.Y)) { text = Renderer.Hits[i].Text; hit = true; break; }
-        if (!hit && State != null)
+        if (!hit && State != null && Renderer.TropoMap != null && WorldAt(e.X, e.Y, out var tl))
+            text = Renderer.TropoPointText(State, tl.Lat, tl.Lon);
+        else if (!hit && State != null)
         {
             var p = Renderer.Proj;
             p.ToWorld(e.X, e.Y, out var wx, out var wy);
@@ -248,7 +271,11 @@ public sealed class MainForm : Form
         _tropo = new TropoPage(st) { Dock = DockStyle.Fill };
         var tTropo = new TabPage("Tropo"); tTropo.Controls.Add(_tropo);
         tabs.TabPages.Add(tTropo);
-        tabs.SelectedIndexChanged += (_, _) => { _prop.Active = tabs.SelectedIndex == 1; if (_prop.Active) st.RequestProp(); };
+        tabs.SelectedIndexChanged += (_, _) =>
+        {
+            _prop.Active = tabs.SelectedIndex == 1; if (_prop.Active) st.RequestProp();
+            st.TropoTabVisible = tabs.SelectedIndex == 2; if (st.TropoTabVisible) _tropo?.Shown();
+        };
         Controls.Add(tabs);
         Controls.Add(left);
         Controls.Add(BuildToolbar());
@@ -407,7 +434,8 @@ public sealed class MainForm : Form
         var hrsBar = new TrackBar { Minimum = 0, Maximum = 24, TickFrequency = 1, Value = Math.Max(0, Math.Min(24, _st.Tropo.Hours / 3)), Width = 130, Height = 30, AutoSize = false };
         W.GuardWheel(hrsBar);
         _tips.SetToolTip(hrsBar, L.T("Ora della previsione tropo: da adesso fino a 3 giorni avanti, a passi di 3 ore."));
-        hrsBar.ValueChanged += (_, _) => { _st.Tropo.Hours = hrsBar.Value * 3; hrsLbl.Text = "+" + _st.Tropo.Hours + " h"; Redraw(); };
+        hrsBar.ValueChanged += (_, _) => { _st.Tropo.SetHours(hrsBar.Value * 3); hrsLbl.Text = "+" + _st.Tropo.Hours + " h"; Redraw(); };
+        _st.Tropo.HoursChanged += () => { try { BeginInvoke((Action)(() => { if (hrsBar.Value != _st.Tropo.Hours / 3) hrsBar.Value = _st.Tropo.Hours / 3; hrsLbl.Text = "+" + _st.Tropo.Hours + " h"; Redraw(); })); } catch { } };
         hrs.Controls.Add(W.Label("Ora")); hrs.Controls.Add(hrsBar); hrs.Controls.Add(hrsLbl);
         p.Controls.Add(Ind(hrs));
         p.Controls.Add(W.Check("Quadrati (LoTW + log)", _st.LayerLotw, v => { _st.LayerLotw = v; _st.SaveSettings(); if (v) _st.RefreshNow(); else _st.Rebuild(); }, _tips, "Arancio = lavorato, verde = LoTW, blu = QSL, grigio = confermato su tutte le bande 80-10 m (esclusi i 60 m)"));
@@ -431,7 +459,7 @@ public sealed class MainForm : Form
         p.Controls.Add(Ind(W.Check("Rete skimmer", _st.Cl2Skimmer, v => _st.SetSkimmer(v))));
         p.Controls.Add(W.Check("Decodifiche UDP (WSJT-X/MSHV)", _st.UdpEnabled, v => { _st.UdpEnabled = v; _st.SaveSettings(); _st.ApplySources(); }));
         p.Controls.Add(Sec("Tema"));
-        p.Controls.Add(W.Combo(new[] { "Chiaro (YA-NEC)", "Notte" }, _st.ThemeKey == "notte" ? 1 : 0, i => { _st.ThemeKey = i == 1 ? "notte" : "chiaro"; _map.Theme = Theme.Get(_st.ThemeKey); _prop?.SetTheme(_map.Theme); Redraw(); }, 170));
+        p.Controls.Add(W.Combo(new[] { "Chiaro (YA-NEC)", "Notte" }, _st.ThemeKey == "notte" ? 1 : 0, i => { _st.ThemeKey = i == 1 ? "notte" : "chiaro"; _map.Theme = Theme.Get(_st.ThemeKey); _prop?.SetTheme(_map.Theme); _tropo?.SetTheme(_map.Theme); Redraw(); }, 170));
     }
 
     TrackBar Track(int value, Action<int> changed)

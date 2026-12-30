@@ -103,6 +103,7 @@ public sealed class MapRenderer
 
     public void Render(ICanvas g, AppState st, Theme th, double width, double height)
     {
+        if (TropoMap != null) { RenderTropoMap(g, st, th, width, height); return; }
         Hits.Clear();
         Blinking = false;
         Proj.Width = width; Proj.Height = height;
@@ -141,7 +142,7 @@ public sealed class MapRenderer
         if (st.LayerGreyline || st.LayerAurora && st.Aurora.Valid || st.LayerCoverage && st.Coverage != null) DrawRaster(g, st, th, f.Utc);
 
         // --- 2b. tropo VHF/UHF (LIVETROPOVHF)
-        if (st.LayerTropoExt || st.LayerTropoOwn) DrawTropo(g, st, offs);
+        if (st.LayerTropoExt || st.LayerTropoOwn) DrawTropo(g, st, offs, st.LayerTropoOwn, st.LayerTropoExt);
 
         // --- 3. KC2G
         if (st.LayerKc2g) DrawKc2g(g, st, th, offs);
@@ -202,11 +203,176 @@ public sealed class MapRenderer
 
         if (st.LayerTropoSpots) DrawTropoSpots(g, st, th, offs);
         DrawLegend(g, st, th, width, height);
-        if (st.LayerTropoOwn || st.LayerTropoExt || st.LayerTropoSpots) DrawTropoLegend(g, st, th, width, height);
+        if (st.LayerTropoOwn || st.LayerTropoExt || st.LayerTropoSpots) DrawTropoLegend(g, st, th, width, height, st.LayerTropoOwn, st.LayerTropoExt, st.LayerTropoSpots, 0);
         if (st.LayerStats) DrawStats(g, st, f, width);
     }
 
     // ------------------------------------------------------------------ [Claude] strati tropo da LIVETROPOVHF (idea di IC8FAX)
+
+    /// <summary>Mappa della linguetta Tropo, come la linguetta Previsioni di LIVETROPOVHF: solo la previsione tropo, il percorso
+    /// verso il corrispondente e l'andamento della previsione lungo il percorso nelle prossime ore.</summary>
+    public sealed class TropoMapOptions
+    {
+        public bool Own = true, Ext, Spots = true, Grid = true;
+        public LatLon? Rx;
+        public string RxLabel = "";
+    }
+    public TropoMapOptions TropoMap;
+    bool _tropoFit = true;
+    public void RequestTropoFit() => _tropoFit = true;
+    readonly List<(double x0, double x1, double y0, double y1, int hours)> _timeline = new List<(double, double, double, double, int)>();
+    public const double TimelineH = 46;
+
+    /// <summary>Ore di scostamento della barra dell'andamento sotto il punto (null fuori dalla barra).</summary>
+    public int? TimelineHours(double x, double y)
+    {
+        foreach (var t in _timeline) if (x >= t.x0 && x < t.x1 && y >= t.y0 && y <= t.y1) return t.hours;
+        return null;
+    }
+
+    /// <summary>Riquadro della vista sulla zona (latitudini e longitudini) in Mercatore.</summary>
+    public void FitBox(double la1, double la2, double lo1, double lo2, double bottom = 0)
+    {
+        if (!Proj.Forward(la1, lo1, out var x0, out var y0) || !Proj.Forward(la2, lo2, out var x1, out var y1)) { Proj.Fit(); return; }
+        double dx = Math.Abs(x1 - x0), dy = Math.Abs(y1 - y0);
+        double h = Math.Max(50, Proj.Height - bottom);
+        Proj.Scale = Math.Min(Proj.Width / Math.Max(1e-6, dx), h / Math.Max(1e-6, dy)) * 0.95;
+        Proj.ViewCx = (x0 + x1) / 2; Proj.ViewCy = (y0 + y1) / 2 + bottom / 2 / Proj.Scale;
+        Proj.Clamp();
+    }
+
+    /// <summary>Testo del punto sotto il mouse nella mappa tropo: locatore, distanza e valori della previsione.</summary>
+    public string TropoPointText(AppState st, double lat, double lon)
+    {
+        var ll = new LatLon(lat, lon); var tr = st.Tropo; var t = tr.Time;
+        var txt = $"{Locator.FromLatLon(lat, lon)}  ·  {Geo.DistKm(st.Home, ll):N0} km, az {Geo.Azimuth(st.Home, ll):0}°";
+        double db = tr.GainDb(lat, lon, t);
+        if (!double.IsNaN(db)) txt += "  ·  " + L.F("previsione propria {0:0.0} dB", db);
+        double ix = tr.Ext.HasData ? tr.ExtIndex(lat, lon, t) : double.NaN;
+        if (!double.IsNaN(ix)) txt += "  ·  " + L.F("Hepburn/F5LEN {0:0.0}", ix);
+        return txt;
+    }
+
+    static LatLon GcPoint(LatLon a, LatLon b, double f) => f <= 0 ? a : Geo.Destination(a, Geo.Azimuth(a, b), Geo.DistKm(a, b) * f);
+
+    void RenderTropoMap(ICanvas g, AppState st, Theme th, double width, double height)
+    {
+        Hits.Clear(); _timeline.Clear();
+        Blinking = false;
+        var o = TropoMap; var tr = st.Tropo;
+        Proj.Width = width; Proj.Height = height;
+        if (Proj.Kind != ProjKind.Mercator || Proj.Home.Lat != st.Home.Lat || Proj.Home.Lon != st.Home.Lon)
+        {
+            Proj.Kind = ProjKind.Mercator; Proj.SetHome(st.Home); _tropoFit = true;
+        }
+        if (_tropoFit && width > 50 && height > 50)
+        {
+            var b = tr.Area ?? TropoLayer.Box(st.Home);
+            FitBox(b.la1, b.la2, b.lo1, b.lo2, TimelineH);
+            _tropoFit = false;
+        }
+        EnsureGeometry();
+        var offs = Proj.WorldCopies().ToList();
+        g.FillRect(0, 0, width, height, th.MapSea);
+        foreach (var off in offs)
+            foreach (var l in _land)
+                if (Visible(l.x0, l.y0, l.x1, l.y1, off)) g.FillPolygon(Proj.ToScreen(l.ring, off), th.MapLand);
+        DrawTropo(g, st, offs, o.Own, o.Ext);
+        foreach (var off in offs)
+        {
+            foreach (var l in _borders)
+                if (Visible(l.x0, l.y0, l.x1, l.y1, off)) g.DrawPolyline(Proj.ToScreen(l.line, off), th.MapBorder, 0.8);
+            foreach (var l in _coast)
+                if (Visible(l.x0, l.y0, l.x1, l.y1, off)) g.DrawPolyline(Proj.ToScreen(l.line, off), th.MapCoast, 0.9);
+        }
+        if (o.Grid) DrawGrid(g, th, offs);
+        if (o.Spots) DrawTropoSpots(g, st, th, offs);
+
+        // percorso verso il corrispondente (cerchio massimo), con il nome e la distanza
+        if (o.Rx.HasValue)
+        {
+            var rx = o.Rx.Value;
+            var pts = new List<LatLon>();
+            for (int i = 0; i <= 64; i++) pts.Add(GcPoint(st.Home, rx, i / 64.0));
+            foreach (var seg in Proj.ProjectLine(pts))
+                foreach (var off in offs)
+                {
+                    var sc = Proj.ToScreen(seg, off);
+                    g.DrawPolyline(sc, 0xFFFFFFFF, 4.5);
+                    g.DrawPolyline(sc, th.Accent, 2.5);
+                }
+            if (Proj.Forward(rx.Lat, rx.Lon, out var rxw, out var ryw))
+                foreach (var off in offs)
+                {
+                    var p = Proj.ToScreen(rxw + off, ryw);
+                    if (p.X < -20 || p.X > width + 20) continue;
+                    g.FillEllipse(p.X, p.Y, 6.5, 6.5, 0xFFFFFFFF);
+                    g.FillEllipse(p.X, p.Y, 5, 5, th.Accent);
+                    g.StrokeEllipse(p.X, p.Y, 6.5, 6.5, 0xFF000000, 1);
+                    var lbl = (o.RxLabel.Length > 0 ? o.RxLabel + " · " : "") + L.F("{0:N0} km", Geo.DistKm(st.Home, rx));
+                    var sz = g.MeasureText(lbl, 11, true);
+                    g.FillRoundRect(p.X + 9, p.Y - sz.Y / 2 - 2, sz.X + 8, sz.Y + 4, 3, 0xE6FFFFFF);
+                    g.DrawText(lbl, p.X + 13, p.Y - sz.Y / 2, 11, 0xFF111827, true);
+                }
+        }
+
+        // stazione
+        foreach (var off in offs)
+        {
+            Proj.Forward(st.Home.Lat, st.Home.Lon, out var hx, out var hy);
+            var h = Proj.ToScreen(hx + off, hy);
+            if (h.X < -20 || h.X > width + 20) continue;
+            g.FillEllipse(h.X, h.Y, 6.5, 6.5, 0xFFFFFFFF);
+            g.FillEllipse(h.X, h.Y, 5, 5, th.Home);
+            g.StrokeEllipse(h.X, h.Y, 6.5, 6.5, 0xFF000000, 1);
+            var lbl = st.MyCall + " " + st.MyLoc;
+            var sz = g.MeasureText(lbl, 11, true);
+            g.FillRoundRect(h.X + 9, h.Y - sz.Y / 2 - 2, sz.X + 8, sz.Y + 4, 3, 0xE6FFFFFF);
+            g.DrawText(lbl, h.X + 13, h.Y - sz.Y / 2, 11, 0xFF111827, true);
+        }
+
+        DrawTimeline(g, st, th, width, height);
+        DrawTropoLegend(g, st, th, width, height, o.Own, o.Ext, o.Spots, TimelineH);
+    }
+
+    /// <summary>
+    /// Andamento della previsione propria nelle prossime 72 ore: guadagno medio lungo il percorso verso il corrispondente
+    /// (o nel punto della mia stazione se manca), una casella ogni 3 ore; clic su una casella = ora della mappa.
+    /// </summary>
+    void DrawTimeline(ICanvas g, AppState st, Theme th, double width, double height)
+    {
+        var tr = st.Tropo;
+        double y0 = height - TimelineH;
+        g.FillRect(0, y0, width, TimelineH, Theme.WithAlpha(th.Panel, 240));
+        g.DrawLine(0, y0, width, y0, th.Line, 1);
+        var rx = TropoMap.Rx;
+        string title = rx.HasValue ? L.T("Previsione propria lungo il percorso, prossime 72 ore (clic = ora della mappa)") : L.T("Previsione propria alla mia stazione, prossime 72 ore (clic = ora della mappa)");
+        g.DrawText(title, 8, y0 + 3, 10, th.Muted);
+        if (!tr.Own.HasData) { g.DrawText(tr.Own.Status, 8, y0 + 20, 10, th.Muted); return; }
+        var n = DateTime.UtcNow; var now = new DateTime(n.Year, n.Month, n.Day, n.Hour, 0, 0, DateTimeKind.Utc);
+        int count = 25;
+        double x = 8, w = (width - 16) / count, yy = y0 + 17, hh = TimelineH - 21;
+        var pts = new List<LatLon>();
+        if (rx.HasValue) for (int i = 1; i < 12; i++) pts.Add(GcPoint(st.Home, rx.Value, i / 12.0));
+        else pts.Add(st.Home);
+        for (int k = 0; k < count; k++)
+        {
+            int hours = k * 3;
+            var t = now.AddHours(hours);
+            double sum = 0; int nn = 0;
+            foreach (var p in pts) { double v = tr.GainDb(p.Lat, p.Lon, t); if (!double.IsNaN(v)) { sum += v; nn++; } }
+            double db = nn > 0 ? sum / nn : double.NaN;
+            uint col = double.IsNaN(db) ? 0xFFDDDDDD : TropoLayer.GainColor(db) ?? 0xFFEFF2F5;
+            g.FillRect(x + 1, yy, w - 2, hh, col);
+            if (hours == tr.Hours) g.StrokeRoundRect(x, yy - 1, w, hh + 2, 2, 0xFF111827, 2);
+            string lbl = t.Hour == 0 ? t.ToString("dd/MM", System.Globalization.CultureInfo.InvariantCulture) : t.ToString("HH", System.Globalization.CultureInfo.InvariantCulture);
+            g.DrawText(lbl, x + 3, yy + 1, 9, 0xFF333333, t.Hour == 0);
+            if (!double.IsNaN(db) && w > 34) g.DrawText(db.ToString("0", System.Globalization.CultureInfo.CurrentCulture), x + 3, yy + hh - 13, 9, 0xFF111111, true);
+            _timeline.Add((x, x + w, yy, yy + hh, hours));
+            Hits.Add(new HitArea { X = x, Y = yy, W = w, H = hh, Text = $"{t:dd/MM HH}:00 UTC · " + (double.IsNaN(db) ? "—" : L.F("{0:0.0} dB", db)) });
+            x += w;
+        }
+    }
 
     P2[] CellPoly(double la, double lo, double step, double off)
     {
@@ -231,14 +397,14 @@ public sealed class MapRenderer
         return !(x1 < 0 || x0 > Proj.Width || y1 < 0 || y0 > Proj.Height);
     }
 
-    void DrawTropo(ICanvas g, AppState st, List<double> offs)
+    void DrawTropo(ICanvas g, AppState st, List<double> offs, bool showOwn, bool showExt)
     {
         var tr = st.Tropo; var t = tr.Time;
         int a = (int)(255 * st.TropoAlpha / 100.0);
-        if (st.LayerTropoExt && tr.Ext.HasData && Locator.TryToLatLon(st.MyLoc, out var home))
+        if (showExt && tr.Ext.HasData && Locator.TryToLatLon(st.MyLoc, out var home))
         {
             // Hepburn e F5LEN: indice 0…10, colorato da 3 in su, a caselle di mezzo grado
-            var b = TropoLayer.Box(home);
+            var b = tr.Area ?? TropoLayer.Box(home);
             double step = 0.5;
             for (double la = Math.Floor((b.la1 - 8) / step) * step; la < b.la2 + 8; la += step)
                 for (double lo = Math.Floor((b.lo1 - 12) / step) * step; lo < b.lo2 + 12; lo += step)
@@ -250,7 +416,7 @@ public sealed class MapRenderer
                     foreach (var off in offs) { var p = CellPoly(la, lo, step, off); if (OnScreen(p)) g.FillPolygon(p, col); }
                 }
         }
-        if (st.LayerTropoOwn && tr.Own.HasData)
+        if (showOwn && tr.Own.HasData)
         {
             var o = tr.Own;
             double step = Math.Max(0.25, o.Step);
@@ -298,19 +464,18 @@ public sealed class MapRenderer
         }
     }
 
-    void DrawTropoLegend(ICanvas g, AppState st, Theme th, double width, double height)
+    void DrawTropoLegend(ICanvas g, AppState st, Theme th, double width, double height, bool own, bool ext, bool sp, double bottom)
     {
         var tr = st.Tropo;
         var lines = new List<string>();
         string head = L.F("Tropo {0} MHz · {1:dd/MM HH}:00 UTC", TropoLayer.Bands[tr.BandIndex], tr.Time);
         double w = Math.Max(230, g.MeasureText(head, 11, true).X + 16), h = 22;
-        bool own = st.LayerTropoOwn, ext = st.LayerTropoExt, sp = st.LayerTropoSpots;
         if (own) h += 30;
         if (ext) h += 30;
         if (sp) h += 16;
         string busy = tr.Own.Busy ? tr.Own.Status : tr.ExtBusy ? L.T("Mappe Hepburn e F5LEN: lettura in corso…") : own && !tr.Own.HasData ? tr.Own.Status : ext && !tr.Ext.HasData ? tr.Ext.Status : "";
         if (busy.Length > 0) { h += 16; w = Math.Max(w, Math.Min(420, g.MeasureText(busy, 10).X + 16)); }
-        double x = width - w - 10, y = height - h - 10;
+        double x = width - w - 10, y = height - h - 10 - bottom;
         g.FillRoundRect(x, y, w, h, 6, Theme.WithAlpha(th.Panel, 235));
         g.StrokeRoundRect(x, y, w, h, 6, th.Line, 1);
         g.DrawText(head, x + 8, y + 5, 11, th.Text, true);

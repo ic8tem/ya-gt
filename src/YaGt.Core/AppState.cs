@@ -99,9 +99,10 @@ public sealed class AppState
     /// <summary>[Claude] Strati tropo: scarica previsione e mappe quando servono (chiamata ogni secondo dalla finestra).</summary>
     public void TickTropo()
     {
-        if (!LayerTropoOwn && !LayerTropoExt) return;
+        bool own = LayerTropoOwn || TropoTabVisible && TropoTabOwn, ext = LayerTropoExt || TropoTabVisible && TropoTabExt;
+        if (!own && !ext) return;
         if (!Locator.TryToLatLon(MyLoc, out var home)) return;
-        Tropo.Tick(home, LayerTropoOwn, LayerTropoExt);
+        Tropo.Tick(home, own, ext);
     }
 
     public void RequestCoverage()
@@ -250,6 +251,8 @@ public sealed class AppState
     public bool LayerStats, LayerGrid, LayerGreyline, LayerKc2g, LayerAurora, LayerHeardMe, LayerIHeard, LayerDecodes, LayerLotw, LayerQLog, LayerPaths, LayerCallArea;
     // [Claude] strati tropo da LIVETROPOVHF (idea di IC8FAX)
     public bool LayerTropoOwn, LayerTropoExt, LayerTropoSpots;
+    /// <summary>Livelli della mappa della linguetta Tropo (indipendenti dalla mappa principale) e linguetta in vista.</summary>
+    public bool TropoTabOwn = true, TropoTabExt, TropoTabSpots = true, TropoTabGrid = true, TropoTabVisible;
     public int TropoAlpha = 70;
     public readonly TropoLayer Tropo = new TropoLayer();
     public string Kc2gMetric = "mufd";
@@ -367,6 +370,8 @@ public sealed class AppState
         LayerCallArea = S.GetBool("layer_callarea", false);
         LayerTropoOwn = S.GetBool("layer_tropo_own", false); LayerTropoExt = S.GetBool("layer_tropo_ext", false); LayerTropoSpots = S.GetBool("layer_tropo_spots", false);
         TropoAlpha = Math.Max(10, Math.Min(100, S.GetInt("tropo_alpha", 70)));
+        TropoTabOwn = S.GetBool("tropo_tab_own", true); TropoTabExt = S.GetBool("tropo_tab_ext", false);
+        TropoTabSpots = S.GetBool("tropo_tab_spots", true); TropoTabGrid = S.GetBool("tropo_tab_grid", true);
         Tropo.BandIndex = Math.Max(0, Array.IndexOf(TropoLayer.Bands, S.Get("tropo_band", "144")));
         LayerGreyline = S.GetBool("layer_greyline", true);
         LayerKc2g = S.GetBool("layer_kc2g", false);
@@ -434,7 +439,8 @@ public sealed class AppState
         S.Set("call", MyCall); S.Set("loc", MyLoc);
         S.SetBool("layer_grid", LayerGrid); S.SetBool("layer_callarea", LayerCallArea);
         S.SetBool("layer_tropo_own", LayerTropoOwn); S.SetBool("layer_tropo_ext", LayerTropoExt); S.SetBool("layer_tropo_spots", LayerTropoSpots);
-        S.SetInt("tropo_alpha", TropoAlpha); S.Set("tropo_band", TropoLayer.Bands[Tropo.BandIndex]); S.SetBool("layer_greyline", LayerGreyline); S.SetBool("layer_kc2g", LayerKc2g);
+        S.SetInt("tropo_alpha", TropoAlpha);
+        S.SetBool("tropo_tab_own", TropoTabOwn); S.SetBool("tropo_tab_ext", TropoTabExt); S.SetBool("tropo_tab_spots", TropoTabSpots); S.SetBool("tropo_tab_grid", TropoTabGrid); S.Set("tropo_band", TropoLayer.Bands[Tropo.BandIndex]); S.SetBool("layer_greyline", LayerGreyline); S.SetBool("layer_kc2g", LayerKc2g);
         S.SetBool("layer_aurora", LayerAurora); S.SetBool("layer_coverage", LayerCoverage); S.SetInt("coverage_alpha", CoverageAlpha); S.SetBool("layer_heardme", LayerHeardMe); S.SetBool("layer_iheard", LayerIHeard);
         S.SetBool("layer_decodes", LayerDecodes); S.SetBool("layer_lotw", LayerLotw); S.SetBool("layer_qlog", LayerQLog); S.SetBool("layer_paths", LayerPaths); S.SetBool("click_paths", ClickPaths);
         S.Set("kc2g_metric", Kc2gMetric); S.SetInt("kc2g_alpha", Kc2gAlpha); S.SetInt("aurora_alpha", AuroraAlpha);
@@ -537,7 +543,7 @@ public sealed class AppState
     {
         try
         {
-            if (LayerTropoSpots)
+            if (LayerTropoSpots || TropoTabSpots)
             {
                 var a = ClusterParser.Parse(line, src, MyCall, DateTime.UtcNow, true);
                 if (a != null && a.FreqKHz >= 143040) Tropo.AddVhf(a, (c, g) => Resolve(c, g, out var p, out var ap, out _) && !ap ? (true, p) : (false, default(LatLon)));

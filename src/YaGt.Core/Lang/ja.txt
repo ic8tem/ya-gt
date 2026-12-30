@@ -497,3 +497,11 @@ Collegamenti di tutte le stazioni da 144 MHz in su visti nei cluster accesi (DM4
 Locatore del corrispondente (4, 6, 8 o 10 caratteri; con 8-10 caratteri il suolo viene dal terreno a 30 m)	相手局のロケーター (4、6、8、10 文字。8-10 文字なら地面は 30 m 地形から)
 Lunghezza del boom: il guadagno è quello delle yagi DL6WU di quella lunghezza	ブーム長: 利得はその長さの DL6WU 八木と同じ
 Calcolo del segnale tra la mia stazione e il corrispondente con il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	LIVETROPOVHF のエンジンで自局と相手局の間の信号を計算: 経路沿いの GFS 鉛直プロファイル、Copernicus GLO-30 地形、回折、対流圏散乱、ダクト、雑音。初回は地形タイル (各 15-30 MB) をダウンロードするため数分かかることがあります。予報は目安であり、保証ではありません。
+previsione propria {0:0.0} dB	独自予報 {0:0.0} dB
+Previsione propria lungo il percorso, prossime 72 ore (clic = ora della mappa)	経路沿いの独自予報、今後 72 時間 (クリック = マップの時刻)
+Previsione propria alla mia stazione, prossime 72 ore (clic = ora della mappa)	自局での独自予報、今後 72 時間 (クリック = マップの時刻)
+Calcola la zona visibile	表示範囲を計算
+Zona attorno a me	自局周辺
+Vista della zona	範囲を表示
+Previsione propria: calcolo della zona visibile (al massimo 40° × 60°)…	独自予報: 表示範囲を計算中 (最大 40° × 60°)…
+Clic sulla mappa: sceglie il corrispondente. Rotella: zoom; trascina: sposta. La previsione propria copre la zona attorno alla tua stazione o quella calcolata con «Calcola la zona visibile». Il calcolo del segnale usa il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	マップをクリック: 相手局を選択。ホイール: ズーム、ドラッグ: 移動。独自予報は自局周辺、または「表示範囲を計算」で計算した範囲をカバーします。LIVETROPOVHF のエンジンで自局と相手局の間の信号を計算: 経路沿いの GFS 鉛直プロファイル、Copernicus GLO-30 地形、回折、対流圏散乱、ダクト、雑音。初回は地形タイル (各 15-30 MB) をダウンロードするため数分かかることがあります。予報は目安であり、保証ではありません。
