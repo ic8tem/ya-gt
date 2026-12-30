@@ -505,3 +505,4 @@ Zona attorno a me	我周围的区域
 Vista della zona	区域视图
 Previsione propria: calcolo della zona visibile (al massimo 40° × 60°)…	自有预报：正在计算可见区域（最大 40° × 60°）…
 Clic sulla mappa: sceglie il corrispondente. Rotella: zoom; trascina: sposta. La previsione propria copre la zona attorno alla tua stazione o quella calcolata con «Calcola la zona visibile». Il calcolo del segnale usa il motore di LIVETROPOVHF: profili verticali GFS lungo il percorso, terreno Copernicus GLO-30, diffrazione, troposcatter, condotti e rumore. La prima volta si scaricano i riquadri del terreno (15-30 MB l'uno): può volerci qualche minuto. Le previsioni sono indicazioni, non garanzie.	点击地图：选择对方电台。滚轮：缩放；拖动：平移。自有预报覆盖本台周围的区域，或用“计算可见区域”算出的区域。用 LIVETROPOVHF 的引擎计算本台与对方电台之间的信号：沿路径的 GFS 垂直廓线、Copernicus GLO-30 地形、绕射、对流层散射、波导和噪声。首次会下载地形图块（每块 15-30 MB），可能需要几分钟。预报仅供参考，不作保证。
+Previsione propria (GFS)	自有预报 (GFS)

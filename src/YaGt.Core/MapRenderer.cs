@@ -419,7 +419,8 @@ public sealed class MapRenderer
         if (showOwn && tr.Own.HasData)
         {
             var o = tr.Own;
-            double step = Math.Max(0.25, o.Step);
+            // caselle di mezzo grado anche se la griglia è più larga: Index interpola tra i punti, come le sfumature di LIVETROPOVHF
+            double step = o.Step <= 0.5 ? Math.Max(0.25, o.Step) : 0.5;
             for (double la = o.LatMin; la < o.LatMax; la += step)
                 for (double lo = o.LonMin; lo < o.LonMax; lo += step)
                 {
