@@ -1,0 +1,3 @@
+Dati
+YA-GT.app
+YA-GT.ini

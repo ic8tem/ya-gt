@@ -1,0 +1,367 @@
+Error compiling MSL shader: #include <metal_stdlib>
+#include <simd/simd.h>
+using namespace metal;
+struct Inputs {
+    float2 position  [[attribute(0)]];
+    float4 color  [[attribute(1)]];
+};
+struct Outputs {
+    float4 sk_Position [[position]];
+    float4 vcolor_Stage0  [[user(locn0)]];
+    float sk_PointSize [[point_size]];
+};
+struct uniformBuffer {
+    float4 sk_RTAdjust;
+};
+struct Globals {
+    constant uniformBuffer* _anonInterface0;
+};
+
+
+vertex Outputs vertexMain(Inputs _in [[stage_in]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], uint sk_VertexID [[vertex_id]], uint sk_InstanceID [[instance_id]]) {
+    Globals globalStruct{&_anonInterface0};
+    thread Globals* _globals = &globalStruct;
+    (void)_globals;
+    Outputs _outputStruct;
+    thread Outputs* _out = &_outputStruct;
+    _out->vcolor_Stage0 = _in.color;
+    _out->sk_Position = float4(_in.position.x, _in.position.y, 0.0, 1.0);
+    _out->sk_Position = float4(_out->sk_Position.xy * _globals->_anonInterface0->sk_RTAdjust.xz + _out->sk_Position.ww * _globals->_anonInterface0->sk_RTAdjust.yw, 0.0, _out->sk_Position.w);
+    _out->sk_Position.y = -_out->sk_Position.y;
+    return *_out;
+}
+
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 300 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 300 ms}
+Error compiling MSL shader: #include <metal_stdlib>
+#include <simd/simd.h>
+using namespace metal;
+struct Inputs {
+    float vcoverage_Stage0  [[user(locn0)]];
+    float2 vLocalCoord_Stage0  [[user(locn1)]];
+};
+struct Outputs {
+    float4 sk_FragColor [[color(0)]];
+};
+struct uniformBuffer {
+    float4 sk_RTAdjust;
+    float4x4 ucoefficients_Stage1_c0_c0_c0_c0;
+    float3x3 umatrix_Stage1_c0_c0_c0_c0_c0;
+};
+struct Globals {
+    constant uniformBuffer* _anonInterface0;
+    texture2d<float> uTextureSampler_0_Stage1;
+    sampler uTextureSampler_0_Stage1Smplr;
+};
+
+
+fragment Outputs fragmentMain(Inputs _in [[stage_in]], texture2d<float> uTextureSampler_0_Stage1[[texture(0)]], sampler uTextureSampler_0_Stage1Smplr[[sampler(0)]], constant uniformBuffer& _anonInterface0 [[buffer(0)]], bool _frontFacing [[front_facing]], float4 _fragCoord [[position]]) {
+    Globals globalStruct{&_anonInterface0, uTextureSampler_0_Stage1, uTextureSampler_0_Stage1Smplr};
+    thread Globals* _globals = &globalStruct;
+    (void)_globals;
+    Outputs _outputStruct;
+    thread Outputs* _out = &_outputStruct;
+    float4 outputCoverage_Stage0;
+    {
+        float coverage = _in.vcoverage_Stage0;
+        outputCoverage_Stage0 = float4(coverage);
+    }
+    float4 output_Stage1;
+    float4 _116_OverrideInputFragmentProcessor_Stage1_c0;
+    {
+        float4 _118_107_Blend_Stage1_c0_c0;
+        {
+            float4 _119_110_101_ColorSpaceXform_Stage1_c0_c0_c0;
+            {
+                float4 _120_112_103_output;
+                float4 _121_113_104_99_color_xform_Stage1_c0_c0_c0;
+                float4 _124_Bicubic_Stage1_c0_c0_c0_c0;
+                {
+                    float4 _126_output;
+                    float2 _127_coord = _in.vLocalCoord_Stage0 - float2(0.5);
+                    float2 _128_f = fract(_127_coord);
+                    _127_coord += 0.5 - _128_f;
+                    float4 _129_wx = _globals->_anonInterface0->ucoefficients_Stage1_c0_c0_c0_c0 * float4(1.0, _128_f.x, _128_f.x * _128_f.x, (_128_f.x * _128_f.x) * _128_f.x);
+                    float4 _130_wy = _globals->_anonInterface0->ucoefficients_Stage1_c0_c0_c0_c0 * float4(1.0, _128_f.y, _128_f.y * _128_f.y, (_128_f.y * _128_f.y) * _128_f.y);
+                    float4 _131_rowColors[4];
+                    float4 _132_3_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+                    float2 _133_4_coords = _127_coord + float2(-1.0, -1.0);
+                    {
+                        float4 _134_6_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+                        float2 _135_7_1_coords = (_globals->_anonInterface0->umatrix_Stage1_c0_c0_c0_c0_c0 * float3(_133_4_coords, 1.0)).xy;
+                        {
+                            _134_6_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0 = _globals->uTextureSampler_0_Stage1.sample(_globals->uTextureSampler_0_Stage1Smplr, _135_7_1_coords);
+                        }
+
+                        _132_3_MatrixEffect_Stage1_c0_c0_c0_c0_c0 = _134_6_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+
+                    }
+
+                    _131_rowColors[0] = _132_3_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+
+                    float4 _136_9_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+                    float2 _137_10_coords = _127_coord + float2(0.0, -1.0);
+                    {
+                        float4 _138_12_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+                        float2 _139_13_1_coords = (_globals->_anonInterface0->umatrix_Stage1_c0_c0_c0_c0_c0 * float3(_137_10_coords, 1.0)).xy;
+                        {
+                            _138_12_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0 = _globals->uTextureSampler_0_Stage1.sample(_globals->uTextureSampler_0_Stage1Smplr, _139_13_1_coords);
+                        }
+
+                        _136_9_MatrixEffect_Stage1_c0_c0_c0_c0_c0 = _138_12_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+
+                    }
+
+                    _131_rowColors[1] = _136_9_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+
+                    float4 _140_15_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+                    float2 _141_16_coords = _127_coord + float2(1.0, -1.0);
+                    {
+                        float4 _142_18_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+                        float2 _143_19_1_coords = (_globals->_anonInterface0->umatrix_Stage1_c0_c0_c0_c0_c0 * float3(_141_16_coords, 1.0)).xy;
+                        {
+                            _142_18_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0 = _globals->uTextureSampler_0_Stage1.sample(_globals->uTextureSampler_0_Stage1Smplr, _143_19_1_coords);
+                        }
+
+                        _140_15_MatrixEffect_Stage1_c0_c0_c0_c0_c0 = _142_18_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+
+                    }
+
+                    _131_rowColors[2] = _140_15_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+
+                    float4 _144_21_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+                    float2 _145_22_coords = _127_coord + float2(2.0, -1.0);
+                    {
+                        float4 _146_24_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+                        float2 _147_25_1_coords = (_globals->_anonInterface0->umatrix_Stage1_c0_c0_c0_c0_c0 * float3(_145_22_coords, 1.0)).xy;
+                        {
+                            _146_24_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0 = _globals->uTextureSampler_0_Stage1.sample(_globals->uTextureSampler_0_Stage1Smplr, _147_25_1_coords);
+                        }
+
+                        _144_21_MatrixEffect_Stage1_c0_c0_c0_c0_c0 = _146_24_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+
+                    }
+
+                    _131_rowColors[3] = _144_21_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+
+                    float4 _148_s0 = ((_129_wx.x * _131_rowColors[0] + _129_wx.y * _131_rowColors[1]) + _129_wx.z * _131_rowColors[2]) + _129_wx.w * _131_rowColors[3];
+                    float4 _149_27_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+                    float2 _150_28_coords = _127_coord + float2(-1.0, 0.0);
+                    {
+                        float4 _151_30_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+                        float2 _152_31_1_coords = (_globals->_anonInterface0->umatrix_Stage1_c0_c0_c0_c0_c0 * float3(_150_28_coords, 1.0)).xy;
+                        {
+                            _151_30_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0 = _globals->uTextureSampler_0_Stage1.sample(_globals->uTextureSampler_0_Stage1Smplr, _152_31_1_coords);
+                        }
+
+                        _149_27_MatrixEffect_Stage1_c0_c0_c0_c0_c0 = _151_30_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+
+                    }
+
+                    _131_rowColors[0] = _149_27_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+
+                    float4 _153_33_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+                    float2 _154_34_coords = _127_coord;
+                    {
+                        float4 _155_36_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+                        float2 _156_37_1_coords = (_globals->_anonInterface0->umatrix_Stage1_c0_c0_c0_c0_c0 * float3(_154_34_coords, 1.0)).xy;
+                        {
+                            _155_36_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0 = _globals->uTextureSampler_0_Stage1.sample(_globals->uTextureSampler_0_Stage1Smplr, _156_37_1_coords);
+                        }
+
+                        _153_33_MatrixEffect_Stage1_c0_c0_c0_c0_c0 = _155_36_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+
+                    }
+
+                    _131_rowColors[1] = _153_33_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+
+                    float4 _157_39_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+                    float2 _158_40_coords = _127_coord + float2(1.0, 0.0);
+                    {
+                        float4 _159_42_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+                        float2 _160_43_1_coords = (_globals->_anonInterface0->umatrix_Stage1_c0_c0_c0_c0_c0 * float3(_158_40_coords, 1.0)).xy;
+                        {
+                            _159_42_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0 = _globals->uTextureSampler_0_Stage1.sample(_globals->uTextureSampler_0_Stage1Smplr, _160_43_1_coords);
+                        }
+
+                        _157_39_MatrixEffect_Stage1_c0_c0_c0_c0_c0 = _159_42_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+
+                    }
+
+                    _131_rowColors[2] = _157_39_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+
+                    float4 _161_45_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+                    float2 _162_46_coords = _127_coord + float2(2.0, 0.0);
+                    {
+                        float4 _163_48_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+                        float2 _164_49_1_coords = (_globals->_anonInterface0->umatrix_Stage1_c0_c0_c0_c0_c0 * float3(_162_46_coords, 1.0)).xy;
+                        {
+                            _163_48_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0 = _globals->uTextureSampler_0_Stage1.sample(_globals->uTextureSampler_0_Stage1Smplr, _164_49_1_coords);
+                        }
+
+                        _161_45_MatrixEffect_Stage1_c0_c0_c0_c0_c0 = _163_48_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+
+                    }
+
+                    _131_rowColors[3] = _161_45_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+
+                    float4 _165_s1 = ((_129_wx.x * _131_rowColors[0] + _129_wx.y * _131_rowColors[1]) + _129_wx.z * _131_rowColors[2]) + _129_wx.w * _131_rowColors[3];
+                    float4 _166_51_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+                    float2 _167_52_coords = _127_coord + float2(-1.0, 1.0);
+                    {
+                        float4 _168_54_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+                        float2 _169_55_1_coords = (_globals->_anonInterface0->umatrix_Stage1_c0_c0_c0_c0_c0 * float3(_167_52_coords, 1.0)).xy;
+                        {
+                            _168_54_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0 = _globals->uTextureSampler_0_Stage1.sample(_globals->uTextureSampler_0_Stage1Smplr, _169_55_1_coords);
+                        }
+
+                        _166_51_MatrixEffect_Stage1_c0_c0_c0_c0_c0 = _168_54_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+
+                    }
+
+                    _131_rowColors[0] = _166_51_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+
+                    float4 _170_57_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+                    float2 _171_58_coords = _127_coord + float2(0.0, 1.0);
+                    {
+                        float4 _172_60_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+                        float2 _173_61_1_coords = (_globals->_anonInterface0->umatrix_Stage1_c0_c0_c0_c0_c0 * float3(_171_58_coords, 1.0)).xy;
+                        {
+                            _172_60_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0 = _globals->uTextureSampler_0_Stage1.sample(_globals->uTextureSampler_0_Stage1Smplr, _173_61_1_coords);
+                        }
+
+                        _170_57_MatrixEffect_Stage1_c0_c0_c0_c0_c0 = _172_60_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+
+                    }
+
+                    _131_rowColors[1] = _170_57_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+
+                    float4 _174_63_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+                    float2 _175_64_coords = _127_coord + float2(1.0, 1.0);
+                    {
+                        float4 _176_66_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+                        float2 _177_67_1_coords = (_globals->_anonInterface0->umatrix_Stage1_c0_c0_c0_c0_c0 * float3(_175_64_coords, 1.0)).xy;
+                        {
+                            _176_66_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0 = _globals->uTextureSampler_0_Stage1.sample(_globals->uTextureSampler_0_Stage1Smplr, _177_67_1_coords);
+                        }
+
+                        _174_63_MatrixEffect_Stage1_c0_c0_c0_c0_c0 = _176_66_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+
+                    }
+
+                    _131_rowColors[2] = _174_63_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+
+                    float4 _178_69_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+                    float2 _179_70_coords = _127_coord + float2(2.0, 1.0);
+                    {
+                        float4 _180_72_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+                        float2 _181_73_1_coords = (_globals->_anonInterface0->umatrix_Stage1_c0_c0_c0_c0_c0 * float3(_179_70_coords, 1.0)).xy;
+                        {
+                            _180_72_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0 = _globals->uTextureSampler_0_Stage1.sample(_globals->uTextureSampler_0_Stage1Smplr, _181_73_1_coords);
+                        }
+
+                        _178_69_MatrixEffect_Stage1_c0_c0_c0_c0_c0 = _180_72_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+
+                    }
+
+                    _131_rowColors[3] = _178_69_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+
+                    float4 _182_s2 = ((_129_wx.x * _131_rowColors[0] + _129_wx.y * _131_rowColors[1]) + _129_wx.z * _131_rowColors[2]) + _129_wx.w * _131_rowColors[3];
+                    float4 _183_75_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+                    float2 _184_76_coords = _127_coord + float2(-1.0, 2.0);
+                    {
+                        float4 _185_78_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+                        float2 _186_79_1_coords = (_globals->_anonInterface0->umatrix_Stage1_c0_c0_c0_c0_c0 * float3(_184_76_coords, 1.0)).xy;
+                        {
+                            _185_78_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0 = _globals->uTextureSampler_0_Stage1.sample(_globals->uTextureSampler_0_Stage1Smplr, _186_79_1_coords);
+                        }
+
+                        _183_75_MatrixEffect_Stage1_c0_c0_c0_c0_c0 = _185_78_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+
+                    }
+
+                    _131_rowColors[0] = _183_75_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+
+                    float4 _187_81_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+                    float2 _188_82_coords = _127_coord + float2(0.0, 2.0);
+                    {
+                        float4 _189_84_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+                        float2 _190_85_1_coords = (_globals->_anonInterface0->umatrix_Stage1_c0_c0_c0_c0_c0 * float3(_188_82_coords, 1.0)).xy;
+                        {
+                            _189_84_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0 = _globals->uTextureSampler_0_Stage1.sample(_globals->uTextureSampler_0_Stage1Smplr, _190_85_1_coords);
+                        }
+
+                        _187_81_MatrixEffect_Stage1_c0_c0_c0_c0_c0 = _189_84_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+
+                    }
+
+                    _131_rowColors[1] = _187_81_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+
+                    float4 _191_87_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+                    float2 _192_88_coords = _127_coord + float2(1.0, 2.0);
+                    {
+                        float4 _193_90_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+                        float2 _194_91_1_coords = (_globals->_anonInterface0->umatrix_Stage1_c0_c0_c0_c0_c0 * float3(_192_88_coords, 1.0)).xy;
+                        {
+                            _193_90_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0 = _globals->uTextureSampler_0_Stage1.sample(_globals->uTextureSampler_0_Stage1Smplr, _194_91_1_coords);
+                        }
+
+                        _191_87_MatrixEffect_Stage1_c0_c0_c0_c0_c0 = _193_90_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+
+                    }
+
+                    _131_rowColors[2] = _191_87_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+
+                    float4 _195_93_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+                    float2 _196_94_coords = _127_coord + float2(2.0, 2.0);
+                    {
+                        float4 _197_96_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+                        float2 _198_97_1_coords = (_globals->_anonInterface0->umatrix_Stage1_c0_c0_c0_c0_c0 * float3(_196_94_coords, 1.0)).xy;
+                        {
+                            _197_96_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0 = _globals->uTextureSampler_0_Stage1.sample(_globals->uTextureSampler_0_Stage1Smplr, _198_97_1_coords);
+                        }
+
+                        _195_93_MatrixEffect_Stage1_c0_c0_c0_c0_c0 = _197_96_0_TextureEffect_Stage1_c0_c0_c0_c0_c0_c0;
+
+                    }
+
+                    _131_rowColors[3] = _195_93_MatrixEffect_Stage1_c0_c0_c0_c0_c0;
+
+                    float4 _199_s3 = ((_129_wx.x * _131_rowColors[0] + _129_wx.y * _131_rowColors[1]) + _129_wx.z * _131_rowColors[2]) + _129_wx.w * _131_rowColors[3];
+                    float4 _200_bicubicColor = ((_130_wy.x * _148_s0 + _130_wy.y * _165_s1) + _130_wy.z * _182_s2) + _130_wy.w * _199_s3;
+                    _200_bicubicColor = saturate(_200_bicubicColor);
+                    _126_output = _200_bicubicColor;
+                    _124_Bicubic_Stage1_c0_c0_c0_c0 = _126_output;
+                }
+                float4 _122_114_105_100_color = _124_Bicubic_Stage1_c0_c0_c0_c0;
+
+                {
+                    _122_114_105_100_color.xyz = _122_114_105_100_color.xyz * _122_114_105_100_color.w;
+                    _121_113_104_99_color_xform_Stage1_c0_c0_c0 = _122_114_105_100_color;
+                }
+
+                _120_112_103_output = _121_113_104_99_color_xform_Stage1_c0_c0_c0;
+
+                _119_110_101_ColorSpaceXform_Stage1_c0_c0_c0 = _120_112_103_output;
+            }
+
+            float4 _123_115_106_blend_modulate;
+            {
+                _123_115_106_blend_modulate = _119_110_101_ColorSpaceXform_Stage1_c0_c0_c0;
+            }
+
+            _118_107_Blend_Stage1_c0_c0 = _123_115_106_blend_modulate;
+
+        }
+
+        _116_OverrideInputFragmentProcessor_Stage1_c0 = _118_107_Blend_Stage1_c0_c0;
+
+    }
+    output_Stage1 = _116_OverrideInputFragmentProcessor_Stage1_c0;
+
+    {
+        _out->sk_FragColor = output_Stage1 * outputCoverage_Stage0;
+    }
+    return *_out;
+}
+
+Error Domain=org.skia.ganesh Code=1 "Compilation took longer than 300 ms" UserInfo={NSLocalizedDescription=Compilation took longer than 300 ms}
